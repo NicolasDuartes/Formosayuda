@@ -18,6 +18,8 @@
   --color-azul-intenso: #1d4ed8;
   --color-verde-oscuro: #166534;
   --color-verde-intenso: #14532d;
+  --color-azul-oscuro-intenso: #0f2438;
+  --color-blanco: #ffffff;
 
   /* Fondos */
   --color-fondo-pagina: #f8fafc;
@@ -26,10 +28,15 @@
   --color-fondo-azul-suave: #eff6ff;
   --color-fondo-gris-azulado: #eaf1f8;
   --color-fondo-verde-suave: #eaf7ef;
+  --color-fondo-ubicacion: #dceaff;
+  --color-fondo-columnas: #edf3fa;
 
   /* Textos */
   --color-texto: #1e293b;
   --color-texto-secundario: #475569;
+  --color-texto-sobre-oscuro: #e1ebf6;
+  --color-texto-sobre-oscuro-suave: #c4d7ec;
+  --color-texto-area-panel: #abc7e3;
 
   /* Bordes */
   --color-borde: #dce5ef;
@@ -40,6 +47,12 @@
   --color-emergencia-fondo: #fff7e6;
   --color-emergencia-borde: #f4d7a2;
   --color-emergencia-texto: #78350f;
+  --color-emergencia-texto-suave: #92400e;
+  --color-emergencia-borde-boton: #e8c796;
+
+  /* Panel */
+  --color-panel-enlace: #2a4b6c;
+  --color-panel-enlace-activo: #44678c;
 
   /* Etiquetas de prioridad y estado */
   --color-rojo-fondo: #fee2e2;

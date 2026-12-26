@@ -5,23 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel de administración | Ayuda Formosa</title>
   <meta name="description" content="Panel de coordinación de Ayuda Formosa.">
-  <link rel="stylesheet" href="estilos/variables.css">
-  <link rel="stylesheet" href="estilos/iconos.css">
-  <link rel="stylesheet" href="estilos/estilos.css">
-  <link rel="stylesheet" href="estilos/panel.css">
   <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
 </head>
 <body class="pagina-panel">
-  <nav class="navegacion-panel" aria-label="Panel de coordinación">
-    <a class="marca-panel" href="index.html"><span class="icono icono-casa" aria-hidden="true"></span> AYUDA FORMOSA</a>
-    <p class="nombre-area">COORDINACIÓN</p>
-    <ul class="lista-panel">
-      <li><a class="enlace-panel" href="panel-resumen.html" aria-current="page"><span class="icono icono-resumen" aria-hidden="true"></span> Resumen</a></li>
-      <li><a class="enlace-panel" href="panel-donaciones.html"><span class="icono icono-caja" aria-hidden="true"></span> Donaciones</a></li>
-      <li><a class="enlace-panel" href="panel-asignaciones.html"><span class="icono icono-asignacion" aria-hidden="true"></span> Asignaciones</a></li>
-      <li><a class="enlace-panel" href="panel-contactos.html"><span class="icono icono-persona" aria-hidden="true"></span> Contactos</a></li>
-    </ul>
-  </nav>
+  <menu-panel></menu-panel>
 
   <main class="contenido-panel">
     <header class="encabezado-panel">
@@ -69,28 +58,14 @@
     <section class="tarjeta seccion-solicitudes" aria-labelledby="titulo-solicitudes">
       <h2 class="titulo-seccion" id="titulo-solicitudes">Solicitudes recientes</h2>
       <form class="filtros-panel" aria-label="Filtrar solicitudes">
-        <select class="lista-desplegable" id="filtro-localidad" name="filtro-localidad" aria-label="Localidad">
+        <select class="lista-desplegable" id="filtro-localidad" name="filtro-localidad" data-lista="localidades" aria-label="Localidad">
           <option value="">Localidad: Todas</option>
-          <option value="formosa">Formosa</option>
-          <option value="clorinda">Clorinda</option>
-          <option value="el-colorado">El Colorado</option>
         </select>
-        <select class="lista-desplegable" id="filtro-prioridad" name="filtro-prioridad" aria-label="Prioridad">
+        <select class="lista-desplegable" id="filtro-prioridad" name="filtro-prioridad" data-lista="prioridades" aria-label="Prioridad">
           <option value="">Prioridad: Todas</option>
-          <option value="urgente">Urgente</option>
-          <option value="alta">Alta</option>
-          <option value="media">Media</option>
-          <option value="baja">Baja</option>
         </select>
-        <select class="lista-desplegable" id="filtro-estado" name="filtro-estado" aria-label="Estado">
+        <select class="lista-desplegable" id="filtro-estado" name="filtro-estado" data-lista="estados" aria-label="Estado">
           <option value="">Estado: Todos</option>
-          <option value="pendiente">Pendiente</option>
-          <option value="en-revision">En revisión</option>
-          <option value="asignado">Asignado</option>
-          <option value="en-camino">En camino</option>
-          <option value="entregado">Entregado</option>
-          <option value="cancelado">Cancelado</option>
-          <option value="duplicado">Duplicado</option>
         </select>
       </form>
       <div class="encabezado-columnas" aria-hidden="true">

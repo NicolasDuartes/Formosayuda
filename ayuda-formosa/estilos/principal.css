@@ -1,0 +1,5 @@
+/* Único archivo de estilos que enlazan las páginas. Reúne a los demás. */
+@import url("variables.css");
+@import url("iconos.css");
+@import url("estilos.css");
+@import url("panel.css");

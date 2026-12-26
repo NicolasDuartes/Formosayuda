@@ -96,6 +96,15 @@ h3 {
 
 /* ---------- 2. Estructura ---------- */
 
+/* Los componentes no ocupan lugar: se ve solo su contenido */
+encabezado-sitio,
+pie-sitio,
+volver-inicio,
+menu-panel,
+selector-localidades {
+  display: contents;
+}
+
 .contenedor {
   width: 100%;
   max-width: calc(var(--ancho-maximo) + var(--margen-lateral) * 2);
@@ -166,7 +175,7 @@ h3 {
   flex-direction: column;
   height: 100%;
   padding: 6px 9px;
-  border: 1px solid #e8c796;
+  border: 1px solid var(--color-emergencia-borde-boton);
   border-radius: 8px;
   background-color: var(--color-fondo-tarjeta);
   font-size: 12px;
@@ -178,7 +187,7 @@ h3 {
 }
 
 .numero-emergencia {
-  color: #92400e;
+  color: var(--color-emergencia-texto-suave);
   font-size: 11px;
   font-weight: 400;
 }
@@ -220,7 +229,7 @@ h3 {
   height: 36px;
   border-radius: 12px;
   background-color: var(--color-azul-oscuro);
-  color: #ffffff;
+  color: var(--color-blanco);
 }
 
 .marca-distintivo .icono {
@@ -345,7 +354,7 @@ h3 {
 
 .pie-pagina {
   background-color: var(--color-azul-oscuro);
-  color: #e1ebf6;
+  color: var(--color-texto-sobre-oscuro);
 }
 
 .pie-pagina-contenido {
@@ -356,16 +365,16 @@ h3 {
 }
 
 .pie-pagina .marca-distintivo {
-  background-color: #ffffff;
+  background-color: var(--color-blanco);
   color: var(--color-azul-oscuro);
 }
 
 .pie-pagina .marca-nombre {
-  color: #ffffff;
+  color: var(--color-blanco);
 }
 
 .pie-pagina .marca-descripcion {
-  color: #c4d7ec;
+  color: var(--color-texto-sobre-oscuro-suave);
 }
 
 .lista-enlaces-pie {
@@ -384,7 +393,7 @@ h3 {
 }
 
 .enlace-pie-destacado {
-  color: #ffffff;
+  color: var(--color-blanco);
   font-weight: 600;
 }
 
@@ -428,7 +437,7 @@ h3 {
 
 .boton-principal {
   background-color: var(--color-azul-principal);
-  color: #ffffff;
+  color: var(--color-blanco);
 }
 
 .boton-principal:hover {
@@ -437,7 +446,7 @@ h3 {
 
 .boton-donar {
   background-color: var(--color-verde-oscuro);
-  color: #ffffff;
+  color: var(--color-blanco);
 }
 
 .boton-donar:hover {
@@ -446,11 +455,11 @@ h3 {
 
 .boton-ayudar {
   background-color: var(--color-azul-oscuro);
-  color: #ffffff;
+  color: var(--color-blanco);
 }
 
 .boton-ayudar:hover {
-  background-color: #0f2438;
+  background-color: var(--color-azul-oscuro-intenso);
 }
 
 .boton-secundario {
@@ -823,22 +832,6 @@ h3 {
   margin-top: 8px;
 }
 
-.localidad-elegida {
-  display: none;
-  margin-right: 8px;
-  color: var(--color-texto);
-}
-
-.selector-localidades:has(:checked) .localidad-sin-elegir {
-  display: none;
-}
-
-.selector-localidades:has(#cubre-formosa:checked) .elegida-formosa,
-.selector-localidades:has(#cubre-clorinda:checked) .elegida-clorinda,
-.selector-localidades:has(#cubre-el-colorado:checked) .elegida-el-colorado {
-  display: inline;
-}
-
 /* Campos que aparecen según lo que se elige en "Quiero ayudar" */
 .campos-lugar-fijo,
 .campo-medio-traslado,
@@ -957,7 +950,7 @@ h3 {
 }
 
 .portada-ubicacion {
-  background-color: #dceaff;
+  background-color: var(--color-fondo-ubicacion);
   color: var(--color-azul-oscuro);
 }
 
@@ -1472,7 +1465,7 @@ h3 {
   padding: 12px 16px;
   border-radius: var(--radio-boton);
   background-color: var(--color-azul-oscuro);
-  color: #ffffff;
+  color: var(--color-blanco);
   font-weight: 600;
 }
 
@@ -1489,7 +1482,7 @@ summary:focus-visible {
 
 .pie-pagina a:focus-visible,
 .navegacion-panel a:focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--color-blanco);
 }
 
 @media (prefers-reduced-motion: reduce) {

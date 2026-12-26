@@ -5,64 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Necesidades por zona | Ayuda Formosa</title>
   <meta name="description" content="Consultá dónde hace falta ayuda en Formosa.">
-  <link rel="stylesheet" href="estilos/variables.css">
-  <link rel="stylesheet" href="estilos/iconos.css">
-  <link rel="stylesheet" href="estilos/estilos.css">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
 </head>
 <body>
-  <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
-
-  <!-- Al confirmar los números, agregar href="tel:NUMERO" a cada enlace -->
-  <aside class="franja-emergencias" aria-label="Teléfonos de emergencia">
-    <div class="contenedor franja-emergencias-contenido">
-      <p class="aviso-emergencias"><span class="icono icono-alerta" aria-hidden="true"></span> Emergencias</p>
-      <ul class="lista-telefonos-emergencia">
-        <li>
-          <a class="telefono-emergencia">
-            Llamar a emergencias
-            <span class="numero-emergencia">[número a confirmar]</span>
-          </a>
-        </li>
-        <li>
-          <a class="telefono-emergencia">
-            Llamar por evacuación
-            <span class="numero-emergencia">[número a confirmar]</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </aside>
-
-  <header class="encabezado">
-    <div class="contenedor encabezado-contenido">
-      <a class="marca" href="index.html">
-        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
-        <span>
-          <span class="marca-nombre">AYUDA FORMOSA</span>
-          <span class="marca-descripcion">RED SOLIDARIA</span>
-        </span>
-      </a>
-
-      <input class="interruptor-menu" type="checkbox" id="interruptor-menu" aria-label="Abrir o cerrar el menú">
-      <label class="boton-menu" for="interruptor-menu">
-        <span class="icono icono-menu" aria-hidden="true"></span><span class="icono icono-cerrar" aria-hidden="true"></span> Menú
-      </label>
-
-      <nav class="menu-principal" aria-label="Menú principal">
-        <ul class="lista-menu">
-          <li><a class="enlace-menu" href="index.html">Inicio</a></li>
-          <li><a class="enlace-menu" href="necesidades.html" aria-current="page">Necesidades</a></li>
-          <li><a class="enlace-menu" href="contactos.html">Contactos</a></li>
-          <li><a class="enlace-menu" href="centros.html">Centros</a></li>
-          <li><a class="enlace-menu" href="quiero-ayudar.html">Quiero ayudar</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <encabezado-sitio></encabezado-sitio>
 
   <main class="contenido-principal" id="contenido">
     <div class="contenedor contenido-pagina">
-      <a class="enlace-volver" href="index.html"><span class="icono icono-volver" aria-hidden="true"></span> Volver al inicio</a>
+      <volver-inicio></volver-inicio>
 
       <header class="presentacion-pagina">
         <p class="presentacion-antetitulo"><span class="icono icono-ubicacion" aria-hidden="true"></span> CONSULTA PÚBLICA</p>
@@ -76,44 +27,26 @@
           <h2 class="titulo-filtros" id="titulo-filtros"><span class="icono icono-buscar" aria-hidden="true"></span> Buscar y filtrar</h2>
           <div class="campo">
             <label class="nombre-campo" for="filtro-localidad">Localidad</label>
-            <select class="lista-desplegable" id="filtro-localidad" name="filtro-localidad">
+            <select class="lista-desplegable" id="filtro-localidad" name="filtro-localidad" data-lista="localidades">
               <option value="">Todas las localidades</option>
-              <option value="formosa">Formosa</option>
-              <option value="clorinda">Clorinda</option>
-              <option value="el-colorado">El Colorado</option>
             </select>
           </div>
           <div class="campo">
             <label class="nombre-campo" for="filtro-barrio">Barrio</label>
-            <select class="lista-desplegable" id="filtro-barrio" name="filtro-barrio">
+            <select class="lista-desplegable" id="filtro-barrio" name="filtro-barrio" data-lista="barrios">
               <option value="">Todos los barrios</option>
-              <option value="barrio-ejemplo-norte">Barrio Ejemplo Norte</option>
-              <option value="barrio-ejemplo-centro">Barrio Ejemplo Centro</option>
-              <option value="barrio-ejemplo-sur">Barrio Ejemplo Sur</option>
             </select>
           </div>
           <div class="campo">
             <label class="nombre-campo" for="filtro-categoria">Categoría</label>
-            <select class="lista-desplegable" id="filtro-categoria" name="filtro-categoria">
+            <select class="lista-desplegable" id="filtro-categoria" name="filtro-categoria" data-lista="necesidades">
               <option value="">Todas las categorías</option>
-              <option value="alimentos">Alimentos</option>
-              <option value="agua-potable">Agua potable</option>
-              <option value="medicamentos">Medicamentos</option>
-              <option value="ropa-y-calzado">Ropa y calzado</option>
-              <option value="higiene-y-limpieza">Higiene y limpieza</option>
-              <option value="transporte">Transporte</option>
-              <option value="alojamiento">Alojamiento</option>
-              <option value="otros">Otros</option>
             </select>
           </div>
           <div class="campo">
             <label class="nombre-campo" for="filtro-prioridad">Prioridad</label>
-            <select class="lista-desplegable" id="filtro-prioridad" name="filtro-prioridad">
+            <select class="lista-desplegable" id="filtro-prioridad" name="filtro-prioridad" data-lista="prioridades">
               <option value="">Todas las prioridades</option>
-              <option value="urgente">Urgente</option>
-              <option value="alta">Alta</option>
-              <option value="media">Media</option>
-              <option value="baja">Baja</option>
             </select>
           </div>
         </form>
@@ -225,24 +158,6 @@
     </div>
   </main>
 
-  <footer class="pie-pagina">
-    <div class="contenedor pie-pagina-contenido">
-      <a class="marca" href="index.html">
-        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
-        <span>
-          <span class="marca-nombre">AYUDA FORMOSA</span>
-          <span class="marca-descripcion">RED SOLIDARIA</span>
-        </span>
-      </a>
-
-      <ul class="lista-enlaces-pie">
-        <li><a class="enlace-pie" href="#">Sobre el proyecto</a></li>
-        <li><a class="enlace-pie" href="#">Contacto</a></li>
-        <li><a class="enlace-pie" href="#">Privacidad</a></li>
-        <li><a class="enlace-pie" href="#">Términos y condiciones</a></li>
-        <li><a class="enlace-pie enlace-pie-destacado" href="acceso-coordinadores.html">Acceso coordinadores</a></li>
-      </ul>
-    </div>
-  </footer>
+  <pie-sitio></pie-sitio>
 </body>
 </html>

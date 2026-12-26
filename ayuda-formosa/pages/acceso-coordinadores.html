@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso coordinadores | Ayuda Formosa</title>
+  <meta name="description" content="Ingreso al panel de coordinación.">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
+</head>
+<body>
+  <encabezado-sitio></encabezado-sitio>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenido-pagina">
+      <volver-inicio></volver-inicio>
+
+      <form class="formulario formulario-corto" action="panel-resumen.html" method="post">
+        <span class="distintivo-icono"><span class="icono icono-candado" aria-hidden="true"></span></span>
+        <div>
+          <h1 class="presentacion-titulo">Acceso coordinadores</h1>
+          <p class="presentacion-texto">Entrá a tu cuenta en AYUDA FORMOSA.</p>
+        </div>
+        <div class="campo">
+          <label class="nombre-campo" for="correo">Correo electrónico</label>
+          <input class="entrada-texto" type="email" id="correo" name="correo" placeholder="nombre@ejemplo.com" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label class="nombre-campo" for="contrasena">Contraseña</label>
+          <input class="entrada-texto" type="password" id="contrasena" name="contrasena" placeholder="Ingresá tu contraseña" autocomplete="current-password" required>
+        </div>
+        <a class="enlace-simple" href="recuperar-contrasena.html">Recuperar contraseña</a>
+        <button class="boton boton-principal boton-ancho-completo" type="submit">Iniciar sesión <span class="icono icono-flecha" aria-hidden="true"></span></button>
+      </form>
+    </div>
+  </main>
+
+  <pie-sitio></pie-sitio>
+</body>
+</html>

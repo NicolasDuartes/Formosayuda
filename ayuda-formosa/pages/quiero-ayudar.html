@@ -5,64 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quiero ayudar | Ayuda Formosa</title>
   <meta name="description" content="Sumá tu contacto para ayudar en salud, rescate, traslados o alojamiento.">
-  <link rel="stylesheet" href="estilos/variables.css">
-  <link rel="stylesheet" href="estilos/iconos.css">
-  <link rel="stylesheet" href="estilos/estilos.css">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
 </head>
 <body>
-  <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
-
-  <!-- Al confirmar los números, agregar href="tel:NUMERO" a cada enlace -->
-  <aside class="franja-emergencias" aria-label="Teléfonos de emergencia">
-    <div class="contenedor franja-emergencias-contenido">
-      <p class="aviso-emergencias"><span class="icono icono-alerta" aria-hidden="true"></span> Emergencias</p>
-      <ul class="lista-telefonos-emergencia">
-        <li>
-          <a class="telefono-emergencia">
-            Llamar a emergencias
-            <span class="numero-emergencia">[número a confirmar]</span>
-          </a>
-        </li>
-        <li>
-          <a class="telefono-emergencia">
-            Llamar por evacuación
-            <span class="numero-emergencia">[número a confirmar]</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </aside>
-
-  <header class="encabezado">
-    <div class="contenedor encabezado-contenido">
-      <a class="marca" href="index.html">
-        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
-        <span>
-          <span class="marca-nombre">AYUDA FORMOSA</span>
-          <span class="marca-descripcion">RED SOLIDARIA</span>
-        </span>
-      </a>
-
-      <input class="interruptor-menu" type="checkbox" id="interruptor-menu" aria-label="Abrir o cerrar el menú">
-      <label class="boton-menu" for="interruptor-menu">
-        <span class="icono icono-menu" aria-hidden="true"></span><span class="icono icono-cerrar" aria-hidden="true"></span> Menú
-      </label>
-
-      <nav class="menu-principal" aria-label="Menú principal">
-        <ul class="lista-menu">
-          <li><a class="enlace-menu" href="index.html">Inicio</a></li>
-          <li><a class="enlace-menu" href="necesidades.html">Necesidades</a></li>
-          <li><a class="enlace-menu" href="contactos.html">Contactos</a></li>
-          <li><a class="enlace-menu" href="centros.html">Centros</a></li>
-          <li><a class="enlace-menu" href="quiero-ayudar.html" aria-current="page">Quiero ayudar</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <encabezado-sitio></encabezado-sitio>
 
   <main class="contenido-principal" id="contenido">
     <div class="contenedor contenedor-formulario contenido-pagina">
-      <a class="enlace-volver" href="index.html"><span class="icono icono-volver" aria-hidden="true"></span> Volver al inicio</a>
+      <volver-inicio></volver-inicio>
 
       <header class="presentacion-pagina presentacion-ayudar">
         <p class="presentacion-antetitulo"><span class="icono icono-camion" aria-hidden="true"></span> 03 / SUMATE A LA RED</p>
@@ -152,14 +103,8 @@
         <!-- Aparece al elegir una categoría de traslado -->
         <div class="campo campo-medio-traslado">
           <label class="nombre-campo" for="medio-traslado">Medio de traslado</label>
-          <select class="lista-desplegable" id="medio-traslado" name="medio-traslado">
+          <select class="lista-desplegable" id="medio-traslado" name="medio-traslado" data-lista="mediosDeTraslado">
             <option value="">Seleccioná un medio</option>
-            <option value="lancha">Lancha</option>
-            <option value="bote-a-remo">Bote a remo</option>
-            <option value="auto">Auto</option>
-            <option value="camioneta">Camioneta</option>
-            <option value="camion">Camión</option>
-            <option value="otro">Otro</option>
           </select>
         </div>
 
@@ -170,34 +115,7 @@
         </div>
 
         <div class="fila-campos">
-          <div class="campo">
-            <span class="nombre-campo" id="nombre-localidades">Localidades que cubrís</span>
-            <details class="selector-localidades">
-              <summary class="selector-localidades-boton" aria-describedby="nombre-localidades">
-                <span>
-                  <span class="localidad-sin-elegir">Elegí una o más localidades</span>
-                  <span class="localidad-elegida elegida-formosa">Formosa</span>
-                  <span class="localidad-elegida elegida-clorinda">Clorinda</span>
-                  <span class="localidad-elegida elegida-el-colorado">El Colorado</span>
-                </span>
-                <span class="icono icono-desplegar" aria-hidden="true"></span>
-              </summary>
-              <div class="lista-opciones" role="group" aria-labelledby="nombre-localidades">
-                <label class="opcion" for="cubre-formosa">
-                  <input class="casilla" type="checkbox" id="cubre-formosa" name="localidades" value="formosa">
-                  Formosa
-                </label>
-                <label class="opcion" for="cubre-clorinda">
-                  <input class="casilla" type="checkbox" id="cubre-clorinda" name="localidades" value="clorinda">
-                  Clorinda
-                </label>
-                <label class="opcion" for="cubre-el-colorado">
-                  <input class="casilla" type="checkbox" id="cubre-el-colorado" name="localidades" value="el-colorado">
-                  El Colorado
-                </label>
-              </div>
-            </details>
-          </div>
+          <selector-localidades></selector-localidades>
           <div class="campo">
             <label class="nombre-campo" for="disponibilidad">Disponibilidad</label>
             <input class="entrada-texto" type="text" id="disponibilidad" name="disponibilidad" placeholder="Días y horarios" required>
@@ -214,24 +132,6 @@
     </div>
   </main>
 
-  <footer class="pie-pagina">
-    <div class="contenedor pie-pagina-contenido">
-      <a class="marca" href="index.html">
-        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
-        <span>
-          <span class="marca-nombre">AYUDA FORMOSA</span>
-          <span class="marca-descripcion">RED SOLIDARIA</span>
-        </span>
-      </a>
-
-      <ul class="lista-enlaces-pie">
-        <li><a class="enlace-pie" href="#">Sobre el proyecto</a></li>
-        <li><a class="enlace-pie" href="#">Contacto</a></li>
-        <li><a class="enlace-pie" href="#">Privacidad</a></li>
-        <li><a class="enlace-pie" href="#">Términos y condiciones</a></li>
-        <li><a class="enlace-pie enlace-pie-destacado" href="acceso-coordinadores.html">Acceso coordinadores</a></li>
-      </ul>
-    </div>
-  </footer>
+  <pie-sitio></pie-sitio>
 </body>
 </html>

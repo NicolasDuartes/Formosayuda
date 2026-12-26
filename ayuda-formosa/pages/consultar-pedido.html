@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultar mi pedido | Ayuda Formosa</title>
+  <meta name="description" content="Consultá el estado de tu solicitud de ayuda.">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
+</head>
+<body>
+  <encabezado-sitio></encabezado-sitio>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenedor-formulario contenido-pagina">
+      <volver-inicio></volver-inicio>
+
+      <header class="presentacion-pagina">
+        <p class="presentacion-antetitulo">SEGUIMIENTO PRIVADO</p>
+        <h1 class="presentacion-titulo">Consultar mi pedido</h1>
+        <p class="presentacion-texto">Ingresá el número de solicitud y el teléfono que usaste para hacer el pedido.</p>
+      </header>
+
+      <form class="formulario" action="estado-pedido.html" method="post">
+        <div class="campo">
+          <label class="nombre-campo" for="numero-solicitud">Número de solicitud</label>
+          <input class="entrada-texto" type="text" id="numero-solicitud" name="numero-solicitud" placeholder="Ej. AF-0028" required>
+        </div>
+        <div class="campo">
+          <label class="nombre-campo" for="telefono">Teléfono</label>
+          <input class="entrada-texto" type="tel" id="telefono" name="telefono" placeholder="Ej. código de área + número" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <button class="boton boton-principal boton-ancho-completo" type="submit">Consultar estado <span class="icono icono-flecha" aria-hidden="true"></span></button>
+      </form>
+    </div>
+  </main>
+
+  <pie-sitio></pie-sitio>
+</body>
+</html>
