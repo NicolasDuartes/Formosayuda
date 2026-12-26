@@ -1,0 +1,194 @@
+import { supabase as db } from './supabase.js';
+
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const slug = (v) => String(v ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+const pedir = async (consulta) => { const { data, error } = await consulta; if (error) throw error; return data; };
+const wa = (t) => `https://wa.me/549${String(t).replace(/\D/g, '')}`;
+const chip = (clase, v) => `<span class="etiqueta ${clase}-${slug(v)}">${esc(v)}</span>`;
+const boton = (texto, accion, id) => `<button class="boton boton-secundario" type="button" data-accion="${accion}" data-id="${id}">${texto}</button>`;
+const enlaceWa = (t) => `<a class="boton boton-secundario" href="${wa(t)}" target="_blank" rel="noopener">WhatsApp</a>`;
+
+window.addEventListener('unhandledrejection', (e) => { console.error(e.reason); alert(e.reason?.message ?? 'Ocurrió un error'); });
+
+function alEnviar(accion) {
+  const f = $('main form');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const b = f.querySelector('[type="submit"]');
+    b.disabled = true;
+    try { await accion(new FormData(f)); } finally { b.disabled = false; }
+  });
+}
+const marcadas = (d, nombre) => { const v = d.getAll(nombre); if (!v.length) throw new Error('Elegí al menos una opción'); return v; };
+
+function filtrar(lista, filas, pintar, filtros) {
+  const dibujar = () => {
+    const visibles = filas.filter((fila) => Object.entries(filtros).every(([id, campo]) => {
+      const elegido = $('#' + id).value;
+      return !elegido || [fila[campo]].flat().some((v) => slug(v) === slug(elegido));
+    }));
+    $(lista).innerHTML = visibles.map(pintar).join('') || '<li class="tarjeta">No hay resultados.</li>';
+  };
+  Object.keys(filtros).forEach((id) => $('#' + id).addEventListener('change', dibujar));
+  dibujar();
+}
+
+function acciones(mapa) {
+  $('main').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-accion]');
+    if (!b) return;
+    if (await mapa[b.dataset.accion](Number(b.dataset.id)) !== false) location.reload();
+  });
+}
+
+const publicas = () => pedir(db.from('necesidades').select('id,categoria,localidad,barrio,prioridad,resumen,estado,creado_el').eq('publicada', true).order('creado_el', { ascending: false }));
+
+const paginas = {
+  async inicio() {
+    const zonas = Object.groupBy(await publicas(), (n) => `${n.localidad} · ${n.barrio || 'Sin barrio'}`);
+    $('.lista-zonas').innerHTML = Object.entries(zonas).slice(0, 3).map(([zona, n]) => `<li class="tarjeta tarjeta-zona">
+      <h3 class="tarjeta-zona-nombre">${esc(zona)}</h3><p class="tarjeta-zona-necesidad">${esc([...new Set(n.map((x) => x.categoria))].join(', '))}</p>
+      <p class="tarjeta-zona-cantidad">${n.length} necesidades publicadas</p>
+      <a class="boton boton-secundario boton-ancho-completo" href="pages/necesidades.html">Ver necesidades</a></li>`).join('');
+  },
+  async necesidades() {
+    const filas = await publicas();
+    $('.encabezado-resultados .etiqueta').textContent = `${filas.length} publicadas`;
+    filtrar('.lista-necesidades', filas, (n) => `<li class="tarjeta tarjeta-necesidad">
+      <h3 class="tarjeta-necesidad-titulo">${esc(n.categoria)}</h3><p class="tarjeta-necesidad-lugar">${esc(n.localidad)} · ${esc(n.barrio)}</p>
+      ${chip('prioridad', n.prioridad)}<p>${esc(n.resumen)}</p><p class="tarjeta-necesidad-estado">${chip('estado', n.estado)}</p>
+      <a class="boton boton-secundario" href="quiero-donar.html">Puedo ayudar</a></li>`,
+      { 'filtro-localidad': 'localidad', 'filtro-barrio': 'barrio', 'filtro-categoria': 'categoria', 'filtro-prioridad': 'prioridad' });
+  },
+  async centros() {
+    const filas = await pedir(db.from('centros').select('*'));
+    $('.lista-centros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-centro"><div>
+      <h2 class="tarjeta-centro-nombre">${esc(c.nombre)}</h2><p class="tarjeta-centro-tipo">${esc(c.tipo)}</p>
+      <div class="tarjeta-centro-datos"><p>${esc(c.localidad)} · ${esc(c.direccion)}</p><p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p class="fecha-actualizacion">Actualizado: ${esc(c.actualizado_el)}</p></div></div>
+      <a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', ' + c.localidad + ', Formosa')}">Ver en el mapa</a></li>`).join('');
+  },
+  async contactos() {
+    const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,localidad,direccion_lugar,medio_traslado').eq('estado', 'publicado'));
+    filtrar('.lista-contactos', filas, (c) => `<li class="tarjeta tarjeta-contacto"><p class="tarjeta-contacto-categoria">${esc(c.categorias.join(', '))}</p>
+      <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${esc(c.modalidad)}</p><p>Localidad: ${esc(c.localidad)}</p><p>${esc(c.direccion_lugar)}</p><p>${esc(c.medio_traslado)}</p></div>
+      ${enlaceWa(c.whatsapp)}<a class="enlace-simple" href="reporte-recibido.html">Reportar</a></li>`,
+      { 'filtro-categoria': 'categorias', 'filtro-localidad': 'localidad' });
+  },
+  pedir() {
+    alEnviar(async (d) => {
+      const numero = await pedir(db.rpc('crear_pedido', {
+        p_nombre: d.get('nombre'), p_telefono: d.get('telefono'), p_localidad: d.get('localidad'), p_barrio: d.get('barrio'),
+        p_categorias: marcadas(d, 'necesidad'), p_personas: Number(d.get('cantidad-personas')), p_urgencia: slug(d.get('urgencia')),
+        p_descripcion: d.get('descripcion'), p_referencia: d.get('referencia') }));
+      sessionStorage.setItem('numeroPedido', numero);
+      location.href = 'solicitud-recibida.html';
+    });
+  },
+  recibida() { $('.referencia-valor').textContent = sessionStorage.getItem('numeroPedido') ?? '—'; },
+  consultar() {
+    alEnviar(async (d) => {
+      const estado = await pedir(db.rpc('consultar_pedido', { p_numero: d.get('numero-solicitud'), p_telefono: d.get('telefono') }));
+      if (!estado) return alert('No encontramos un pedido con esos datos.');
+      sessionStorage.setItem('estadoPedido', estado);
+      location.href = 'estado-pedido.html';
+    });
+  },
+  estado() {
+    const e = sessionStorage.getItem('estadoPedido');
+    if (!e) return location.replace('consultar-pedido.html');
+    $('.tarjeta .etiqueta').outerHTML = chip('estado', e);
+  },
+  ayudar() {
+    alEnviar(async (d) => {
+      const fila = { categorias: marcadas(d, 'ayuda'), localidad: d.get('localidad') ?? d.get('localidades') };
+      for (const c of ['nombre', 'whatsapp', 'modalidad', 'matricula', 'disponibilidad']) fila[c] = d.get(c);
+      fila.nombre_lugar = d.get('nombre-lugar');
+      fila.direccion_lugar = d.get('direccion-lugar');
+      fila.medio_traslado = d.get('medio-traslado') || null;
+      await pedir(db.from('contactos').insert(fila));
+      location.href = 'contacto-recibido.html';
+    });
+  },
+  donar() {
+    alEnviar(async (d) => {
+      const fila = { tipos: marcadas(d, 'donacion'), zona: d.get('zona-entrega'), cantidad: Number(d.get('cantidad')) };
+      for (const c of ['nombre', 'telefono', 'localidad', 'unidad', 'descripcion', 'disponibilidad']) fila[c] = d.get(c);
+      await pedir(db.from('donaciones').insert(fila));
+      location.href = 'donacion-registrada.html';
+    });
+  },
+  acceso() {
+    alEnviar(async (d) => {
+      await pedir(db.auth.signInWithPassword({ email: d.get('correo'), password: d.get('contrasena') }));
+      location.href = 'panel-resumen.html';
+    });
+  },
+  async resumen() {
+    const filas = await pedir(db.from('necesidades').select('*, pedidos(numero,telefono)').order('creado_el', { ascending: false }));
+    const contar = async (tabla, col, val) => { const { count, error } = await db.from(tabla).select('*', { count: 'exact', head: true }).eq(col, val); if (error) throw error; return count; };
+    const totales = [await contar('pedidos', 'estado', 'pendiente'), filas.filter((n) => n.prioridad === 'urgente').length,
+      await contar('donaciones', 'estado', 'disponible'), (await pedir(db.from('contactos').select('id').eq('estado', 'publicado').not('medio_traslado', 'is', null))).length,
+      await contar('pedidos', 'estado', 'en-camino'), await contar('pedidos', 'estado', 'entregado')];
+    document.querySelectorAll('.cantidad-indicador').forEach((el, i) => el.textContent = totales[i]);
+    filtrar('.lista-solicitudes', filas, (n) => `<li class="solicitud"><div class="solicitud-datos"><p class="solicitud-numero">${esc(n.pedidos.numero)}</p>
+      <h3 class="solicitud-categoria">${esc(n.categoria)}</h3><p class="solicitud-lugar">${esc(n.localidad)} · ${esc(n.barrio)}</p><p>${chip('prioridad', n.prioridad)}</p><p>${chip('estado', n.estado)}</p><p>${n.creado_el.slice(0, 10)}</p></div>
+      <div class="grupo-acciones"><a class="boton boton-secundario" href="panel-asignaciones.html?id=${n.id}">Ver asignación</a>${enlaceWa(n.pedidos.telefono)}
+      ${boton(n.publicada ? 'Ocultar' : 'Publicar', 'publicar', n.id)}${boton('Confirmar urgencia', 'urgencia', n.id)}${boton('Cambiar estado', 'estado', n.id)}</div></li>`,
+      { 'filtro-localidad': 'localidad', 'filtro-prioridad': 'prioridad', 'filtro-estado': 'estado' });
+    const cambiar = (id, datos) => pedir(db.from('necesidades').update(datos).eq('id', id));
+    const una = (id) => filas.find((n) => n.id === id);
+    acciones({
+      publicar: (id) => {
+        if (una(id).publicada) return cambiar(id, { publicada: false });
+        const resumen = prompt('Resumen público (sin datos personales):', una(id).resumen ?? '');
+        return resumen ? cambiar(id, { publicada: true, resumen }) : false;
+      },
+      urgencia: (id) => { const p = prompt('urgente, alta, media o baja', una(id).prioridad); return p ? cambiar(id, { prioridad: slug(p) }) : false; },
+      estado: async (id) => {
+        const e = prompt('pendiente, en-revision, asignado, en-camino, entregado, cancelado o duplicado', una(id).estado);
+        if (!e) return false;
+        await pedir(db.from('pedidos').update({ estado: slug(e) }).eq('id', una(id).pedido_id));
+        await pedir(db.from('necesidades').update({ estado: slug(e) }).eq('pedido_id', una(id).pedido_id));
+      },
+    });
+  },
+  async panelContactos() {
+    const filas = await pedir(db.from('contactos').select('*').order('creado_el', { ascending: false }));
+    $('.lista-registros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${esc(c.categorias.join(', '))}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>${chip('estado', c.estado)}
+      <div class="registro-datos"><p>${esc(c.modalidad)} · ${esc(c.localidad)}</p><p>Matrícula: ${esc(c.matricula)}</p><p>${esc(c.disponibilidad)}</p></div>
+      <div class="grupo-acciones">${enlaceWa(c.whatsapp)}${c.estado === 'publicado' ? boton('Dar de baja', 'baja', c.id) : boton('Publicar', 'publicar', c.id)}</div></li>`).join('');
+    const poner = (id, datos) => pedir(db.from('contactos').update(datos).eq('id', id));
+    acciones({ publicar: (id) => poner(id, { estado: 'publicado', confirmado_el: new Date().toISOString() }), baja: (id) => poner(id, { estado: 'dado-de-baja' }) });
+  },
+  async panelDonaciones() {
+    const filas = await pedir(db.from('donaciones').select('*').order('creado_el', { ascending: false }));
+    $('.lista-registros').innerHTML = filas.map((d) => `<li class="tarjeta tarjeta-registro"><h2 class="registro-titulo">${esc(d.tipos.join(', '))}</h2>${chip('estado', d.estado)}
+      <div class="registro-datos"><p>${d.cantidad} ${esc(d.unidad)} · ${esc(d.localidad)}</p><p>${esc(d.descripcion)}</p><p>${esc(d.disponibilidad)}</p></div>
+      <div class="grupo-acciones">${enlaceWa(d.telefono)}${d.estado === 'pendiente' ? boton('Marcar disponible', 'disponible', d.id) : ''}</div></li>`).join('');
+    acciones({ disponible: (id) => pedir(db.from('donaciones').update({ estado: 'disponible' }).eq('id', id)) });
+  },
+  async asignar() {
+    const id = new URLSearchParams(location.search).get('id');
+    let q = db.from('necesidades').select('*, pedidos(numero)').in('estado', ['pendiente', 'en-revision']);
+    if (id) q = q.eq('id', id);
+    const [n] = await pedir(q.limit(1));
+    if (!n) { $('main form').hidden = $('.solicitud-destacada').hidden = true; return alert('No hay solicitudes para asignar.'); }
+    $('.solicitud-destacada').innerHTML = `<p class="antetitulo-panel">${esc(n.pedidos.numero)}</p><h2 class="titulo-solicitud-destacada" id="titulo-solicitud">${esc(n.categoria)}</h2><p>${esc(n.localidad)} · ${esc(n.barrio)}</p>${chip('prioridad', n.prioridad)}`;
+    const recurso = (nombre, valor, titulo, detalle) => `<label class="tarjeta recurso"><input class="boton-radio" type="radio" name="${nombre}" value="${valor}" required><span class="recurso-nombre">${esc(titulo)}</span><span class="recurso-detalle">${esc(detalle)}</span></label>`;
+    const [donaciones, vehiculos] = document.querySelectorAll('.lista-recursos');
+    donaciones.innerHTML = (await pedir(db.from('donaciones').select('*').eq('estado', 'disponible'))).map((d) => recurso('donacion', d.id, d.tipos.join(', '), `${d.cantidad} ${d.unidad} · ${d.localidad}`)).join('');
+    vehiculos.innerHTML = (await pedir(db.from('contactos').select('*').eq('estado', 'publicado').not('medio_traslado', 'is', null))).map((c) => recurso('vehiculo', c.id, c.medio_traslado, c.nombre)).join('');
+    alEnviar(async (d) => {
+      await pedir(db.rpc('asignar', { p_necesidad: n.id, p_donacion: Number(d.get('donacion')), p_contacto: Number(d.get('vehiculo')) }));
+      location.href = 'operacion-asignada.html';
+    });
+  },
+};
+
+const pagina = document.body.dataset.pagina;
+if (document.body.classList.contains('pagina-panel') && !(await pedir(db.rpc('es_coordinador')).catch(() => false))) {
+  location.replace('acceso-coordinadores.html');
+} else {
+  await paginas[pagina]?.();
+}

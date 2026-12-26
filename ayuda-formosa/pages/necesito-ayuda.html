@@ -7,8 +7,9 @@
   <meta name="description" content="Pedí alimentos, agua, medicamentos, transporte y otros recursos.">
   <link rel="stylesheet" href="../estilos/principal.css">
   <script src="../componentes/componentes.js"></script>
+  <script type="module" src="../js/app.js"></script>
 </head>
-<body>
+<body data-pagina="pedir">
   <encabezado-sitio></encabezado-sitio>
 
   <main class="contenido-principal" id="contenido">
@@ -21,7 +22,7 @@
         <p class="presentacion-texto">Contanos qué está pasando y vamos a intentar conectarte con personas que puedan ayudarte.</p>
       </header>
 
-      <form class="formulario" action="solicitud-recibida.html" method="post">
+      <form class="formulario" method="post">
         <h2 class="titulo-formulario">Tus datos</h2>
 
         <div class="fila-campos">
