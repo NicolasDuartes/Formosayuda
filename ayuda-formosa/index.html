@@ -5,60 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inicio | Ayuda Formosa</title>
   <meta name="description" content="Red solidaria que conecta a quienes necesitan ayuda por las inundaciones en Formosa con personas dispuestas a colaborar.">
-  <link rel="stylesheet" href="estilos/variables.css">
-  <link rel="stylesheet" href="estilos/iconos.css">
-  <link rel="stylesheet" href="estilos/estilos.css">
+  <link rel="stylesheet" href="estilos/principal.css">
+  <script src="componentes/componentes.js"></script>
 </head>
 <body>
-  <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
-
-  <!-- Al confirmar los números, agregar href="tel:NUMERO" a cada enlace -->
-  <aside class="franja-emergencias" aria-label="Teléfonos de emergencia">
-    <div class="contenedor franja-emergencias-contenido">
-      <p class="aviso-emergencias"><span class="icono icono-alerta" aria-hidden="true"></span> Emergencias</p>
-      <ul class="lista-telefonos-emergencia">
-        <li>
-          <a class="telefono-emergencia">
-            Llamar a emergencias
-            <span class="numero-emergencia">[número a confirmar]</span>
-          </a>
-        </li>
-        <li>
-          <a class="telefono-emergencia">
-            Llamar por evacuación
-            <span class="numero-emergencia">[número a confirmar]</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </aside>
-
-  <header class="encabezado">
-    <div class="contenedor encabezado-contenido">
-      <a class="marca" href="index.html">
-        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
-        <span>
-          <span class="marca-nombre">AYUDA FORMOSA</span>
-          <span class="marca-descripcion">RED SOLIDARIA</span>
-        </span>
-      </a>
-
-      <input class="interruptor-menu" type="checkbox" id="interruptor-menu" aria-label="Abrir o cerrar el menú">
-      <label class="boton-menu" for="interruptor-menu">
-        <span class="icono icono-menu" aria-hidden="true"></span><span class="icono icono-cerrar" aria-hidden="true"></span> Menú
-      </label>
-
-      <nav class="menu-principal" aria-label="Menú principal">
-        <ul class="lista-menu">
-          <li><a class="enlace-menu" href="index.html" aria-current="page">Inicio</a></li>
-          <li><a class="enlace-menu" href="necesidades.html">Necesidades</a></li>
-          <li><a class="enlace-menu" href="contactos.html">Contactos</a></li>
-          <li><a class="enlace-menu" href="centros.html">Centros</a></li>
-          <li><a class="enlace-menu" href="quiero-ayudar.html">Quiero ayudar</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <encabezado-sitio></encabezado-sitio>
 
   <main class="contenido-principal" id="contenido">
     <section class="portada">
@@ -82,7 +33,7 @@
               <h3 class="tarjeta-participar-titulo">Necesito ayuda</h3>
             </div>
             <p class="texto-secundario">Solicitá alimentos, agua, medicamentos, transporte y otros recursos.</p>
-            <a class="boton boton-principal boton-ancho-completo" href="necesito-ayuda.html">Solicitar ayuda <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            <a class="boton boton-principal boton-ancho-completo" href="pages/necesito-ayuda.html">Solicitar ayuda <span class="icono icono-flecha" aria-hidden="true"></span></a>
           </li>
           <li class="tarjeta tarjeta-participar">
             <div class="tarjeta-participar-encabezado">
@@ -90,7 +41,7 @@
               <h3 class="tarjeta-participar-titulo">Quiero donar</h3>
             </div>
             <p class="texto-secundario">Ofrecé alimentos, ropa, productos de higiene y otros recursos.</p>
-            <a class="boton boton-donar boton-ancho-completo" href="quiero-donar.html">Realizar una donación <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            <a class="boton boton-donar boton-ancho-completo" href="pages/quiero-donar.html">Realizar una donación <span class="icono icono-flecha" aria-hidden="true"></span></a>
           </li>
           <li class="tarjeta tarjeta-participar">
             <div class="tarjeta-participar-encabezado">
@@ -98,7 +49,7 @@
               <h3 class="tarjeta-participar-titulo">Quiero ayudar</h3>
             </div>
             <p class="texto-secundario">Ofrecé tu ayuda en salud, rescate, traslados, alojamiento u otras tareas.</p>
-            <a class="boton boton-ayudar boton-ancho-completo" href="quiero-ayudar.html">Quiero ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            <a class="boton boton-ayudar boton-ancho-completo" href="pages/quiero-ayudar.html">Quiero ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
           </li>
         </ul>
       </div>
@@ -111,7 +62,7 @@
             <h2 class="titulo-seccion titulo-zonas" id="titulo-zonas">¿Dónde hace falta ayuda?</h2>
             <p class="nota-demostracion">Barrios y solicitudes ficticios · datos de demostración</p>
           </div>
-          <a class="boton boton-secundario" href="necesidades.html">Ver todas las zonas <span class="icono icono-flecha" aria-hidden="true"></span></a>
+          <a class="boton boton-secundario" href="pages/necesidades.html">Ver todas las zonas <span class="icono icono-flecha" aria-hidden="true"></span></a>
         </div>
         <ul class="lista-zonas">
           <li class="tarjeta tarjeta-zona">
@@ -121,7 +72,7 @@
             </div>
             <p class="tarjeta-zona-necesidad">Agua potable y alimentos</p>
             <p class="tarjeta-zona-cantidad">8 solicitudes pendientes</p>
-            <a class="boton boton-secundario boton-ancho-completo" href="necesidades.html">Ver necesidades <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            <a class="boton boton-secundario boton-ancho-completo" href="pages/necesidades.html">Ver necesidades <span class="icono icono-flecha" aria-hidden="true"></span></a>
           </li>
           <li class="tarjeta tarjeta-zona">
             <div class="tarjeta-zona-encabezado">
@@ -130,7 +81,7 @@
             </div>
             <p class="tarjeta-zona-necesidad">Higiene y limpieza</p>
             <p class="tarjeta-zona-cantidad">5 solicitudes pendientes</p>
-            <a class="boton boton-secundario boton-ancho-completo" href="necesidades.html">Ver necesidades <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            <a class="boton boton-secundario boton-ancho-completo" href="pages/necesidades.html">Ver necesidades <span class="icono icono-flecha" aria-hidden="true"></span></a>
           </li>
           <li class="tarjeta tarjeta-zona">
             <div class="tarjeta-zona-encabezado">
@@ -139,7 +90,7 @@
             </div>
             <p class="tarjeta-zona-necesidad">Ropa y transporte</p>
             <p class="tarjeta-zona-cantidad">3 solicitudes pendientes</p>
-            <a class="boton boton-secundario boton-ancho-completo" href="necesidades.html">Ver necesidades <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            <a class="boton boton-secundario boton-ancho-completo" href="pages/necesidades.html">Ver necesidades <span class="icono icono-flecha" aria-hidden="true"></span></a>
           </li>
         </ul>
       </div>
@@ -150,32 +101,14 @@
         <h2 class="titulo-seccion titulo-accesos" id="titulo-accesos">Encontrá ayuda cerca tuyo</h2>
         <p class="texto-accesos">Buscá contactos verificados o consultá dónde recibir ayuda y acercar donaciones.</p>
         <div class="lista-accesos">
-          <a class="boton boton-secundario" href="contactos.html">Ver contactos <span class="icono icono-flecha" aria-hidden="true"></span></a>
-          <a class="boton boton-secundario" href="centros.html">Ver centros y puntos de donación <span class="icono icono-flecha" aria-hidden="true"></span></a>
-          <a class="boton boton-secundario" href="consultar-pedido.html">Consultar mi pedido <span class="icono icono-flecha" aria-hidden="true"></span></a>
+          <a class="boton boton-secundario" href="pages/contactos.html">Ver contactos <span class="icono icono-flecha" aria-hidden="true"></span></a>
+          <a class="boton boton-secundario" href="pages/centros.html">Ver centros y puntos de donación <span class="icono icono-flecha" aria-hidden="true"></span></a>
+          <a class="boton boton-secundario" href="pages/consultar-pedido.html">Consultar mi pedido <span class="icono icono-flecha" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="pie-pagina">
-    <div class="contenedor pie-pagina-contenido">
-      <a class="marca" href="index.html">
-        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
-        <span>
-          <span class="marca-nombre">AYUDA FORMOSA</span>
-          <span class="marca-descripcion">RED SOLIDARIA</span>
-        </span>
-      </a>
-
-      <ul class="lista-enlaces-pie">
-        <li><a class="enlace-pie" href="#">Sobre el proyecto</a></li>
-        <li><a class="enlace-pie" href="#">Contacto</a></li>
-        <li><a class="enlace-pie" href="#">Privacidad</a></li>
-        <li><a class="enlace-pie" href="#">Términos y condiciones</a></li>
-        <li><a class="enlace-pie enlace-pie-destacado" href="acceso-coordinadores.html">Acceso coordinadores</a></li>
-      </ul>
-    </div>
-  </footer>
+  <pie-sitio></pie-sitio>
 </body>
 </html>

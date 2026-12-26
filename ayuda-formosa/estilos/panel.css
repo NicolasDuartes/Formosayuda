@@ -1,6 +1,6 @@
 /* ==========================================================
    PANEL DE COORDINACIÓN
-   Se carga después de estilos.css, solo en las páginas panel-*.html
+   Lo usan las páginas panel-*.html y operacion-asignada.html
    ========================================================== */
 
 .pagina-panel {
@@ -15,7 +15,7 @@
 .navegacion-panel {
   padding: 12px 16px;
   background-color: var(--color-azul-oscuro);
-  color: #ffffff;
+  color: var(--color-blanco);
 }
 
 .marca-panel {
@@ -33,7 +33,7 @@
 
 .nombre-area {
   display: none;
-  color: #abc7e3;
+  color: var(--color-texto-area-panel);
   font-size: 11px;
   font-weight: 700;
 }
@@ -53,7 +53,7 @@
   min-height: 44px;
   padding: 8px 2px;
   border-radius: 8px;
-  background-color: #2a4b6c;
+  background-color: var(--color-panel-enlace);
   font-size: 12px;
   font-weight: 600;
 }
@@ -65,7 +65,7 @@
 
 .enlace-panel:hover,
 .enlace-panel[aria-current="page"] {
-  background-color: #44678c;
+  background-color: var(--color-panel-enlace-activo);
 }
 
 
@@ -445,7 +445,7 @@
 
   .enlace-panel:hover,
   .enlace-panel[aria-current="page"] {
-    background-color: #2a4b6c;
+    background-color: var(--color-panel-enlace);
   }
 
   .contenido-panel {
@@ -474,7 +474,7 @@
 
   .encabezado-columnas {
     border-radius: 7px;
-    background-color: #edf3fa;
+    background-color: var(--color-fondo-columnas);
     color: var(--color-texto-secundario);
     font-size: 12px;
     font-weight: 700;
