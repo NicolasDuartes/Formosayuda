@@ -1,0 +1,81 @@
+# Ayuda Formosa
+
+HTML y CSS puro para el diseño, con JavaScript para los datos. Para verla, hace falta un servidor local, por ejemplo Live Server en VS Code. Abriendo el archivo directamente no se cargan los datos.
+
+## Organización
+
+```
+index.html          Inicio
+pages/              Las demás páginas
+componentes/        Lo que se repite, escrito una sola vez. Lo usan todas las páginas
+js/                 Conexión y lógica de cada página
+supabase/           SQL de la base, ya aplicado
+estilos/            principal.css reúne a los demás
+fuentes/  imagenes/
+```
+
+| Quiero cambiar... | Archivo |
+|---|---|
+| Menú, pie, teléfonos de emergencia, localidades o categorías de las listas | `componentes/componentes.js` (arriba de todo) |
+| Colores, tipografía y medidas | `estilos/variables.css` |
+| Diseño del sitio público | `estilos/estilos.css` |
+| Diseño del panel | `estilos/panel.css` |
+| Íconos (`icono icono-casa`) | `estilos/iconos.css` |
+
+## Crear una página nueva
+
+Guardala en `pages/`. Hereda el encabezado, el pie y los estilos:
+
+```html
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Título | Ayuda Formosa</title>
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
+</head>
+<body>
+  <encabezado-sitio></encabezado-sitio>
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenido-pagina">
+      <volver-inicio></volver-inicio>
+      <!-- Contenido -->
+    </div>
+  </main>
+  <pie-sitio></pie-sitio>
+</body>
+</html>
+```
+
+Las páginas del panel usan `<body class="pagina-panel">` y `<menu-panel></menu-panel>`.
+
+Una lista desplegable se completa sola con `<select data-lista="localidades">`.
+
+Los nombres siguen la forma `bloque-parte`: `tarjeta-contacto`, `tarjeta-contacto-nombre`.
+
+## Para quienes programan la lógica
+
+- **Prioridad:** `prioridad-urgente`, `prioridad-alta`, `prioridad-media`, `prioridad-baja`.
+- **Estado:** `estado-pendiente`, `estado-en-revision`, `estado-asignado`, `estado-en-camino`, `estado-entregado`, `estado-cancelado`, `estado-duplicado`, `estado-disponible`, `estado-publicado`, `estado-dado-de-baja`. Se usan junto con `etiqueta`.
+- **Página:** `data-pagina` en `<body>` indica qué función de `js/app.js` se ejecuta.
+- **Valores:** en la base se guarda `agua-potable`, y `legible()` muestra "Agua potable".
+- **Reportes y recuperar contraseña:** todavía son solo visuales.
+
+## Dar acceso a un coordinador
+
+1. En Supabase, **Authentication > Users > Add user**, con su correo.
+2. En **SQL Editor**, con ese mismo correo:
+
+```sql
+insert into public.coordinadores
+select id from auth.users where email = 'correo@ejemplo.com';
+```
+
+## Antes de publicar
+
+- Completar los teléfonos de emergencia, con una fuente oficial, en `componentes/componentes.js`.
+- Cargar los centros reales en la tabla `centros`.
+- Desactivar el registro público en Authentication y sumar protección contra spam.
+- Crear las páginas del pie: Sobre el proyecto, Contacto, Privacidad y Términos.

@@ -16,7 +16,7 @@
   <main class="contenido-panel">
     <header class="encabezado-panel">
       <div>
-        <p class="antetitulo-panel">COORDINACIÓN / DATOS DE DEMOSTRACIÓN</p>
+        <p class="antetitulo-panel">COORDINACIÓN</p>
         <h1 class="titulo-panel">Gestionar asignaciones</h1>
         <p class="texto-panel">Conectá una solicitud con recursos y transporte.</p>
       </div>
@@ -24,14 +24,8 @@
     </header>
 
     <section class="solicitud-destacada" aria-labelledby="titulo-solicitud">
-      <p class="antetitulo-panel">SOLICITUD DE EJEMPLO / AF-0028</p>
-      <h2 class="titulo-solicitud-destacada" id="titulo-solicitud">Agua potable</h2>
-      <p class="lugar-solicitud-destacada">Formosa · Barrio Ejemplo Norte</p>
-      <p class="texto-secundario">Se necesitan bidones de agua para familias sin suministro.</p>
-      <p class="grupo-etiquetas">
-        <span class="etiqueta prioridad-urgente">Urgente</span>
-        <span class="etiqueta estado-en-revision">En revisión</span>
-      </p>
+      <!-- Se completa desde js/app.js -->
+      <h2 class="titulo-solicitud-destacada" id="titulo-solicitud">Cargando…</h2>
     </section>
 
     <form class="contenido-asignacion" method="post">
@@ -39,35 +33,11 @@
         <fieldset>
           <legend class="titulo-recursos">Donaciones compatibles</legend>
           <div class="lista-recursos">
-            <label class="tarjeta recurso" for="donacion-bidones">
-              <input class="boton-radio" type="radio" id="donacion-bidones" name="donacion" value="donacion-bidones" required>
-              <span class="recurso-nombre">Bidones de agua potable</span>
-              <span class="etiqueta estado-disponible">Disponible</span>
-              <span class="recurso-detalle">20 bidones de 5 L · Formosa · Barrio Ejemplo Norte</span>
-            </label>
-            <label class="tarjeta recurso" for="donacion-agua-envasada">
-              <input class="boton-radio" type="radio" id="donacion-agua-envasada" name="donacion" value="donacion-agua-envasada" required>
-              <span class="recurso-nombre">Agua envasada</span>
-              <span class="etiqueta estado-disponible">Disponible</span>
-              <span class="recurso-detalle">12 cajas · Clorinda · Barrio Ejemplo Centro</span>
-            </label>
           </div>
         </fieldset>
         <fieldset>
           <legend class="titulo-recursos">Vehículos de contactos</legend>
           <div class="lista-recursos">
-            <label class="tarjeta recurso" for="vehiculo-camioneta">
-              <input class="boton-radio" type="radio" id="vehiculo-camioneta" name="vehiculo" value="vehiculo-camioneta" required>
-              <span class="recurso-nombre">Camioneta</span>
-              <span class="etiqueta estado-disponible">Disponible</span>
-              <span class="recurso-detalle">Red Solidaria del Río · Traslado de donaciones</span>
-            </label>
-            <label class="tarjeta recurso" for="vehiculo-lancha">
-              <input class="boton-radio" type="radio" id="vehiculo-lancha" name="vehiculo" value="vehiculo-lancha" required>
-              <span class="recurso-nombre">Lancha</span>
-              <span class="etiqueta estado-disponible">Disponible</span>
-              <span class="recurso-detalle">Equipo Rescate del Estero · Rescate y traslado de animales</span>
-            </label>
           </div>
           <p class="texto-secundario">Solo contactos publicados con una categoría de traslado.</p>
           <a class="boton boton-secundario" href="panel-contactos.html">Ver contactos de coordinación</a>
