@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Necesidades por zona | Ayuda Formosa</title>
+  <meta name="description" content="Consultá dónde hace falta ayuda en Formosa.">
+  <link rel="stylesheet" href="estilos/variables.css">
+  <link rel="stylesheet" href="estilos/iconos.css">
+  <link rel="stylesheet" href="estilos/estilos.css">
+</head>
+<body>
+  <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- Al confirmar los números, agregar href="tel:NUMERO" a cada enlace -->
+  <aside class="franja-emergencias" aria-label="Teléfonos de emergencia">
+    <div class="contenedor franja-emergencias-contenido">
+      <p class="aviso-emergencias"><span class="icono icono-alerta" aria-hidden="true"></span> Emergencias</p>
+      <ul class="lista-telefonos-emergencia">
+        <li>
+          <a class="telefono-emergencia">
+            Llamar a emergencias
+            <span class="numero-emergencia">[número a confirmar]</span>
+          </a>
+        </li>
+        <li>
+          <a class="telefono-emergencia">
+            Llamar por evacuación
+            <span class="numero-emergencia">[número a confirmar]</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <a class="marca" href="index.html">
+        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
+        <span>
+          <span class="marca-nombre">AYUDA FORMOSA</span>
+          <span class="marca-descripcion">RED SOLIDARIA</span>
+        </span>
+      </a>
+
+      <input class="interruptor-menu" type="checkbox" id="interruptor-menu" aria-label="Abrir o cerrar el menú">
+      <label class="boton-menu" for="interruptor-menu">
+        <span class="icono icono-menu" aria-hidden="true"></span><span class="icono icono-cerrar" aria-hidden="true"></span> Menú
+      </label>
+
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul class="lista-menu">
+          <li><a class="enlace-menu" href="index.html">Inicio</a></li>
+          <li><a class="enlace-menu" href="necesidades.html" aria-current="page">Necesidades</a></li>
+          <li><a class="enlace-menu" href="contactos.html">Contactos</a></li>
+          <li><a class="enlace-menu" href="centros.html">Centros</a></li>
+          <li><a class="enlace-menu" href="quiero-ayudar.html">Quiero ayudar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenido-pagina">
+      <a class="enlace-volver" href="index.html"><span class="icono icono-volver" aria-hidden="true"></span> Volver al inicio</a>
+
+      <header class="presentacion-pagina">
+        <p class="presentacion-antetitulo"><span class="icono icono-ubicacion" aria-hidden="true"></span> CONSULTA PÚBLICA</p>
+        <h1 class="presentacion-titulo">Necesidades por zona</h1>
+        <p class="presentacion-texto">Consultá dónde hace falta ayuda, sin registrarte.</p>
+        <p class="nota-demostracion">Barrios y solicitudes ficticios · demostración</p>
+      </header>
+
+      <div class="distribucion-necesidades">
+        <form class="tarjeta filtros-necesidades" aria-labelledby="titulo-filtros">
+          <h2 class="titulo-filtros" id="titulo-filtros"><span class="icono icono-buscar" aria-hidden="true"></span> Buscar y filtrar</h2>
+          <div class="campo">
+            <label class="nombre-campo" for="filtro-localidad">Localidad</label>
+            <select class="lista-desplegable" id="filtro-localidad" name="filtro-localidad">
+              <option value="">Todas las localidades</option>
+              <option value="formosa">Formosa</option>
+              <option value="clorinda">Clorinda</option>
+              <option value="el-colorado">El Colorado</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="filtro-barrio">Barrio</label>
+            <select class="lista-desplegable" id="filtro-barrio" name="filtro-barrio">
+              <option value="">Todos los barrios</option>
+              <option value="barrio-ejemplo-norte">Barrio Ejemplo Norte</option>
+              <option value="barrio-ejemplo-centro">Barrio Ejemplo Centro</option>
+              <option value="barrio-ejemplo-sur">Barrio Ejemplo Sur</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="filtro-categoria">Categoría</label>
+            <select class="lista-desplegable" id="filtro-categoria" name="filtro-categoria">
+              <option value="">Todas las categorías</option>
+              <option value="alimentos">Alimentos</option>
+              <option value="agua-potable">Agua potable</option>
+              <option value="medicamentos">Medicamentos</option>
+              <option value="ropa-y-calzado">Ropa y calzado</option>
+              <option value="higiene-y-limpieza">Higiene y limpieza</option>
+              <option value="transporte">Transporte</option>
+              <option value="alojamiento">Alojamiento</option>
+              <option value="otros">Otros</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="filtro-prioridad">Prioridad</label>
+            <select class="lista-desplegable" id="filtro-prioridad" name="filtro-prioridad">
+              <option value="">Todas las prioridades</option>
+              <option value="urgente">Urgente</option>
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+        </form>
+
+        <section aria-labelledby="titulo-resultados">
+          <div class="encabezado-resultados">
+            <h2 class="titulo-resultados" id="titulo-resultados">Solicitudes publicadas</h2>
+            <span class="etiqueta">6 ejemplos</span>
+          </div>
+          <ul class="lista-necesidades">
+            <li class="tarjeta tarjeta-necesidad">
+              <div class="tarjeta-necesidad-encabezado">
+                <span class="distintivo-icono"><span class="icono icono-agua" aria-hidden="true"></span></span>
+                <div class="tarjeta-necesidad-datos">
+                  <h3 class="tarjeta-necesidad-titulo">Agua potable</h3>
+                  <p class="tarjeta-necesidad-lugar">Formosa · Barrio Ejemplo Norte</p>
+                </div>
+                <span class="etiqueta prioridad-urgente">Urgente</span>
+              </div>
+              <p>Se necesitan bidones de agua potable para familias que no cuentan con suministro.</p>
+              <p class="tarjeta-necesidad-estado">
+                <span class="etiqueta estado-pendiente">Pendiente</span>
+                <time datetime="2026-12-24">24 dic 2026</time>
+              </p>
+              <a class="boton boton-secundario" href="quiero-donar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            </li>
+            <li class="tarjeta tarjeta-necesidad">
+              <div class="tarjeta-necesidad-encabezado">
+                <span class="distintivo-icono"><span class="icono icono-alimentos" aria-hidden="true"></span></span>
+                <div class="tarjeta-necesidad-datos">
+                  <h3 class="tarjeta-necesidad-titulo">Alimentos</h3>
+                  <p class="tarjeta-necesidad-lugar">Formosa · Barrio Ejemplo Norte</p>
+                </div>
+                <span class="etiqueta prioridad-alta">Alta</span>
+              </div>
+              <p>Se solicitan alimentos no perecederos para armar módulos familiares.</p>
+              <p class="tarjeta-necesidad-estado">
+                <span class="etiqueta estado-en-revision">En revisión</span>
+                <time datetime="2026-12-24">24 dic 2026</time>
+              </p>
+              <a class="boton boton-secundario" href="quiero-donar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            </li>
+            <li class="tarjeta tarjeta-necesidad">
+              <div class="tarjeta-necesidad-encabezado">
+                <span class="distintivo-icono"><span class="icono icono-limpieza" aria-hidden="true"></span></span>
+                <div class="tarjeta-necesidad-datos">
+                  <h3 class="tarjeta-necesidad-titulo">Higiene y limpieza</h3>
+                  <p class="tarjeta-necesidad-lugar">Clorinda · Barrio Ejemplo Centro</p>
+                </div>
+                <span class="etiqueta prioridad-media">Media</span>
+              </div>
+              <p>Se necesitan jabón, lavandina y bolsas para la limpieza de espacios comunes.</p>
+              <p class="tarjeta-necesidad-estado">
+                <span class="etiqueta estado-pendiente">Pendiente</span>
+                <time datetime="2026-12-23">23 dic 2026</time>
+              </p>
+              <a class="boton boton-secundario" href="quiero-donar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            </li>
+            <li class="tarjeta tarjeta-necesidad">
+              <div class="tarjeta-necesidad-encabezado">
+                <span class="distintivo-icono"><span class="icono icono-camion" aria-hidden="true"></span></span>
+                <div class="tarjeta-necesidad-datos">
+                  <h3 class="tarjeta-necesidad-titulo">Transporte</h3>
+                  <p class="tarjeta-necesidad-lugar">El Colorado · Barrio Ejemplo Sur</p>
+                </div>
+                <span class="etiqueta prioridad-baja">Baja</span>
+              </div>
+              <p>Se busca apoyo para trasladar cajas de ropa a un punto de distribución.</p>
+              <p class="tarjeta-necesidad-estado">
+                <span class="etiqueta estado-asignado">Asignado</span>
+                <time datetime="2026-12-22">22 dic 2026</time>
+              </p>
+            </li>
+            <li class="tarjeta tarjeta-necesidad">
+              <div class="tarjeta-necesidad-encabezado">
+                <span class="distintivo-icono"><span class="icono icono-camion" aria-hidden="true"></span></span>
+                <div class="tarjeta-necesidad-datos">
+                  <h3 class="tarjeta-necesidad-titulo">Transporte</h3>
+                  <p class="tarjeta-necesidad-lugar">Formosa · Barrio Ejemplo Norte</p>
+                </div>
+                <span class="etiqueta prioridad-baja">Baja</span>
+              </div>
+              <p>Hace falta un vehículo para trasladar módulos familiares a un punto de distribución.</p>
+              <p class="tarjeta-necesidad-estado">
+                <span class="etiqueta estado-pendiente">Pendiente</span>
+                <time datetime="2026-12-22">22 dic 2026</time>
+              </p>
+              <a class="boton boton-secundario" href="quiero-ayudar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            </li>
+            <li class="tarjeta tarjeta-necesidad">
+              <div class="tarjeta-necesidad-encabezado">
+                <span class="distintivo-icono"><span class="icono icono-casa" aria-hidden="true"></span></span>
+                <div class="tarjeta-necesidad-datos">
+                  <h3 class="tarjeta-necesidad-titulo">Alojamiento</h3>
+                  <p class="tarjeta-necesidad-lugar">Clorinda · Barrio Ejemplo Centro</p>
+                </div>
+                <span class="etiqueta prioridad-baja">Baja</span>
+              </div>
+              <p>Se busca alojamiento temporal para dos familias.</p>
+              <p class="tarjeta-necesidad-estado">
+                <span class="etiqueta estado-pendiente">Pendiente</span>
+                <time datetime="2026-12-22">22 dic 2026</time>
+              </p>
+              <a class="boton boton-secundario" href="quiero-ayudar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor pie-pagina-contenido">
+      <a class="marca" href="index.html">
+        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
+        <span>
+          <span class="marca-nombre">AYUDA FORMOSA</span>
+          <span class="marca-descripcion">RED SOLIDARIA</span>
+        </span>
+      </a>
+
+      <ul class="lista-enlaces-pie">
+        <li><a class="enlace-pie" href="#">Sobre el proyecto</a></li>
+        <li><a class="enlace-pie" href="#">Contacto</a></li>
+        <li><a class="enlace-pie" href="#">Privacidad</a></li>
+        <li><a class="enlace-pie" href="#">Términos y condiciones</a></li>
+        <li><a class="enlace-pie enlace-pie-destacado" href="acceso-coordinadores.html">Acceso coordinadores</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

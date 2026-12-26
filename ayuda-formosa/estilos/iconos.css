@@ -1,0 +1,109 @@
+/* ==========================================================
+   ICONOS
+   Uso: <span class="icono icono-casa" aria-hidden="true"></span>
+   El icono toma el color del texto (color) y su tamaño
+   se cambia con la variable --tamano-icono.
+   ========================================================== */
+
+.icono {
+  --tamano-icono: 18px;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--tamano-icono);
+  height: var(--tamano-icono);
+  background-color: currentColor;
+  -webkit-mask: var(--dibujo-icono) center / contain no-repeat;
+  mask: var(--dibujo-icono) center / contain no-repeat;
+}
+
+.icono-alerta {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='19' height='19' viewBox='0 0 19 19' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.50002 6.33333V10.2917M9.50002 13.4583H9.50794M8.15419 3.56249L2.29585 14.25C2.23443 14.4221 2.21354 14.606 2.23483 14.7875C2.25612 14.969 2.31901 15.1431 2.41859 15.2964C2.51818 15.4496 2.65178 15.5777 2.809 15.6709C2.96621 15.764 3.1428 15.8196 3.32502 15.8333H15.675C15.8572 15.8196 16.0338 15.764 16.191 15.6709C16.3483 15.5777 16.4819 15.4496 16.5814 15.2964C16.681 15.1431 16.7439 14.969 16.7652 14.7875C16.7865 14.606 16.7656 14.4221 16.7042 14.25L10.8459 3.56249C10.7039 3.33337 10.5057 3.14429 10.2702 3.01317C10.0347 2.88205 9.76958 2.81323 9.50002 2.81323C9.23046 2.81323 8.96537 2.88205 8.72985 3.01317C8.49433 3.14429 8.29618 3.33337 8.15419 3.56249Z' stroke-width='1.34583' stroke-linecap='round' stroke-linejoin='round' stroke='%2392400E'/%3E%3C/svg%3E");
+}
+
+.icono-marca {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 7.5L10 2.5L17.5 7.5V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V7.5ZM10 14.1667L7.33333 11.5833C7.03496 11.285 6.86734 10.8803 6.86734 10.4583C6.86734 10.0364 7.03496 9.6317 7.33333 9.33333C7.6317 9.03496 8.03638 8.86734 8.45833 8.86734C8.88029 8.86734 9.28496 9.03496 9.58333 9.33333L10 9.75L10.4167 9.33333C10.715 9.03496 11.1197 8.86734 11.5417 8.86734C11.9636 8.86734 12.3683 9.03496 12.6667 9.33333C12.965 9.6317 13.1327 10.0364 13.1327 10.4583C13.1327 10.8803 12.965 11.285 12.6667 11.5833L10 14.1667Z' stroke-width='1.41667' stroke-linecap='round' stroke-linejoin='round' stroke='white'/%3E%3C/svg%3E");
+}
+
+.icono-ubicacion {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11.6666 5.83334C11.6666 9.33334 6.99998 12.25 6.99998 12.25C6.99998 12.25 2.33331 9.33334 2.33331 5.83334C2.33331 4.59566 2.82498 3.40868 3.70015 2.53351C4.57532 1.65834 5.7623 1.16667 6.99998 1.16667C8.23766 1.16667 9.42464 1.65834 10.2998 2.53351C11.175 3.40868 11.6666 4.59566 11.6666 5.83334ZM6.99998 4.08334C6.53585 4.08334 6.09073 4.26771 5.76254 4.5959C5.43435 4.92409 5.24998 5.36921 5.24998 5.83334C5.24998 6.29747 5.43435 6.74259 5.76254 7.07078C6.09073 7.39896 6.53585 7.58334 6.99998 7.58334C7.46411 7.58334 7.90923 7.39896 8.23742 7.07078C8.56561 6.74259 8.74998 6.29747 8.74998 5.83334C8.74998 5.36921 8.56561 4.92409 8.23742 4.5959C7.90923 4.26771 7.46411 4.08334 6.99998 4.08334Z' stroke-width='0.991667' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-corazon {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.83331 11V14.6667L5.49998 18.3333H9.16665V16.5L6.41665 13.75H4.58331M20.1666 11V14.6667L16.5 18.3333H12.8333V16.5L15.5833 13.75H17.4166M11 11.9167L7.24165 8.25C6.91066 7.80869 6.74997 7.26279 6.78908 6.71254C6.82818 6.16229 7.06446 5.64461 7.45453 5.25454C7.84459 4.86448 8.36227 4.6282 8.91253 4.5891C9.46278 4.54999 10.0087 4.71068 10.45 5.04166L11 5.59166L11.55 5.04166C11.9913 4.71068 12.5372 4.54999 13.0874 4.5891C13.6377 4.6282 14.1554 4.86448 14.5454 5.25454C14.9355 5.64461 15.1718 6.16229 15.2109 6.71254C15.25 7.26279 15.0893 7.80869 14.7583 8.25L11 11.9167Z' stroke-width='1.55833' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-flecha {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.83333 8.5H13.4583M9.20833 12.75L13.4583 8.5L9.20833 4.25' stroke-width='1.20417' stroke-linecap='round' stroke-linejoin='round' stroke='white'/%3E%3C/svg%3E");
+}
+
+.icono-caja {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.875 4.58333L11 2.75L19.25 6.41667V15.5833L11 19.25L2.75 15.5833V6.41667L6.875 4.58333ZM2.75 6.41667L11 10.0833M6.875 4.58333L15.125 8.25M19.25 6.41667L15.125 8.25M11 19.25V10.0833M11 10.0833L15.125 8.25' stroke-width='1.55833' stroke-linecap='round' stroke-linejoin='round' stroke='%23166534'/%3E%3C/svg%3E");
+}
+
+.icono-camion {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.75 8.24999V4.58333H1.83333V15.5833H5.49999M13.75 8.24999V15.5833M13.75 8.24999H17.4167L20.1667 11.9167V15.5833H18.3333M13.75 15.5833H9.16666M13.75 15.5833H14.6667M9.16666 15.5833H5.49999M9.16666 15.5833C9.16666 16.0696 8.97351 16.5359 8.62969 16.8797C8.28587 17.2235 7.81956 17.4167 7.33333 17.4167C6.8471 17.4167 6.38078 17.2235 6.03697 16.8797C5.69315 16.5359 5.49999 16.0696 5.49999 15.5833M18.3333 15.5833H14.6667M18.3333 15.5833C18.3333 16.0696 18.1402 16.5359 17.7964 16.8797C17.4525 17.2235 16.9862 17.4167 16.5 17.4167C16.0138 17.4167 15.5475 17.2235 15.2036 16.8797C14.8598 16.5359 14.6667 16.0696 14.6667 15.5833' stroke-width='1.55833' stroke-linecap='round' stroke-linejoin='round' stroke='%2316324F'/%3E%3C/svg%3E");
+}
+
+.icono-volver {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 9H3M7.5 13.5L3 9L7.5 4.5' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-desplegar {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4.25 6.375L8.5 10.625L12.75 6.375' stroke-width='1.23958' stroke-linecap='round' stroke-linejoin='round' stroke='%23475569'/%3E%3C/svg%3E");
+}
+
+.icono-informacion {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='19' height='19' viewBox='0 0 19 19' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.50004 7.91665V13.4583M9.50004 5.54165H9.50796M17.4167 9.49998C17.4167 7.40035 16.5826 5.38671 15.098 3.90205C13.6133 2.41739 11.5997 1.58331 9.50004 1.58331C7.40041 1.58331 5.38678 2.41739 3.90211 3.90205C2.41745 5.38671 1.58337 7.40035 1.58337 9.49998C1.58337 11.5996 2.41745 13.6132 3.90211 15.0979C5.38678 16.5826 7.40041 17.4166 9.50004 17.4166C11.5997 17.4166 13.6133 16.5826 15.098 15.0979C16.5826 13.6132 17.4167 11.5996 17.4167 9.49998Z' stroke-width='1.38542' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-buscar {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='19' height='19' viewBox='0 0 19 19' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11.875 11.875L15.8333 15.8333M7.91667 2.375C7.18892 2.375 6.46831 2.51834 5.79596 2.79683C5.12362 3.07533 4.51271 3.48353 3.99812 3.99812C3.48353 4.51271 3.07533 5.12362 2.79683 5.79596C2.51834 6.46831 2.375 7.18892 2.375 7.91667C2.375 8.64441 2.51834 9.36503 2.79683 10.0374C3.07533 10.7097 3.48353 11.3206 3.99812 11.8352C4.51271 12.3498 5.12362 12.758 5.79596 13.0365C6.46831 13.315 7.18892 13.4583 7.91667 13.4583C9.38641 13.4583 10.796 12.8745 11.8352 11.8352C12.8745 10.796 13.4583 9.38641 13.4583 7.91667C13.4583 6.44693 12.8745 5.03738 11.8352 3.99812C10.796 2.95885 9.38641 2.375 7.91667 2.375Z' stroke-width='1.38542' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-agua {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 11.25C5.97844 11.9313 6.18953 12.5996 6.5985 13.1449C7.00747 13.6902 7.58994 14.0799 8.25 14.25M9 1.5C6.75 5.25 3.75 7.5 3.75 11.25C3.75 12.6424 4.30312 13.9777 5.28769 14.9623C6.27226 15.9469 7.60761 16.5 9 16.5C10.3924 16.5 11.7277 15.9469 12.7123 14.9623C13.6969 13.9777 14.25 12.6424 14.25 11.25C14.25 7.5 11.25 5.25 9 1.5Z' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-alimentos {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.75 6C5.25 4.5 8.25 3.75 6.75 2.25M10.5 6C9 4.5 12 3.75 10.5 2.25M3 9H15C15 10.3924 14.4469 11.7277 13.4623 12.7123C12.4777 13.6969 11.1424 14.25 9.75 14.25H8.25C6.85761 14.25 5.52226 13.6969 4.53769 12.7123C3.55312 11.7277 3 10.3924 3 9Z' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-limpieza {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.5 6V3H13.5M9.75 3V6M6.75 11.25H11.25M6 6H12L13.5 9.75V15H4.5V9.75L6 6Z' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-casa {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='21' height='21' viewBox='0 0 21 21' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.875 17.5V11.375H13.125V17.5M2.625 8.75L10.5 2.625L18.375 8.75V17.5H2.625V8.75Z' stroke-width='1.53125' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-candado {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='21' height='21' viewBox='0 0 21 21' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 8.75V6.125C7 5.19674 7.36875 4.3065 8.02513 3.65013C8.6815 2.99375 9.57174 2.625 10.5 2.625C11.4283 2.625 12.3185 2.99375 12.9749 3.65013C13.6313 4.3065 14 5.19674 14 6.125V8.75M10.5 12.25V14.875M5.25 8.75H15.75V18.375H5.25V8.75Z' stroke-width='1.53125' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-resumen {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.125 2.125H7.08333V7.08333H2.125V2.125ZM9.91667 2.125H14.875V7.08333H9.91667V2.125ZM2.125 9.91667H7.08333V14.875H2.125V9.91667ZM9.91667 9.91667H14.875V14.875H9.91667V9.91667Z' stroke-width='1.23958' stroke-linecap='round' stroke-linejoin='round' stroke='%23DEEBFA'/%3E%3C/svg%3E");
+}
+
+.icono-asignacion {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5.66634 14.875L2.83301 12.0417V2.125M2.83301 12.0417L5.66634 9.20833M11.333 2.125L14.1663 4.95833V14.875M14.1663 4.95833L11.333 7.79167M7.08301 8.5H9.91634' stroke-width='1.23958' stroke-linecap='round' stroke-linejoin='round' stroke='%23DEEBFA'/%3E%3C/svg%3E");
+}
+
+.icono-persona {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.83301 14.875V13.4583C2.83301 12.519 3.20615 11.6182 3.87034 10.954C4.53453 10.2898 5.43537 9.91667 6.37467 9.91667H10.6247C11.564 9.91667 12.4648 10.2898 13.129 10.954C13.7932 11.6182 14.1663 12.519 14.1663 13.4583V14.875M8.49967 2.125C7.74823 2.125 7.02756 2.42351 6.49621 2.95486C5.96485 3.48622 5.66634 4.20689 5.66634 4.95833C5.66634 5.70978 5.96485 6.43045 6.49621 6.9618C7.02756 7.49316 7.74823 7.79167 8.49967 7.79167C9.25112 7.79167 9.97179 7.49316 10.5031 6.9618C11.0345 6.43045 11.333 5.70978 11.333 4.95833C11.333 4.20689 11.0345 3.48622 10.5031 2.95486C9.97179 2.42351 9.25112 2.125 8.49967 2.125Z' stroke-width='1.23958' stroke-linecap='round' stroke-linejoin='round' stroke='%23DEEBFA'/%3E%3C/svg%3E");
+}
+
+.icono-documento {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 6.75H12M6 9.75H12M6 12.75H9.75M3.75 2.25H12L14.25 4.5V15.75H3.75V2.25Z' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round' stroke='%232563EB'/%3E%3C/svg%3E");
+}
+
+.icono-confirmado {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.75 9L6.75 12L14.25 4.5' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round' stroke='%23166534'/%3E%3C/svg%3E");
+}
+
+.icono-menu {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.33301 5H16.6663M3.33301 10H16.6663M3.33301 15H16.6663' stroke-width='1.41667' stroke-linecap='round' stroke-linejoin='round' stroke='%2316324F'/%3E%3C/svg%3E");
+}
+
+.icono-cerrar {
+  --dibujo-icono: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 5L15 15M15 5L5 15' stroke-width='1.41667' stroke-linecap='round' stroke-linejoin='round' stroke='%2316324F'/%3E%3C/svg%3E");
+}

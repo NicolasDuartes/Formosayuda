@@ -1,0 +1,495 @@
+/* ==========================================================
+   PANEL DE COORDINACIÓN
+   Se carga después de estilos.css, solo en las páginas panel-*.html
+   ========================================================== */
+
+.pagina-panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+
+/* ---------- Navegación ---------- */
+
+.navegacion-panel {
+  padding: 12px 16px;
+  background-color: var(--color-azul-oscuro);
+  color: #ffffff;
+}
+
+.marca-panel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-block: 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.marca-panel .icono {
+  --tamano-icono: 21px;
+}
+
+.nombre-area {
+  display: none;
+  color: #abc7e3;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lista-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.enlace-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 2px;
+  border-radius: 8px;
+  background-color: #2a4b6c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.enlace-panel .icono {
+  --tamano-icono: 17px;
+  display: none;
+}
+
+.enlace-panel:hover,
+.enlace-panel[aria-current="page"] {
+  background-color: #44678c;
+}
+
+
+/* ---------- Contenido ---------- */
+
+.contenido-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  padding: 18px 16px 28px;
+}
+
+.encabezado-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.antetitulo-panel {
+  color: var(--color-azul-principal);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.titulo-panel {
+  margin-block: 4px;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.texto-panel {
+  color: var(--color-texto-secundario);
+  font-size: 15px;
+}
+
+
+/* ---------- Indicadores ---------- */
+
+.lista-indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tarjeta-indicador {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px;
+}
+
+.tarjeta-indicador .distintivo-icono {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.cantidad-indicador {
+  color: var(--color-azul-oscuro);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.nombre-indicador {
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+
+/* ---------- Solicitudes recientes ---------- */
+
+.seccion-solicitudes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+}
+
+.filtros-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.filtros-panel .lista-desplegable {
+  min-height: 44px;
+  padding-block: 8px;
+  background-color: var(--color-fondo-pagina);
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+.encabezado-columnas {
+  display: none;
+}
+
+.lista-solicitudes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.solicitud {
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+}
+
+.solicitud-datos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "categoria prioridad"
+    "numero    numero"
+    "lugar     lugar"
+    "estado    fecha";
+  align-items: center;
+  gap: 6px 9px;
+  padding: 11px;
+  background-color: var(--color-fondo-pagina);
+  font-size: 13px;
+}
+
+.solicitud-numero {
+  grid-area: numero;
+  color: var(--color-azul-principal);
+  font-weight: 600;
+}
+
+.solicitud-categoria {
+  grid-area: categoria;
+  color: var(--color-texto);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.solicitud-lugar {
+  grid-area: lugar;
+}
+
+.solicitud-prioridad {
+  grid-area: prioridad;
+  justify-self: end;
+}
+
+.solicitud-estado {
+  grid-area: estado;
+}
+
+.solicitud-fecha {
+  grid-area: fecha;
+}
+
+.grupo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.solicitud .grupo-acciones {
+  padding: 7px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.grupo-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+
+/* ---------- Donaciones y contactos ---------- */
+
+.lista-registros {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.tarjeta-registro {
+  display: grid;
+  gap: 12px;
+}
+
+.registro-encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.registro-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.registro-titulo .icono {
+  color: var(--color-azul-principal);
+}
+
+.registro-categoria {
+  color: var(--color-azul-principal);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.registro-datos {
+  display: grid;
+  gap: 5px;
+  color: var(--color-texto-secundario);
+}
+
+
+/* ---------- Asignaciones ---------- */
+
+.solicitud-destacada {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 18px;
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-fondo-celeste);
+}
+
+.titulo-solicitud-destacada {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lugar-solicitud-destacada {
+  color: var(--color-azul-oscuro);
+  font-weight: 600;
+}
+
+.distribucion-recursos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.contenido-asignacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.distribucion-recursos .texto-secundario {
+  margin-block: 10px;
+}
+
+.titulo-recursos {
+  color: var(--color-azul-oscuro);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lista-recursos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  margin-top: 10px;
+}
+
+/* La tarjeta completa funciona como opción para elegir el recurso */
+.recurso {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  cursor: pointer;
+}
+
+.recurso:hover,
+.recurso:has(:checked) {
+  border-color: var(--color-azul-principal);
+}
+
+.recurso:has(:checked) {
+  background-color: var(--color-fondo-azul-suave);
+}
+
+.recurso:has(:focus-visible) {
+  outline: 3px solid var(--color-azul-principal);
+  outline-offset: 2px;
+}
+
+.recurso-nombre {
+  color: var(--color-azul-oscuro);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.recurso-detalle {
+  grid-column: 2 / -1;
+  color: var(--color-texto-secundario);
+  font-size: 13px;
+}
+
+.seccion-estado {
+  display: grid;
+  gap: 12px;
+}
+
+
+/* ---------- Pantallas medianas y grandes ---------- */
+
+@media (min-width: 345px) {
+  .lista-panel {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+
+@media (min-width: 640px) {
+  .encabezado-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .encabezado-panel .boton {
+    flex-shrink: 0;
+  }
+
+  .lista-indicadores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filtros-panel {
+    display: flex;
+  }
+
+  .filtros-panel .lista-desplegable {
+    width: auto;
+    font-size: 13px;
+  }
+
+  .seccion-estado .boton {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .pagina-panel {
+    grid-template-rows: 1fr;
+    grid-template-columns: 221px minmax(0, 1fr);
+  }
+
+  .navegacion-panel {
+    padding: 22px 15px;
+  }
+
+  .nombre-area {
+    display: block;
+    margin-block: 14px;
+  }
+
+  .lista-panel {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .enlace-panel {
+    justify-content: flex-start;
+    padding: 10px;
+    background-color: transparent;
+    font-size: 14px;
+  }
+
+  .enlace-panel .icono {
+    display: inline-block;
+  }
+
+  .enlace-panel:hover,
+  .enlace-panel[aria-current="page"] {
+    background-color: #2a4b6c;
+  }
+
+  .contenido-panel {
+    gap: 19px;
+    padding: 28px;
+  }
+
+  .tarjeta-indicador {
+    padding: 15px;
+  }
+
+  .distribucion-recursos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Las solicitudes pasan de tarjetas a filas con columnas */
+@media (min-width: 1100px) {
+  .encabezado-columnas,
+  .solicitud-datos {
+    display: grid;
+    grid-template-columns: 0.8fr 1.4fr 2fr 0.8fr 1fr 1fr;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .encabezado-columnas {
+    border-radius: 7px;
+    background-color: #edf3fa;
+    color: var(--color-texto-secundario);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .solicitud-datos {
+    grid-template-areas: "numero categoria lugar prioridad estado fecha";
+  }
+
+  .solicitud-prioridad {
+    justify-self: start;
+  }
+
+  .solicitud-categoria {
+    font-size: 13px;
+    font-weight: 600;
+  }
+}

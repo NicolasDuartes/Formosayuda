@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestionar asignaciones | Ayuda Formosa</title>
+  <meta name="description" content="Panel de coordinación de Ayuda Formosa.">
+  <link rel="stylesheet" href="estilos/variables.css">
+  <link rel="stylesheet" href="estilos/iconos.css">
+  <link rel="stylesheet" href="estilos/estilos.css">
+  <link rel="stylesheet" href="estilos/panel.css">
+  <meta name="robots" content="noindex">
+</head>
+<body class="pagina-panel">
+  <nav class="navegacion-panel" aria-label="Panel de coordinación">
+    <a class="marca-panel" href="index.html"><span class="icono icono-casa" aria-hidden="true"></span> AYUDA FORMOSA</a>
+    <p class="nombre-area">COORDINACIÓN</p>
+    <ul class="lista-panel">
+      <li><a class="enlace-panel" href="panel-resumen.html"><span class="icono icono-resumen" aria-hidden="true"></span> Resumen</a></li>
+      <li><a class="enlace-panel" href="panel-donaciones.html"><span class="icono icono-caja" aria-hidden="true"></span> Donaciones</a></li>
+      <li><a class="enlace-panel" href="panel-asignaciones.html" aria-current="page"><span class="icono icono-asignacion" aria-hidden="true"></span> Asignaciones</a></li>
+      <li><a class="enlace-panel" href="panel-contactos.html"><span class="icono icono-persona" aria-hidden="true"></span> Contactos</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-panel">
+    <header class="encabezado-panel">
+      <div>
+        <p class="antetitulo-panel">COORDINACIÓN / DATOS DE DEMOSTRACIÓN</p>
+        <h1 class="titulo-panel">Gestionar asignaciones</h1>
+        <p class="texto-panel">Conectá una solicitud con recursos y transporte.</p>
+      </div>
+      <a class="boton boton-secundario" href="panel-resumen.html">Volver al resumen</a>
+    </header>
+
+    <section class="solicitud-destacada" aria-labelledby="titulo-solicitud">
+      <p class="antetitulo-panel">SOLICITUD DE EJEMPLO / AF-0028</p>
+      <h2 class="titulo-solicitud-destacada" id="titulo-solicitud">Agua potable</h2>
+      <p class="lugar-solicitud-destacada">Formosa · Barrio Ejemplo Norte</p>
+      <p class="texto-secundario">Se necesitan bidones de agua para familias sin suministro.</p>
+      <p class="grupo-etiquetas">
+        <span class="etiqueta prioridad-urgente">Urgente</span>
+        <span class="etiqueta estado-en-revision">En revisión</span>
+      </p>
+    </section>
+
+    <form class="contenido-asignacion" action="operacion-asignada.html" method="post">
+      <div class="distribucion-recursos">
+        <fieldset>
+          <legend class="titulo-recursos">Donaciones compatibles</legend>
+          <div class="lista-recursos">
+            <label class="tarjeta recurso" for="donacion-bidones">
+              <input class="boton-radio" type="radio" id="donacion-bidones" name="donacion" value="donacion-bidones" required>
+              <span class="recurso-nombre">Bidones de agua potable</span>
+              <span class="etiqueta estado-disponible">Disponible</span>
+              <span class="recurso-detalle">20 bidones de 5 L · Formosa · Barrio Ejemplo Norte</span>
+            </label>
+            <label class="tarjeta recurso" for="donacion-agua-envasada">
+              <input class="boton-radio" type="radio" id="donacion-agua-envasada" name="donacion" value="donacion-agua-envasada" required>
+              <span class="recurso-nombre">Agua envasada</span>
+              <span class="etiqueta estado-disponible">Disponible</span>
+              <span class="recurso-detalle">12 cajas · Clorinda · Barrio Ejemplo Centro</span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="titulo-recursos">Vehículos de contactos</legend>
+          <div class="lista-recursos">
+            <label class="tarjeta recurso" for="vehiculo-camioneta">
+              <input class="boton-radio" type="radio" id="vehiculo-camioneta" name="vehiculo" value="vehiculo-camioneta" required>
+              <span class="recurso-nombre">Camioneta</span>
+              <span class="etiqueta estado-disponible">Disponible</span>
+              <span class="recurso-detalle">Red Solidaria del Río · Traslado de donaciones</span>
+            </label>
+            <label class="tarjeta recurso" for="vehiculo-lancha">
+              <input class="boton-radio" type="radio" id="vehiculo-lancha" name="vehiculo" value="vehiculo-lancha" required>
+              <span class="recurso-nombre">Lancha</span>
+              <span class="etiqueta estado-disponible">Disponible</span>
+              <span class="recurso-detalle">Equipo Rescate del Estero · Rescate y traslado de animales</span>
+            </label>
+          </div>
+          <p class="texto-secundario">Solo contactos publicados con una categoría de traslado.</p>
+          <a class="boton boton-secundario" href="panel-contactos.html">Ver contactos de coordinación</a>
+        </fieldset>
+      </div>
+
+      <section class="tarjeta seccion-estado" aria-labelledby="titulo-estado">
+        <h2 class="titulo-recursos" id="titulo-estado">Estado de la operación</h2>
+        <p class="grupo-etiquetas">
+          <span class="etiqueta estado-pendiente">Pendiente</span>
+          <span class="etiqueta estado-en-revision">En revisión</span>
+          <span class="etiqueta estado-asignado">Asignado</span>
+          <span class="etiqueta estado-en-camino">En camino</span>
+          <span class="etiqueta estado-entregado">Entregado</span>
+          <span class="etiqueta estado-cancelado">Cancelado</span>
+          <span class="etiqueta estado-duplicado">Duplicado</span>
+        </p>
+        <button class="boton boton-principal" type="submit">Asignar recursos <span class="icono icono-flecha" aria-hidden="true"></span></button>
+      </section>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultar mi pedido | Ayuda Formosa</title>
+  <meta name="description" content="Consultá el estado de tu solicitud de ayuda.">
+  <link rel="stylesheet" href="estilos/variables.css">
+  <link rel="stylesheet" href="estilos/iconos.css">
+  <link rel="stylesheet" href="estilos/estilos.css">
+</head>
+<body>
+  <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- Al confirmar los números, agregar href="tel:NUMERO" a cada enlace -->
+  <aside class="franja-emergencias" aria-label="Teléfonos de emergencia">
+    <div class="contenedor franja-emergencias-contenido">
+      <p class="aviso-emergencias"><span class="icono icono-alerta" aria-hidden="true"></span> Emergencias</p>
+      <ul class="lista-telefonos-emergencia">
+        <li>
+          <a class="telefono-emergencia">
+            Llamar a emergencias
+            <span class="numero-emergencia">[número a confirmar]</span>
+          </a>
+        </li>
+        <li>
+          <a class="telefono-emergencia">
+            Llamar por evacuación
+            <span class="numero-emergencia">[número a confirmar]</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <a class="marca" href="index.html">
+        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
+        <span>
+          <span class="marca-nombre">AYUDA FORMOSA</span>
+          <span class="marca-descripcion">RED SOLIDARIA</span>
+        </span>
+      </a>
+
+      <input class="interruptor-menu" type="checkbox" id="interruptor-menu" aria-label="Abrir o cerrar el menú">
+      <label class="boton-menu" for="interruptor-menu">
+        <span class="icono icono-menu" aria-hidden="true"></span><span class="icono icono-cerrar" aria-hidden="true"></span> Menú
+      </label>
+
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul class="lista-menu">
+          <li><a class="enlace-menu" href="index.html">Inicio</a></li>
+          <li><a class="enlace-menu" href="necesidades.html">Necesidades</a></li>
+          <li><a class="enlace-menu" href="contactos.html">Contactos</a></li>
+          <li><a class="enlace-menu" href="centros.html">Centros</a></li>
+          <li><a class="enlace-menu" href="quiero-ayudar.html">Quiero ayudar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenedor-formulario contenido-pagina">
+      <a class="enlace-volver" href="index.html"><span class="icono icono-volver" aria-hidden="true"></span> Volver al inicio</a>
+
+      <header class="presentacion-pagina">
+        <p class="presentacion-antetitulo">SEGUIMIENTO PRIVADO</p>
+        <h1 class="presentacion-titulo">Consultar mi pedido</h1>
+        <p class="presentacion-texto">Ingresá el número de solicitud y el teléfono que usaste para hacer el pedido.</p>
+      </header>
+
+      <form class="formulario" action="estado-pedido.html" method="post">
+        <div class="campo">
+          <label class="nombre-campo" for="numero-solicitud">Número de solicitud</label>
+          <input class="entrada-texto" type="text" id="numero-solicitud" name="numero-solicitud" placeholder="Ej. AF-0028" required>
+        </div>
+        <div class="campo">
+          <label class="nombre-campo" for="telefono">Teléfono</label>
+          <input class="entrada-texto" type="tel" id="telefono" name="telefono" placeholder="Ej. código de área + número" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <button class="boton boton-principal boton-ancho-completo" type="submit">Consultar estado <span class="icono icono-flecha" aria-hidden="true"></span></button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor pie-pagina-contenido">
+      <a class="marca" href="index.html">
+        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
+        <span>
+          <span class="marca-nombre">AYUDA FORMOSA</span>
+          <span class="marca-descripcion">RED SOLIDARIA</span>
+        </span>
+      </a>
+
+      <ul class="lista-enlaces-pie">
+        <li><a class="enlace-pie" href="#">Sobre el proyecto</a></li>
+        <li><a class="enlace-pie" href="#">Contacto</a></li>
+        <li><a class="enlace-pie" href="#">Privacidad</a></li>
+        <li><a class="enlace-pie" href="#">Términos y condiciones</a></li>
+        <li><a class="enlace-pie enlace-pie-destacado" href="acceso-coordinadores.html">Acceso coordinadores</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

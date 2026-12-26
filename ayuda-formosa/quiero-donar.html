@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiero donar | Ayuda Formosa</title>
+  <meta name="description" content="Registrá lo que podés donar para los afectados por las inundaciones en Formosa.">
+  <link rel="stylesheet" href="estilos/variables.css">
+  <link rel="stylesheet" href="estilos/iconos.css">
+  <link rel="stylesheet" href="estilos/estilos.css">
+</head>
+<body>
+  <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- Al confirmar los números, agregar href="tel:NUMERO" a cada enlace -->
+  <aside class="franja-emergencias" aria-label="Teléfonos de emergencia">
+    <div class="contenedor franja-emergencias-contenido">
+      <p class="aviso-emergencias"><span class="icono icono-alerta" aria-hidden="true"></span> Emergencias</p>
+      <ul class="lista-telefonos-emergencia">
+        <li>
+          <a class="telefono-emergencia">
+            Llamar a emergencias
+            <span class="numero-emergencia">[número a confirmar]</span>
+          </a>
+        </li>
+        <li>
+          <a class="telefono-emergencia">
+            Llamar por evacuación
+            <span class="numero-emergencia">[número a confirmar]</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <a class="marca" href="index.html">
+        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
+        <span>
+          <span class="marca-nombre">AYUDA FORMOSA</span>
+          <span class="marca-descripcion">RED SOLIDARIA</span>
+        </span>
+      </a>
+
+      <input class="interruptor-menu" type="checkbox" id="interruptor-menu" aria-label="Abrir o cerrar el menú">
+      <label class="boton-menu" for="interruptor-menu">
+        <span class="icono icono-menu" aria-hidden="true"></span><span class="icono icono-cerrar" aria-hidden="true"></span> Menú
+      </label>
+
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul class="lista-menu">
+          <li><a class="enlace-menu" href="index.html">Inicio</a></li>
+          <li><a class="enlace-menu" href="necesidades.html">Necesidades</a></li>
+          <li><a class="enlace-menu" href="contactos.html">Contactos</a></li>
+          <li><a class="enlace-menu" href="centros.html">Centros</a></li>
+          <li><a class="enlace-menu" href="quiero-ayudar.html">Quiero ayudar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenedor-formulario contenido-pagina">
+      <a class="enlace-volver" href="index.html"><span class="icono icono-volver" aria-hidden="true"></span> Volver al inicio</a>
+
+      <header class="presentacion-pagina presentacion-donar">
+        <p class="presentacion-antetitulo"><span class="icono icono-caja" aria-hidden="true"></span> 02 / QUIERO DONAR</p>
+        <h1 class="presentacion-titulo">Tu ayuda puede llegar más lejos.</h1>
+        <p class="presentacion-texto">Registrá lo que podés donar y ayudanos a llevarlo a donde más se necesita.</p>
+      </header>
+
+      <form class="formulario" action="donacion-registrada.html" method="post">
+        <h2 class="titulo-formulario">Tus datos</h2>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label class="nombre-campo" for="nombre">Nombre</label>
+            <input class="entrada-texto" type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="telefono">Teléfono</label>
+            <input class="entrada-texto" type="tel" id="telefono" name="telefono" placeholder="Ej. código de área + número" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="localidad">Localidad</label>
+            <select class="lista-desplegable" id="localidad" name="localidad" required>
+              <option value="">Seleccioná una opción</option>
+              <option value="formosa">Formosa</option>
+              <option value="clorinda">Clorinda</option>
+              <option value="el-colorado">El Colorado</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="zona-entrega">Zona de entrega</label>
+            <input class="entrada-texto" type="text" id="zona-entrega" name="zona-entrega" placeholder="Ingresá la zona de entrega" required>
+          </div>
+        </div>
+
+        <fieldset class="grupo-opciones">
+          <legend class="titulo-grupo">Tipo de donación</legend>
+          <p class="ayuda-grupo">Podés elegir más de una opción.</p>
+          <div class="lista-opciones opciones-compactas opciones-en-tres-columnas">
+            <label class="opcion" for="donacion-alimentos">
+              <input class="casilla" type="checkbox" id="donacion-alimentos" name="donacion" value="alimentos">
+              Alimentos
+            </label>
+            <label class="opcion" for="donacion-agua-potable">
+              <input class="casilla" type="checkbox" id="donacion-agua-potable" name="donacion" value="agua-potable">
+              Agua potable
+            </label>
+            <label class="opcion" for="donacion-medicamentos">
+              <input class="casilla" type="checkbox" id="donacion-medicamentos" name="donacion" value="medicamentos">
+              Medicamentos
+            </label>
+            <label class="opcion" for="donacion-ropa-y-calzado">
+              <input class="casilla" type="checkbox" id="donacion-ropa-y-calzado" name="donacion" value="ropa-y-calzado">
+              Ropa y calzado
+            </label>
+            <label class="opcion" for="donacion-higiene-y-limpieza">
+              <input class="casilla" type="checkbox" id="donacion-higiene-y-limpieza" name="donacion" value="higiene-y-limpieza">
+              Higiene y limpieza
+            </label>
+            <label class="opcion" for="donacion-otros">
+              <input class="casilla" type="checkbox" id="donacion-otros" name="donacion" value="otros">
+              Otros
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label class="nombre-campo" for="cantidad">Cantidad</label>
+            <input class="entrada-texto" type="number" id="cantidad" name="cantidad" placeholder="Ej. 10" min="1" inputmode="numeric" required>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="unidad">Unidad de medida</label>
+            <select class="lista-desplegable" id="unidad" name="unidad" required>
+              <option value="">Seleccioná una unidad</option>
+              <option value="unidades">Unidades</option>
+              <option value="kilos">Kilos</option>
+              <option value="litros">Litros</option>
+              <option value="cajas">Cajas</option>
+              <option value="bolsas">Bolsas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="nombre-campo" for="descripcion">Descripción</label>
+          <textarea class="area-texto" id="descripcion" name="descripcion" rows="3" placeholder="Describí lo que podés donar"></textarea>
+        </div>
+
+        <div class="campo">
+          <label class="nombre-campo" for="disponibilidad">Disponibilidad</label>
+          <input class="entrada-texto" type="text" id="disponibilidad" name="disponibilidad" placeholder="Ej. días y horarios para entregar" required>
+        </div>
+
+        <p class="aviso-informativo aviso-donacion"><span class="icono icono-informacion" aria-hidden="true"></span> Los coordinadores te ayudarán a conectar tu donación con una necesidad real.</p>
+
+        <label class="opcion" for="acepta-uso-datos">
+          <input class="casilla" type="checkbox" id="acepta-uso-datos" name="acepta-uso-datos" required>
+          Acepto que usen mis datos para coordinar esta donación.
+        </label>
+
+        <button class="boton boton-donar" type="submit">Registrar donación</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor pie-pagina-contenido">
+      <a class="marca" href="index.html">
+        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
+        <span>
+          <span class="marca-nombre">AYUDA FORMOSA</span>
+          <span class="marca-descripcion">RED SOLIDARIA</span>
+        </span>
+      </a>
+
+      <ul class="lista-enlaces-pie">
+        <li><a class="enlace-pie" href="#">Sobre el proyecto</a></li>
+        <li><a class="enlace-pie" href="#">Contacto</a></li>
+        <li><a class="enlace-pie" href="#">Privacidad</a></li>
+        <li><a class="enlace-pie" href="#">Términos y condiciones</a></li>
+        <li><a class="enlace-pie enlace-pie-destacado" href="acceso-coordinadores.html">Acceso coordinadores</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Necesito ayuda | Ayuda Formosa</title>
+  <meta name="description" content="Pedí alimentos, agua, medicamentos, transporte y otros recursos.">
+  <link rel="stylesheet" href="estilos/variables.css">
+  <link rel="stylesheet" href="estilos/iconos.css">
+  <link rel="stylesheet" href="estilos/estilos.css">
+</head>
+<body>
+  <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- Al confirmar los números, agregar href="tel:NUMERO" a cada enlace -->
+  <aside class="franja-emergencias" aria-label="Teléfonos de emergencia">
+    <div class="contenedor franja-emergencias-contenido">
+      <p class="aviso-emergencias"><span class="icono icono-alerta" aria-hidden="true"></span> Emergencias</p>
+      <ul class="lista-telefonos-emergencia">
+        <li>
+          <a class="telefono-emergencia">
+            Llamar a emergencias
+            <span class="numero-emergencia">[número a confirmar]</span>
+          </a>
+        </li>
+        <li>
+          <a class="telefono-emergencia">
+            Llamar por evacuación
+            <span class="numero-emergencia">[número a confirmar]</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <a class="marca" href="index.html">
+        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
+        <span>
+          <span class="marca-nombre">AYUDA FORMOSA</span>
+          <span class="marca-descripcion">RED SOLIDARIA</span>
+        </span>
+      </a>
+
+      <input class="interruptor-menu" type="checkbox" id="interruptor-menu" aria-label="Abrir o cerrar el menú">
+      <label class="boton-menu" for="interruptor-menu">
+        <span class="icono icono-menu" aria-hidden="true"></span><span class="icono icono-cerrar" aria-hidden="true"></span> Menú
+      </label>
+
+      <nav class="menu-principal" aria-label="Menú principal">
+        <ul class="lista-menu">
+          <li><a class="enlace-menu" href="index.html">Inicio</a></li>
+          <li><a class="enlace-menu" href="necesidades.html">Necesidades</a></li>
+          <li><a class="enlace-menu" href="contactos.html">Contactos</a></li>
+          <li><a class="enlace-menu" href="centros.html">Centros</a></li>
+          <li><a class="enlace-menu" href="quiero-ayudar.html">Quiero ayudar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenedor-formulario contenido-pagina">
+      <a class="enlace-volver" href="index.html"><span class="icono icono-volver" aria-hidden="true"></span> Volver al inicio</a>
+
+      <header class="presentacion-pagina">
+        <p class="presentacion-antetitulo"><span class="icono icono-corazon" aria-hidden="true"></span> 01 / NECESITO AYUDA</p>
+        <h1 class="presentacion-titulo">¿Qué necesitás?</h1>
+        <p class="presentacion-texto">Contanos qué está pasando y vamos a intentar conectarte con personas que puedan ayudarte.</p>
+      </header>
+
+      <form class="formulario" action="solicitud-recibida.html" method="post">
+        <h2 class="titulo-formulario">Tus datos</h2>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label class="nombre-campo" for="nombre">Nombre</label>
+            <input class="entrada-texto" type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="telefono">Teléfono</label>
+            <input class="entrada-texto" type="tel" id="telefono" name="telefono" placeholder="Ej. código de área + número" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="localidad">Localidad</label>
+            <select class="lista-desplegable" id="localidad" name="localidad" required>
+              <option value="">Seleccioná una opción</option>
+              <option value="formosa">Formosa</option>
+              <option value="clorinda">Clorinda</option>
+              <option value="el-colorado">El Colorado</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="barrio">Barrio o zona (opcional)</label>
+            <input class="entrada-texto" type="text" id="barrio" name="barrio" placeholder="Ingresá tu barrio o zona">
+          </div>
+        </div>
+
+        <fieldset class="grupo-opciones">
+          <legend class="titulo-grupo">Tipo de necesidad</legend>
+          <p class="ayuda-grupo">Podés elegir más de una opción.</p>
+          <div class="lista-opciones opciones-compactas opciones-en-dos-columnas opciones-en-cuatro-columnas">
+            <label class="opcion" for="necesidad-alimentos">
+              <input class="casilla" type="checkbox" id="necesidad-alimentos" name="necesidad" value="alimentos">
+              Alimentos
+            </label>
+            <label class="opcion" for="necesidad-agua-potable">
+              <input class="casilla" type="checkbox" id="necesidad-agua-potable" name="necesidad" value="agua-potable">
+              Agua potable
+            </label>
+            <label class="opcion" for="necesidad-medicamentos">
+              <input class="casilla" type="checkbox" id="necesidad-medicamentos" name="necesidad" value="medicamentos">
+              Medicamentos
+            </label>
+            <label class="opcion" for="necesidad-ropa-y-calzado">
+              <input class="casilla" type="checkbox" id="necesidad-ropa-y-calzado" name="necesidad" value="ropa-y-calzado">
+              Ropa y calzado
+            </label>
+            <label class="opcion" for="necesidad-higiene-y-limpieza">
+              <input class="casilla" type="checkbox" id="necesidad-higiene-y-limpieza" name="necesidad" value="higiene-y-limpieza">
+              Higiene y limpieza
+            </label>
+            <label class="opcion" for="necesidad-transporte">
+              <input class="casilla" type="checkbox" id="necesidad-transporte" name="necesidad" value="transporte">
+              Transporte
+            </label>
+            <label class="opcion" for="necesidad-alojamiento">
+              <input class="casilla" type="checkbox" id="necesidad-alojamiento" name="necesidad" value="alojamiento">
+              Alojamiento
+            </label>
+            <label class="opcion" for="necesidad-otros">
+              <input class="casilla" type="checkbox" id="necesidad-otros" name="necesidad" value="otros">
+              Otros
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label class="nombre-campo" for="cantidad-personas">Cantidad de personas afectadas</label>
+            <input class="entrada-texto" type="number" id="cantidad-personas" name="cantidad-personas" placeholder="Ej. 4" min="1" inputmode="numeric" required>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="urgencia">Nivel de urgencia</label>
+            <select class="lista-desplegable" id="urgencia" name="urgencia" required>
+              <option value="">Seleccioná la urgencia</option>
+              <option value="urgente">Urgente</option>
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="nombre-campo" for="descripcion">Descripción</label>
+          <textarea class="area-texto" id="descripcion" name="descripcion" rows="3" placeholder="Contanos qué está pasando"></textarea>
+        </div>
+
+        <div class="campo">
+          <label class="nombre-campo" for="referencia">Referencia de ubicación</label>
+          <input class="entrada-texto" type="text" id="referencia" name="referencia" placeholder="Ej. un punto de referencia cercano">
+        </div>
+
+        <p class="aviso-informativo"><span class="icono icono-informacion" aria-hidden="true"></span> Tu nombre, teléfono, ubicación y descripción no se publican. Solo mostramos la categoría, la zona y un resumen.</p>
+
+        <label class="opcion" for="acepta-uso-datos">
+          <input class="casilla" type="checkbox" id="acepta-uso-datos" name="acepta-uso-datos" required>
+          Acepto que usen mis datos para gestionar esta solicitud de ayuda.
+        </label>
+
+        <button class="boton boton-principal" type="submit">Enviar solicitud</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor pie-pagina-contenido">
+      <a class="marca" href="index.html">
+        <span class="marca-distintivo"><span class="icono icono-marca" aria-hidden="true"></span></span>
+        <span>
+          <span class="marca-nombre">AYUDA FORMOSA</span>
+          <span class="marca-descripcion">RED SOLIDARIA</span>
+        </span>
+      </a>
+
+      <ul class="lista-enlaces-pie">
+        <li><a class="enlace-pie" href="#">Sobre el proyecto</a></li>
+        <li><a class="enlace-pie" href="#">Contacto</a></li>
+        <li><a class="enlace-pie" href="#">Privacidad</a></li>
+        <li><a class="enlace-pie" href="#">Términos y condiciones</a></li>
+        <li><a class="enlace-pie enlace-pie-destacado" href="acceso-coordinadores.html">Acceso coordinadores</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

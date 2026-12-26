@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de administración | Ayuda Formosa</title>
+  <meta name="description" content="Panel de coordinación de Ayuda Formosa.">
+  <link rel="stylesheet" href="estilos/variables.css">
+  <link rel="stylesheet" href="estilos/iconos.css">
+  <link rel="stylesheet" href="estilos/estilos.css">
+  <link rel="stylesheet" href="estilos/panel.css">
+  <meta name="robots" content="noindex">
+</head>
+<body class="pagina-panel">
+  <nav class="navegacion-panel" aria-label="Panel de coordinación">
+    <a class="marca-panel" href="index.html"><span class="icono icono-casa" aria-hidden="true"></span> AYUDA FORMOSA</a>
+    <p class="nombre-area">COORDINACIÓN</p>
+    <ul class="lista-panel">
+      <li><a class="enlace-panel" href="panel-resumen.html" aria-current="page"><span class="icono icono-resumen" aria-hidden="true"></span> Resumen</a></li>
+      <li><a class="enlace-panel" href="panel-donaciones.html"><span class="icono icono-caja" aria-hidden="true"></span> Donaciones</a></li>
+      <li><a class="enlace-panel" href="panel-asignaciones.html"><span class="icono icono-asignacion" aria-hidden="true"></span> Asignaciones</a></li>
+      <li><a class="enlace-panel" href="panel-contactos.html"><span class="icono icono-persona" aria-hidden="true"></span> Contactos</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-panel">
+    <header class="encabezado-panel">
+      <div>
+        <p class="antetitulo-panel">COORDINACIÓN / DATOS DE DEMOSTRACIÓN</p>
+        <h1 class="titulo-panel">Panel de administración</h1>
+        <p class="texto-panel">Revisá solicitudes, recursos y entregas en un solo lugar.</p>
+      </div>
+      <a class="boton boton-principal" href="panel-asignaciones.html">Gestionar asignaciones <span class="icono icono-flecha" aria-hidden="true"></span></a>
+    </header>
+
+    <ul class="lista-indicadores" aria-label="Indicadores">
+      <li class="tarjeta tarjeta-indicador">
+        <span class="distintivo-icono"><span class="icono icono-documento" aria-hidden="true"></span></span>
+        <p class="cantidad-indicador">16</p>
+        <p class="nombre-indicador">Solicitudes pendientes</p>
+      </li>
+      <li class="tarjeta tarjeta-indicador">
+        <span class="distintivo-icono distintivo-rojo"><span class="icono icono-alerta" aria-hidden="true"></span></span>
+        <p class="cantidad-indicador">4</p>
+        <p class="nombre-indicador">Solicitudes urgentes</p>
+      </li>
+      <li class="tarjeta tarjeta-indicador">
+        <span class="distintivo-icono distintivo-verde"><span class="icono icono-caja" aria-hidden="true"></span></span>
+        <p class="cantidad-indicador">9</p>
+        <p class="nombre-indicador">Donaciones disponibles</p>
+      </li>
+      <li class="tarjeta tarjeta-indicador">
+        <span class="distintivo-icono distintivo-oscuro"><span class="icono icono-camion" aria-hidden="true"></span></span>
+        <p class="cantidad-indicador">6</p>
+        <p class="nombre-indicador">Vehículos disponibles</p>
+      </li>
+      <li class="tarjeta tarjeta-indicador">
+        <span class="distintivo-icono"><span class="icono icono-asignacion" aria-hidden="true"></span></span>
+        <p class="cantidad-indicador">5</p>
+        <p class="nombre-indicador">Operaciones en curso</p>
+      </li>
+      <li class="tarjeta tarjeta-indicador">
+        <span class="distintivo-icono distintivo-verde"><span class="icono icono-confirmado" aria-hidden="true"></span></span>
+        <p class="cantidad-indicador">24</p>
+        <p class="nombre-indicador">Entregas realizadas</p>
+      </li>
+    </ul>
+
+    <section class="tarjeta seccion-solicitudes" aria-labelledby="titulo-solicitudes">
+      <h2 class="titulo-seccion" id="titulo-solicitudes">Solicitudes recientes</h2>
+      <form class="filtros-panel" aria-label="Filtrar solicitudes">
+        <select class="lista-desplegable" id="filtro-localidad" name="filtro-localidad" aria-label="Localidad">
+          <option value="">Localidad: Todas</option>
+          <option value="formosa">Formosa</option>
+          <option value="clorinda">Clorinda</option>
+          <option value="el-colorado">El Colorado</option>
+        </select>
+        <select class="lista-desplegable" id="filtro-prioridad" name="filtro-prioridad" aria-label="Prioridad">
+          <option value="">Prioridad: Todas</option>
+          <option value="urgente">Urgente</option>
+          <option value="alta">Alta</option>
+          <option value="media">Media</option>
+          <option value="baja">Baja</option>
+        </select>
+        <select class="lista-desplegable" id="filtro-estado" name="filtro-estado" aria-label="Estado">
+          <option value="">Estado: Todos</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="en-revision">En revisión</option>
+          <option value="asignado">Asignado</option>
+          <option value="en-camino">En camino</option>
+          <option value="entregado">Entregado</option>
+          <option value="cancelado">Cancelado</option>
+          <option value="duplicado">Duplicado</option>
+        </select>
+      </form>
+      <div class="encabezado-columnas" aria-hidden="true">
+        <span>Solicitud</span>
+        <span>Categoría</span>
+        <span>Localidad y barrio</span>
+        <span>Prioridad</span>
+        <span>Estado</span>
+        <span>Publicación</span>
+      </div>
+      <ul class="lista-solicitudes">
+        <li class="solicitud">
+          <div class="solicitud-datos">
+            <p class="solicitud-numero">AF-0028</p>
+            <h3 class="solicitud-categoria">Agua potable</h3>
+            <p class="solicitud-lugar">Formosa · Barrio Ejemplo Norte</p>
+            <p class="solicitud-prioridad"><span class="etiqueta prioridad-urgente">Urgente</span></p>
+            <p class="solicitud-estado"><span class="etiqueta estado-en-revision">En revisión</span></p>
+            <p class="solicitud-fecha"><time datetime="2026-12-24">24 dic 2026</time></p>
+          </div>
+          <div class="grupo-acciones">
+            <a class="boton boton-secundario" href="panel-asignaciones.html">Ver asignación</a>
+            <button class="boton boton-secundario" type="button">WhatsApp</button>
+            <button class="boton boton-secundario" type="button">Confirmar urgencia</button>
+          </div>
+        </li>
+        <li class="solicitud">
+          <div class="solicitud-datos">
+            <p class="solicitud-numero">AF-0027</p>
+            <h3 class="solicitud-categoria">Alimentos</h3>
+            <p class="solicitud-lugar">Formosa · Barrio Ejemplo Norte</p>
+            <p class="solicitud-prioridad"><span class="etiqueta prioridad-alta">Alta</span></p>
+            <p class="solicitud-estado"><span class="etiqueta estado-pendiente">Pendiente</span></p>
+            <p class="solicitud-fecha"><time datetime="2026-12-24">24 dic 2026</time></p>
+          </div>
+          <div class="grupo-acciones">
+            <button class="boton boton-secundario" type="button">WhatsApp</button>
+            <button class="boton boton-secundario" type="button">Confirmar urgencia</button>
+          </div>
+        </li>
+        <li class="solicitud">
+          <div class="solicitud-datos">
+            <p class="solicitud-numero">AF-0026</p>
+            <h3 class="solicitud-categoria">Higiene y limpieza</h3>
+            <p class="solicitud-lugar">Clorinda · Barrio Ejemplo Centro</p>
+            <p class="solicitud-prioridad"><span class="etiqueta prioridad-media">Media</span></p>
+            <p class="solicitud-estado"><span class="etiqueta estado-asignado">Asignado</span></p>
+            <p class="solicitud-fecha"><time datetime="2026-12-23">23 dic 2026</time></p>
+          </div>
+          <div class="grupo-acciones">
+            <button class="boton boton-secundario" type="button">WhatsApp</button>
+            <button class="boton boton-secundario" type="button">Confirmar urgencia</button>
+          </div>
+        </li>
+        <li class="solicitud">
+          <div class="solicitud-datos">
+            <p class="solicitud-numero">AF-0025</p>
+            <h3 class="solicitud-categoria">Transporte</h3>
+            <p class="solicitud-lugar">El Colorado · Barrio Ejemplo Sur</p>
+            <p class="solicitud-prioridad"><span class="etiqueta prioridad-baja">Baja</span></p>
+            <p class="solicitud-estado"><span class="etiqueta estado-en-camino">En camino</span></p>
+            <p class="solicitud-fecha"><time datetime="2026-12-22">22 dic 2026</time></p>
+          </div>
+          <div class="grupo-acciones">
+            <button class="boton boton-secundario" type="button">WhatsApp</button>
+            <button class="boton boton-secundario" type="button">Confirmar urgencia</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
