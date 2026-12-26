@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Necesidades por zona | Ayuda Formosa</title>
+  <title>Necesidades por barrio | Ayuda Formosa</title>
   <meta name="description" content="Consultá dónde hace falta ayuda en Formosa.">
   <link rel="stylesheet" href="../estilos/principal.css">
   <script src="../componentes/componentes.js"></script>
@@ -18,25 +18,14 @@
 
       <header class="presentacion-pagina">
         <p class="presentacion-antetitulo"><span class="icono icono-ubicacion" aria-hidden="true"></span> CONSULTA PÚBLICA</p>
-        <h1 class="presentacion-titulo">Necesidades por zona</h1>
+        <h1 class="presentacion-titulo">Necesidades por barrio</h1>
         <p class="presentacion-texto">Consultá dónde hace falta ayuda, sin registrarte.</p>
       </header>
 
       <div class="distribucion-necesidades">
         <form class="tarjeta filtros-necesidades" aria-labelledby="titulo-filtros">
           <h2 class="titulo-filtros" id="titulo-filtros"><span class="icono icono-buscar" aria-hidden="true"></span> Buscar y filtrar</h2>
-          <div class="campo">
-            <label class="nombre-campo" for="filtro-localidad">Localidad</label>
-            <select class="lista-desplegable" id="filtro-localidad" name="filtro-localidad" data-lista="localidades">
-              <option value="">Todas las localidades</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label class="nombre-campo" for="filtro-barrio">Barrio</label>
-            <select class="lista-desplegable" id="filtro-barrio" name="filtro-barrio">
-              <option value="">Todos los barrios</option>
-            </select>
-          </div>
+          <selector-barrios id="filtro-barrio" nombre="filtro-barrio" titulo="Barrio" filtro></selector-barrios>
           <div class="campo">
             <label class="nombre-campo" for="filtro-categoria">Categoría</label>
             <select class="lista-desplegable" id="filtro-categoria" name="filtro-categoria" data-lista="necesidades">

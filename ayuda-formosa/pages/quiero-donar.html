@@ -34,16 +34,7 @@
             <label class="nombre-campo" for="telefono">Teléfono</label>
             <input class="entrada-texto" type="tel" id="telefono" name="telefono" placeholder="Ej. código de área + número" autocomplete="tel" inputmode="tel" required>
           </div>
-          <div class="campo">
-            <label class="nombre-campo" for="localidad">Localidad</label>
-            <select class="lista-desplegable" id="localidad" name="localidad" data-lista="localidades" required>
-              <option value="">Seleccioná una opción</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label class="nombre-campo" for="zona-entrega">Zona de entrega</label>
-            <input class="entrada-texto" type="text" id="zona-entrega" name="zona-entrega" placeholder="Ingresá la zona de entrega" required>
-          </div>
+          <selector-barrios id="zona-entrega" nombre="zona-entrega" titulo="Barrio de entrega" aviso-otro="Escribí el nombre del barrio en “Descripción”." obligatorio></selector-barrios>
         </div>
 
         <fieldset class="grupo-opciones">

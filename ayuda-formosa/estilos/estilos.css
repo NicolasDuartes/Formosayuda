@@ -101,7 +101,7 @@ encabezado-sitio,
 pie-sitio,
 volver-inicio,
 menu-panel,
-selector-localidades {
+selector-barrios {
   display: contents;
 }
 
@@ -677,7 +677,7 @@ selector-localidades {
 .entrada-texto,
 .lista-desplegable,
 .area-texto,
-.selector-localidades-boton {
+.selector-barrios-boton {
   width: 100%;
   min-height: 47px;
   padding: 11px 13px;
@@ -809,8 +809,8 @@ selector-localidades {
   border: 5px solid var(--color-azul-principal);
 }
 
-/* Lista desplegable con selección múltiple */
-.selector-localidades-boton {
+/* Lista de barrios con buscador */
+.selector-barrios-boton {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -820,16 +820,78 @@ selector-localidades {
   list-style: none;
 }
 
-.selector-localidades-boton::-webkit-details-marker {
+.selector-barrios-boton::-webkit-details-marker {
   display: none;
 }
 
-.selector-localidades[open] .icono-desplegar {
+.selector-barrios-desplegable[open] .icono-desplegar {
   transform: rotate(180deg);
 }
 
-.selector-localidades .lista-opciones {
-  margin-top: 8px;
+.selector-barrios {
+  position: relative;
+}
+
+/* Si queda último en la fila, ocupa todo el ancho */
+.fila-campos > selector-barrios:last-child > .selector-barrios {
+  grid-column: 1 / -1;
+}
+
+.barrios-elegidos {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selector-barrios:has(.lista-barrios :checked) .barrios-elegidos {
+  color: var(--color-texto);
+}
+
+/* Se abre por encima del contenido, sin mover el resto de la página */
+.selector-barrios-panel {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio-boton);
+  background-color: var(--color-fondo-tarjeta);
+  box-shadow: 0 12px 28px rgb(22 50 79 / 0.18);
+}
+
+.lista-barrios {
+  display: grid;
+  gap: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.opcion-barrio {
+  min-height: 44px;
+  border-color: transparent;
+  background-color: var(--color-fondo-tarjeta);
+}
+
+.opcion-barrio:has(:focus-visible) {
+  outline-offset: -3px;
+}
+
+.sin-barrios,
+.aviso-otro-barrio {
+  color: var(--color-texto-secundario);
+  font-size: 13px;
+}
+
+.error-barrio {
+  color: var(--color-rojo-texto);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 /* Campos que aparecen según lo que se elige en "Quiero ayudar" */
@@ -900,7 +962,7 @@ selector-localidades {
   .entrada-texto,
   .lista-desplegable,
   .area-texto,
-  .selector-localidades-boton {
+  .selector-barrios-boton {
     font-size: 14px;
   }
 }
