@@ -20,7 +20,6 @@
         <p class="presentacion-antetitulo"><span class="icono icono-ubicacion" aria-hidden="true"></span> CONSULTA PÚBLICA</p>
         <h1 class="presentacion-titulo">Necesidades por zona</h1>
         <p class="presentacion-texto">Consultá dónde hace falta ayuda, sin registrarte.</p>
-        <p class="nota-demostracion">Barrios y solicitudes ficticios · demostración</p>
       </header>
 
       <div class="distribucion-necesidades">
@@ -34,7 +33,7 @@
           </div>
           <div class="campo">
             <label class="nombre-campo" for="filtro-barrio">Barrio</label>
-            <select class="lista-desplegable" id="filtro-barrio" name="filtro-barrio" data-lista="barrios">
+            <select class="lista-desplegable" id="filtro-barrio" name="filtro-barrio">
               <option value="">Todos los barrios</option>
             </select>
           </div>
@@ -55,104 +54,11 @@
         <section aria-labelledby="titulo-resultados">
           <div class="encabezado-resultados">
             <h2 class="titulo-resultados" id="titulo-resultados">Solicitudes publicadas</h2>
-            <span class="etiqueta">6 ejemplos</span>
+            <span class="etiqueta">…</span>
           </div>
+          <!-- Se completa desde js/app.js -->
           <ul class="lista-necesidades">
-            <li class="tarjeta tarjeta-necesidad">
-              <div class="tarjeta-necesidad-encabezado">
-                <span class="distintivo-icono"><span class="icono icono-agua" aria-hidden="true"></span></span>
-                <div class="tarjeta-necesidad-datos">
-                  <h3 class="tarjeta-necesidad-titulo">Agua potable</h3>
-                  <p class="tarjeta-necesidad-lugar">Formosa · Barrio Ejemplo Norte</p>
-                </div>
-                <span class="etiqueta prioridad-urgente">Urgente</span>
-              </div>
-              <p>Se necesitan bidones de agua potable para familias que no cuentan con suministro.</p>
-              <p class="tarjeta-necesidad-estado">
-                <span class="etiqueta estado-pendiente">Pendiente</span>
-                <time datetime="2026-12-24">24 dic 2026</time>
-              </p>
-              <a class="boton boton-secundario" href="quiero-donar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
-            </li>
-            <li class="tarjeta tarjeta-necesidad">
-              <div class="tarjeta-necesidad-encabezado">
-                <span class="distintivo-icono"><span class="icono icono-alimentos" aria-hidden="true"></span></span>
-                <div class="tarjeta-necesidad-datos">
-                  <h3 class="tarjeta-necesidad-titulo">Alimentos</h3>
-                  <p class="tarjeta-necesidad-lugar">Formosa · Barrio Ejemplo Norte</p>
-                </div>
-                <span class="etiqueta prioridad-alta">Alta</span>
-              </div>
-              <p>Se solicitan alimentos no perecederos para armar módulos familiares.</p>
-              <p class="tarjeta-necesidad-estado">
-                <span class="etiqueta estado-en-revision">En revisión</span>
-                <time datetime="2026-12-24">24 dic 2026</time>
-              </p>
-              <a class="boton boton-secundario" href="quiero-donar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
-            </li>
-            <li class="tarjeta tarjeta-necesidad">
-              <div class="tarjeta-necesidad-encabezado">
-                <span class="distintivo-icono"><span class="icono icono-limpieza" aria-hidden="true"></span></span>
-                <div class="tarjeta-necesidad-datos">
-                  <h3 class="tarjeta-necesidad-titulo">Higiene y limpieza</h3>
-                  <p class="tarjeta-necesidad-lugar">Clorinda · Barrio Ejemplo Centro</p>
-                </div>
-                <span class="etiqueta prioridad-media">Media</span>
-              </div>
-              <p>Se necesitan jabón, lavandina y bolsas para la limpieza de espacios comunes.</p>
-              <p class="tarjeta-necesidad-estado">
-                <span class="etiqueta estado-pendiente">Pendiente</span>
-                <time datetime="2026-12-23">23 dic 2026</time>
-              </p>
-              <a class="boton boton-secundario" href="quiero-donar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
-            </li>
-            <li class="tarjeta tarjeta-necesidad">
-              <div class="tarjeta-necesidad-encabezado">
-                <span class="distintivo-icono"><span class="icono icono-camion" aria-hidden="true"></span></span>
-                <div class="tarjeta-necesidad-datos">
-                  <h3 class="tarjeta-necesidad-titulo">Transporte</h3>
-                  <p class="tarjeta-necesidad-lugar">El Colorado · Barrio Ejemplo Sur</p>
-                </div>
-                <span class="etiqueta prioridad-baja">Baja</span>
-              </div>
-              <p>Se busca apoyo para trasladar cajas de ropa a un punto de distribución.</p>
-              <p class="tarjeta-necesidad-estado">
-                <span class="etiqueta estado-asignado">Asignado</span>
-                <time datetime="2026-12-22">22 dic 2026</time>
-              </p>
-            </li>
-            <li class="tarjeta tarjeta-necesidad">
-              <div class="tarjeta-necesidad-encabezado">
-                <span class="distintivo-icono"><span class="icono icono-camion" aria-hidden="true"></span></span>
-                <div class="tarjeta-necesidad-datos">
-                  <h3 class="tarjeta-necesidad-titulo">Transporte</h3>
-                  <p class="tarjeta-necesidad-lugar">Formosa · Barrio Ejemplo Norte</p>
-                </div>
-                <span class="etiqueta prioridad-baja">Baja</span>
-              </div>
-              <p>Hace falta un vehículo para trasladar módulos familiares a un punto de distribución.</p>
-              <p class="tarjeta-necesidad-estado">
-                <span class="etiqueta estado-pendiente">Pendiente</span>
-                <time datetime="2026-12-22">22 dic 2026</time>
-              </p>
-              <a class="boton boton-secundario" href="quiero-ayudar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
-            </li>
-            <li class="tarjeta tarjeta-necesidad">
-              <div class="tarjeta-necesidad-encabezado">
-                <span class="distintivo-icono"><span class="icono icono-casa" aria-hidden="true"></span></span>
-                <div class="tarjeta-necesidad-datos">
-                  <h3 class="tarjeta-necesidad-titulo">Alojamiento</h3>
-                  <p class="tarjeta-necesidad-lugar">Clorinda · Barrio Ejemplo Centro</p>
-                </div>
-                <span class="etiqueta prioridad-baja">Baja</span>
-              </div>
-              <p>Se busca alojamiento temporal para dos familias.</p>
-              <p class="tarjeta-necesidad-estado">
-                <span class="etiqueta estado-pendiente">Pendiente</span>
-                <time datetime="2026-12-22">22 dic 2026</time>
-              </p>
-              <a class="boton boton-secundario" href="quiero-ayudar.html">Puedo ayudar <span class="icono icono-flecha" aria-hidden="true"></span></a>
-            </li>
+            <li class="tarjeta">Cargando…</li>
           </ul>
         </section>
       </div>
