@@ -59,9 +59,7 @@
     <section class="tarjeta seccion-solicitudes" aria-labelledby="titulo-solicitudes">
       <h2 class="titulo-seccion" id="titulo-solicitudes">Solicitudes recientes</h2>
       <form class="filtros-panel" aria-label="Filtrar solicitudes">
-        <select class="lista-desplegable" id="filtro-localidad" name="filtro-localidad" data-lista="localidades" aria-label="Localidad">
-          <option value="">Localidad: Todas</option>
-        </select>
+        <selector-barrios id="filtro-barrio" nombre="filtro-barrio" titulo="Barrio" filtro></selector-barrios>
         <select class="lista-desplegable" id="filtro-prioridad" name="filtro-prioridad" data-lista="prioridades" aria-label="Prioridad">
           <option value="">Prioridad: Todas</option>
         </select>
@@ -72,7 +70,7 @@
       <div class="encabezado-columnas" aria-hidden="true">
         <span>Solicitud</span>
         <span>Categoría</span>
-        <span>Localidad y barrio</span>
+        <span>Barrio</span>
         <span>Prioridad</span>
         <span>Estado</span>
         <span>Publicación</span>

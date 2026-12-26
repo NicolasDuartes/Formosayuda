@@ -29,12 +29,7 @@
             <option value="">Todas las categorías</option>
           </select>
         </div>
-        <div class="campo">
-          <label class="nombre-campo" for="filtro-localidad">Localidad</label>
-          <select class="lista-desplegable" id="filtro-localidad" name="filtro-localidad" data-lista="localidades">
-            <option value="">Todas las localidades</option>
-          </select>
-        </div>
+        <selector-barrios id="filtro-barrio" nombre="filtro-barrio" titulo="Barrio" filtro></selector-barrios>
       </form>
 
       <!-- El botón de WhatsApp lleva a https://wa.me/549 + código de área y número, sin 0 ni 15 -->
@@ -46,7 +41,7 @@
       <!-- Quitar "hidden" cuando el filtro no encuentra contactos -->
       <div class="tarjeta mensaje-sin-resultados" hidden>
         <h2 class="titulo-sin-resultados">Todavía no hay contactos para esta búsqueda</h2>
-        <p class="texto-secundario">Probá otra categoría o localidad.</p>
+        <p class="texto-secundario">Probá otra categoría o barrio.</p>
       </div>
     </div>
   </main>

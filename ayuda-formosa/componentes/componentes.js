@@ -7,10 +7,11 @@
      <pie-sitio>             Pie de página
      <volver-inicio>         Enlace "Volver al inicio"
      <menu-panel>            Navegación del panel de coordinación
-     <selector-localidades>  Localidades con selección múltiple
+     <selector-barrios>      Lista de barrios con buscador
+                             multiple: permite elegir varios
 
    Listas desplegables
-     <select data-lista="localidades"> se completa con LISTAS.localidades
+     <select data-lista="unidades"> se completa con LISTAS.unidades
    ========================================================== */
 
 
@@ -46,7 +47,32 @@ const ENLACES_PIE = [
 ];
 
 const LISTAS = {
-  localidades: ["Formosa", "Clorinda", "El Colorado"],
+  // Barrios de Formosa capital, según el anexo del informe Hestía 2024 del Poder Judicial de Formosa
+  barrios: [
+    "1 de Mayo", "2 de Abril", "6 de Enero", "7 de Mayo", "7 de Noviembre", "8 de Marzo",
+    "8 de Octubre", "8 de Octubre Bis", "12 de Octubre", "16 de Julio", "17 de Octubre",
+    "20 de Julio", "60 Viviendas", "Antenor Gauna", "Bernardino Rivadavia",
+    "Carlitos Menem Junior", "Centro", "Cobio", "Colluccio", "Complejo Las Américas",
+    "Cono Sur", "Divino Niño", "Don Bosco", "El Mistol", "El Palmar", "El Palomar",
+    "El Porvenir", "El Quebracho", "El Quebranto", "El Resguardo", "Emilio Tomás", "Eva Perón",
+    "Evita", "Fachini", "Facundo Quiroga", "Federación", "Fontana", "Guadalupe", "Guayaibí",
+    "Hipólito Yrigoyen", "Ibirá Pitá", "Illia I", "Illia II", "Incone", "Independencia",
+    "Itatí I", "Itatí II", "Jardines de Formosa", "John Kennedy (ex Fleming)",
+    "Juan Domingo Perón", "Juan Manuel de Rosas", "La Alborada", "La Floresta", "La Maroma",
+    "La Paz", "La Pilar", "La Rosa", "Laguna Siam", "Las Delicias", "Las Orquídeas",
+    "Laura Vicuña", "Libertad", "Liborsi", "Lisbel Rivira", "Los Inmigrantes", "Lote 4",
+    "Lote 33", "Lote 67", "Lote 68", "Lote 110", "Lote 111", "Lote Rural 3 Bis", "Luján",
+    "Malvinas", "Mariano Moreno", "Militar", "Municipal", "Namqom", "Norte Bis",
+    "Nueva Formosa", "Nueva Pompeya", "Obrero", "Parque Industrial", "Parque Urbano I",
+    "Parque Urbano II", "Pío XI", "Pirané", "República Argentina", "Ricardo Balbín",
+    "Sagrado Corazón", "San Agustín", "San Andrés", "San Antonio", "San Francisco",
+    "San Hilario", "San Isidro Labrador", "San Jorge", "San José", "San Juan Bautista",
+    "San Juan I", "San Juan II", "San Martín", "San Miguel", "San Pedro", "Santa Isabel",
+    "Santa Rosa", "Simón Bolívar", "Solidaridad", "Stella Maris", "Urbanización España",
+    "Urbanización Maradona", "Urbanización San Isidro", "Urunday", "Venezuela", "Vial",
+    "Villa Belgrano", "Villa del Rosario", "Villa Hermosa", "Villa Jardín", "Villa Lourdes",
+    "Villa Virgen del Carmen",
+  ],
   necesidades: [
     "Alimentos",
     "Agua potable",
@@ -99,13 +125,14 @@ function marcaDeActual(pagina) {
   return esPaginaActual(pagina) ? 'aria-current="page"' : "";
 }
 
-// "El Colorado" se convierte en "el-colorado"
+// "Agua potable" se convierte en "agua-potable"
 function convertirEnValor(texto) {
   return texto
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-");
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 function icono(nombre) {
@@ -223,41 +250,138 @@ class MenuPanel extends HTMLElement {
 }
 
 
-/* ---------- Selector de varias localidades ---------- */
+/* ---------- Selector de barrios con buscador ---------- */
+// Uso: <selector-barrios id="barrio" nombre="barrio" titulo="Barrio" obligatorio></selector-barrios>
+//
+//   multiple       Permite elegir varios barrios
+//   filtro         Agrega "Todos los barrios"
+//   obligatorio    No deja enviar el formulario sin elegir
+//   aviso-otro     Texto que aparece al elegir "Otro barrio"
 
-class SelectorLocalidades extends HTMLElement {
+class SelectorBarrios extends HTMLElement {
   connectedCallback() {
-    const opciones = LISTAS.localidades.map((localidad) => {
-      const valor = convertirEnValor(localidad);
-      return `
-        <label class="opcion" for="cubre-${valor}">
-          <input class="casilla" type="checkbox" id="cubre-${valor}" name="localidades" value="${valor}" data-nombre="${localidad}">
-          ${localidad}
-        </label>`;
-    });
+    const nombre = this.getAttribute("nombre");
+    const titulo = this.getAttribute("titulo");
+    this.multiple = this.hasAttribute("multiple");
+    this.filtro = this.hasAttribute("filtro");
+    this.textoVacio = this.filtro
+      ? "Todos los barrios"
+      : this.multiple ? "Elegí uno o más barrios" : "Elegí tu barrio";
+
+    const barrio = (texto) => ({ texto, valor: convertirEnValor(texto) });
+    const opciones = LISTAS.barrios.map(barrio);
+    // Las opciones fijas siguen a la vista aunque la búsqueda no las incluya
+    if (this.filtro) opciones.unshift({ texto: "Todos los barrios", valor: "", fija: true });
+    if (this.multiple) opciones.unshift({ ...barrio("Toda la ciudad"), fija: true });
+    else opciones.push({ ...barrio("Otro barrio"), fija: true });
 
     this.innerHTML = `
-      <div class="campo">
-        <span class="nombre-campo" id="nombre-localidades">Localidades que cubrís</span>
-        <details class="selector-localidades">
-          <summary class="selector-localidades-boton" aria-describedby="nombre-localidades">
-            <span class="localidades-elegidas"></span>
+      <div class="campo selector-barrios">
+        <span class="nombre-campo" id="titulo-${nombre}">${titulo}</span>
+        <details class="selector-barrios-desplegable">
+          <summary class="selector-barrios-boton" aria-describedby="titulo-${nombre}">
+            <span class="barrios-elegidos">${this.textoVacio}</span>
             ${icono("desplegar")}
           </summary>
-          <div class="lista-opciones" role="group" aria-labelledby="nombre-localidades">
-            ${opciones.join("")}
+          <div class="selector-barrios-panel">
+            <input class="entrada-texto buscador-barrios" type="search" placeholder="Buscar barrio" aria-label="Buscar barrio" autocomplete="off">
+            <div class="lista-barrios" role="${this.multiple ? "group" : "radiogroup"}" aria-labelledby="titulo-${nombre}">
+              ${opciones.map(({ texto, valor, fija }) => `
+                <label class="opcion opcion-barrio" ${fija ? "data-fija" : ""} data-busqueda="${convertirEnValor(texto)}">
+                  <input class="${this.multiple ? "casilla" : "boton-radio"}" type="${this.multiple ? "checkbox" : "radio"}" name="${nombre}" value="${valor}" data-nombre="${texto}">
+                  ${texto}
+                </label>`).join("")}
+            </div>
+            <p class="sin-barrios" role="status" hidden>No encontramos ese barrio.</p>
           </div>
         </details>
+        <p class="error-barrio" role="alert" hidden>Elegí ${this.multiple ? "al menos un barrio" : "un barrio"} de la lista.</p>
+        <p class="aviso-otro-barrio" hidden>${this.getAttribute("aviso-otro") || ""}</p>
       </div>`;
 
-    this.addEventListener("change", () => this.mostrarElegidas());
-    this.mostrarElegidas();
+    this.desplegable = this.querySelector("details");
+    this.boton = this.querySelector("summary");
+    this.buscador = this.querySelector(".buscador-barrios");
+
+    this.buscador.addEventListener("input", () => this.buscar());
+    // El buscador no forma parte de los datos: su "change" no tiene que llegar a los filtros
+    this.buscador.addEventListener("change", (evento) => evento.stopPropagation());
+    this.addEventListener("change", () => this.mostrarElegidos());
+    this.addEventListener("keydown", (evento) => this.usarTeclado(evento));
+
+    this.desplegable.addEventListener("toggle", () => {
+      if (!this.desplegable.open) return;
+      this.buscador.value = "";
+      this.buscar();
+      this.buscador.focus();
+    });
+
+    // Con el mouse o el dedo, elegir un barrio cierra la lista
+    this.querySelector(".lista-barrios").addEventListener("click", (evento) => {
+      if (!this.multiple && evento.target.matches("input") && this.tocoLaLista) this.cerrar();
+    });
+    this.querySelector(".lista-barrios").addEventListener("pointerdown", () => { this.tocoLaLista = true; });
+
+    document.addEventListener("click", (evento) => {
+      if (!this.contains(evento.target)) this.desplegable.open = false;
+    });
+
+    if (this.hasAttribute("obligatorio")) {
+      this.closest("form").addEventListener("submit", (evento) => this.revisar(evento));
+    }
   }
 
-  mostrarElegidas() {
-    const elegidas = [...this.querySelectorAll(":checked")].map((casilla) => casilla.dataset.nombre);
-    this.querySelector(".localidades-elegidas").textContent =
-      elegidas.join(", ") || "Elegí una o más localidades";
+  // Permite leer el filtro igual que un <select>
+  get value() {
+    return this.querySelector(".lista-barrios :checked")?.value ?? "";
+  }
+
+  buscar() {
+    const palabras = convertirEnValor(this.buscador.value).split("-").filter(Boolean);
+    let encontrados = 0;
+    this.querySelectorAll(".opcion-barrio").forEach((opcion) => {
+      const coincide = palabras.every((palabra) => opcion.dataset.busqueda.includes(palabra));
+      opcion.hidden = !coincide && !("fija" in opcion.dataset);
+      if (coincide) encontrados += 1;
+    });
+    this.querySelector(".sin-barrios").hidden = encontrados > 0;
+  }
+
+  usarTeclado(evento) {
+    if (evento.target.matches("input")) this.tocoLaLista = false;
+    if (evento.key === "Escape" && this.desplegable.open) this.cerrar();
+    if (evento.key !== "Enter" || !evento.target.matches("input")) return;
+    evento.preventDefault();
+    if (evento.target === this.buscador) {
+      const primera = [...this.querySelectorAll(".opcion-barrio:not([hidden]):not([data-fija]) input")][0];
+      if (!this.buscador.value.trim() || !primera) return;
+      primera.checked = true;
+      primera.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    if (!this.multiple) this.cerrar();
+  }
+
+  cerrar() {
+    this.desplegable.open = false;
+    this.boton.focus();
+  }
+
+  mostrarElegidos() {
+    const elegidos = [...this.querySelectorAll(".lista-barrios :checked")];
+    this.querySelector(".barrios-elegidos").textContent =
+      elegidos.map((opcion) => opcion.dataset.nombre).join(", ") || this.textoVacio;
+    this.querySelector(".error-barrio").hidden = true;
+    const aviso = this.querySelector(".aviso-otro-barrio");
+    aviso.hidden = this.value !== "otro-barrio" || !aviso.textContent;
+  }
+
+  revisar(evento) {
+    if (this.querySelector(".lista-barrios :checked")) return;
+    evento.preventDefault();
+    evento.stopImmediatePropagation();
+    this.querySelector(".error-barrio").hidden = false;
+    this.boton.focus();
+    this.boton.scrollIntoView({ block: "center" });
   }
 }
 
@@ -279,6 +403,6 @@ customElements.define("encabezado-sitio", EncabezadoSitio);
 customElements.define("pie-sitio", PieSitio);
 customElements.define("volver-inicio", VolverInicio);
 customElements.define("menu-panel", MenuPanel);
-customElements.define("selector-localidades", SelectorLocalidades);
+customElements.define("selector-barrios", SelectorBarrios);
 
 document.addEventListener("DOMContentLoaded", completarListas);

@@ -16,7 +16,7 @@ fuentes/  imagenes/
 
 | Quiero cambiar... | Archivo |
 |---|---|
-| Menú, pie, teléfonos de emergencia, localidades o categorías de las listas | `componentes/componentes.js` (arriba de todo) |
+| Menú, pie, teléfonos de emergencia, barrios o categorías de las listas | `componentes/componentes.js` (arriba de todo) |
 | Colores, tipografía y medidas | `estilos/variables.css` |
 | Diseño del sitio público | `estilos/estilos.css` |
 | Diseño del panel | `estilos/panel.css` |
@@ -51,7 +51,7 @@ Guardala en `pages/`. Hereda el encabezado, el pie y los estilos:
 
 Las páginas del panel usan `<body class="pagina-panel">` y `<menu-panel></menu-panel>`.
 
-Una lista desplegable se completa sola con `<select data-lista="localidades">`.
+Una lista desplegable se completa sola con `<select data-lista="unidades">`. Para elegir barrio, `<selector-barrios>` incluye el buscador.
 
 Los nombres siguen la forma `bloque-parte`: `tarjeta-contacto`, `tarjeta-contacto-nombre`.
 
