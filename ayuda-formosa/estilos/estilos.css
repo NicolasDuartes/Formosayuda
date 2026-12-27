@@ -525,6 +525,7 @@ selector-barrios {
 .prioridad-alta,
 .estado-en-revision,
 .estado-cancelado,
+.estado-sin-verificar,
 .estado-dado-de-baja {
   background-color: var(--color-amarillo-fondo);
   color: var(--color-amarillo-texto);
