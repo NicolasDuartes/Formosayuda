@@ -18,9 +18,21 @@
       <div>
         <p class="antetitulo-panel">COORDINACIÓN</p>
         <h1 class="titulo-panel">Contactos de coordinación</h1>
-        <p class="texto-panel">Revisá los contactos y confirmá sus datos antes de publicarlos.</p>
+        <p class="texto-panel">Los contactos se publican automáticamente. Revisalos, marcá como verificados los que confirmes y da de baja los que no correspondan.</p>
       </div>
     </header>
+
+    <form class="filtros-panel" aria-label="Filtrar contactos">
+      <div class="campo">
+        <label class="nombre-campo" for="filtro-estado-contacto">Estado</label>
+        <select class="lista-desplegable" id="filtro-estado-contacto">
+          <option value="">Todos</option>
+          <option value="publicado">Publicados</option>
+          <option value="sin-verificar">Sin verificar</option>
+          <option value="dado-de-baja">Dados de baja</option>
+        </select>
+      </div>
+    </form>
 
     <!-- Se completa desde js/app.js -->
     <ul class="lista-registros">

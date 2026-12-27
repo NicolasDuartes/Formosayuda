@@ -22,11 +22,24 @@
         <p class="presentacion-texto">La consulta muestra únicamente el estado de tu pedido.</p>
       </header>
 
-      <div class="tarjeta tarjeta-necesidad">
+      <div class="tarjeta tarjeta-necesidad" id="resultado-estado" hidden>
+        <p class="nombre-campo">Pedido <span id="estado-numero"></span></p>
         <h2 class="titulo-resultados">Estado</h2>
-        <span class="etiqueta estado-en-revision">En revisión</span>
-        <a class="boton boton-secundario" href="consultar-pedido.html">Hacer otra consulta <span class="icono icono-flecha" aria-hidden="true"></span></a>
+        <p id="estado-etiqueta"><span class="etiqueta estado-en-revision">En revisión</span></p>
       </div>
+
+      <form class="formulario" id="form-consultar-estado" method="post">
+        <div class="campo">
+          <label class="nombre-campo" for="numero-solicitud">Número de solicitud</label>
+          <input class="entrada-texto" type="text" id="numero-solicitud" name="numero-solicitud" placeholder="Ej. AF-0028" required>
+        </div>
+        <div class="campo">
+          <label class="nombre-campo" for="telefono">Teléfono</label>
+          <input class="entrada-texto" type="tel" id="telefono" name="telefono" placeholder="Ej. código de área + número" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <p class="mensaje-formulario" id="mensaje-estado" role="status" aria-live="polite" hidden></p>
+        <button class="boton boton-principal boton-ancho-completo" type="submit">Consultar estado <span class="icono icono-flecha" aria-hidden="true"></span></button>
+      </form>
     </div>
   </main>
 

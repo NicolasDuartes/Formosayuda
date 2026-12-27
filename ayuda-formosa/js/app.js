@@ -20,12 +20,21 @@ const reportes = (c) => c.reportes?.length ? `<p class="reportes-contacto">Repor
 const boton = (texto, accion, id) => `<button class="boton boton-secundario" type="button" data-accion="${accion}" data-id="${id}">${texto}</button>`;
 const enlaceWa = (t) => `<a class="boton boton-secundario" href="${wa(t)}" target="_blank" rel="noopener">WhatsApp</a>`;
 
-window.addEventListener('unhandledrejection', (e) => { console.error(e.reason); alert(e.reason?.message ?? 'Ocurrió un error'); });
+function mensajeFormulario(texto, tipo = 'error') {
+  const el = $('.mensaje-formulario');
+  if (!el) { if (tipo === 'error') alert(texto); return; }
+  el.hidden = !texto;
+  el.textContent = texto;
+  el.classList.toggle('mensaje-error', tipo === 'error');
+}
+
+window.addEventListener('unhandledrejection', (e) => { console.error(e.reason); mensajeFormulario(e.reason?.message ?? 'Ocurrió un error. Intentá de nuevo.'); });
 
 function alEnviar(accion) {
   const f = $('main form');
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
+    mensajeFormulario('');
     const b = f.querySelector('[type="submit"]');
     b.disabled = true;
     try { await accion(new FormData(f)); } finally { b.disabled = false; }
@@ -80,7 +89,7 @@ const paginas = {
     $('.lista-centros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-centro"><div>
       <h2 class="tarjeta-centro-nombre">${esc(c.nombre)}</h2><p class="tarjeta-centro-tipo">${esc(c.tipo)}</p>
       <div class="tarjeta-centro-datos"><p>${esc(c.direccion)}</p><p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p class="fecha-actualizacion">Actualizado: ${esc(c.actualizado_el)}</p></div></div>
-      <a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a></li>`).join('') || '<li class="tarjeta">Todavía no hay centros cargados.</li>';
+      <a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a></li>`).join('') || '<li class="tarjeta mensaje-sin-resultados"><h2 class="titulo-sin-resultados">Todavía no hay centros cargados</h2><p class="texto-secundario">Mientras tanto, podés buscar ayuda directa en Contactos o revisar las necesidades publicadas.</p><div class="lista-accesos"><a class="boton boton-secundario" href="contactos.html">Ver contactos</a><a class="boton boton-secundario" href="necesidades.html">Ver necesidades</a></div></li>';
   },
   async contactos() {
     const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medio_traslado,confirmado_el').eq('estado', 'publicado'));
@@ -111,17 +120,33 @@ const paginas = {
   },
   recibida() { $('.referencia-valor').textContent = sessionStorage.getItem('numeroPedido') ?? '—'; },
   consultar() {
+    const numero = sessionStorage.getItem('numeroPedido');
+    if (numero) $('#numero-solicitud').value = numero;
     alEnviar(async (d) => {
       const estado = await pedir(db.rpc('consultar_pedido', { p_numero: d.get('numero-solicitud'), p_telefono: d.get('telefono') }));
-      if (!estado) return alert('No encontramos un pedido con esos datos.');
+      if (!estado) return mensajeFormulario('No encontramos un pedido con esos datos. Revisá el número y el teléfono.');
+      sessionStorage.setItem('numeroPedido', d.get('numero-solicitud').trim());
       sessionStorage.setItem('estadoPedido', estado);
       location.href = 'estado-pedido.html';
     });
   },
   estado() {
+    const numero = sessionStorage.getItem('numeroPedido');
     const e = sessionStorage.getItem('estadoPedido');
-    if (!e) return location.replace('consultar-pedido.html');
-    $('.tarjeta .etiqueta').outerHTML = chip('estado', e);
+    if (numero) $('#numero-solicitud').value = numero;
+    const mostrar = (estado, num) => {
+      $('#estado-etiqueta').innerHTML = chip('estado', estado);
+      $('#estado-numero').textContent = num || '';
+      $('#resultado-estado').hidden = false;
+    };
+    if (e) mostrar(e, numero);
+    alEnviar(async (d) => {
+      const estado = await pedir(db.rpc('consultar_pedido', { p_numero: d.get('numero-solicitud'), p_telefono: d.get('telefono') }));
+      if (!estado) { $('#resultado-estado').hidden = true; return mensajeFormulario('No encontramos un pedido con esos datos. Revisá el número y el teléfono.'); }
+      sessionStorage.setItem('numeroPedido', d.get('numero-solicitud').trim());
+      sessionStorage.setItem('estadoPedido', estado);
+      mostrar(estado, d.get('numero-solicitud').trim());
+    });
   },
   ayudar() {
     alEnviar(async (d) => {
@@ -178,10 +203,18 @@ const paginas = {
     });
   },
   async panelContactos() {
-    const filas = await pedir(db.from('contactos').select('*, reportes(motivo,detalle)').order('creado_el', { ascending: false }));
-    $('.lista-registros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${legible(c.categorias)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>${chip('estado', c.estado)}${verificacion(c)}
-      <div class="registro-datos"><p>${legible(c.modalidad)} · ${legible(c.barrios)}</p>${c.matricula ? `<p>Matrícula: ${esc(c.matricula)}</p>` : ''}<p>${esc(c.disponibilidad)}</p>${reportes(c)}</div>
-      <div class="grupo-acciones">${enlaceWa(c.whatsapp)}${c.confirmado_el ? '' : boton('Marcar verificado', 'verificar', c.id)}${c.estado === 'publicado' ? boton('Dar de baja', 'baja', c.id) : boton('Publicar', 'publicar', c.id)}</div></li>`).join('');
+    const filas = await pedir(db.from('contactos').select('*, reportes(motivo,detalle,creado_el)').order('creado_el', { ascending: false }));
+    const fecha = (v) => v ? v.slice(0, 10) : '';
+    const tarjeta = (c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${legible(c.categorias)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>${chip('estado', c.estado)}${verificacion(c)}
+      <div class="registro-datos"><p>${legible(c.modalidad)} · ${legible(c.barrios)}</p>${c.matricula ? `<p>Matrícula: ${esc(c.matricula)}</p>` : ''}<p>${esc(c.disponibilidad)}</p><p class="fecha-actualizacion">Cargado: ${fecha(c.creado_el)}</p>${reportes(c)}</div>
+      <div class="grupo-acciones">${enlaceWa(c.whatsapp)}${c.confirmado_el ? '' : boton('Marcar verificado', 'verificar', c.id)}${c.estado === 'publicado' ? boton('Dar de baja', 'baja', c.id) : boton('Publicar', 'publicar', c.id)}</div></li>`;
+    const dibujar = () => {
+      const f = $('#filtro-estado-contacto')?.value || '';
+      const visibles = filas.filter((c) => !f || (f === 'sin-verificar' ? !c.confirmado_el && c.estado === 'publicado' : c.estado === f));
+      $('.lista-registros').innerHTML = visibles.map(tarjeta).join('') || '<li class="tarjeta">No hay contactos para este filtro.</li>';
+    };
+    $('#filtro-estado-contacto')?.addEventListener('change', dibujar);
+    dibujar();
     const poner = (id, datos) => pedir(db.from('contactos').update(datos).eq('id', id));
     acciones({ verificar: (id) => poner(id, { confirmado_el: new Date().toISOString() }), publicar: (id) => poner(id, { estado: 'publicado' }), baja: (id) => poner(id, { estado: 'dado-de-baja' }) });
   },
