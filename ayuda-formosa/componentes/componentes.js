@@ -28,7 +28,6 @@ const MENU_PRINCIPAL = [
   { nombre: "Necesidades", pagina: "pages/necesidades.html" },
   { nombre: "Contactos", pagina: "pages/contactos.html" },
   { nombre: "Centros", pagina: "pages/centros.html" },
-  { nombre: "Quiero ayudar", pagina: "pages/quiero-ayudar.html" },
 ];
 
 const MENU_PANEL = [

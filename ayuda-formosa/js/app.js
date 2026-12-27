@@ -77,14 +77,6 @@ function acciones(mapa) {
 const publicas = () => pedir(db.from('necesidades').select('id,categoria,localidad,barrio,prioridad,resumen,estado,creado_el').eq('publicada', true).in('estado', ['pendiente', 'en-revision', 'asignado', 'en-camino']).order('creado_el', { ascending: false }));
 
 const paginas = {
-  async inicio() {
-    const zonas = {};
-    for (const n of await publicas()) (zonas[lugar(n)] ??= []).push(n);
-    $('.lista-zonas').innerHTML = Object.entries(zonas).slice(0, 3).map(([zona, n]) => `<li class="tarjeta tarjeta-zona">
-      <h3 class="tarjeta-zona-nombre">${zona}</h3><p class="tarjeta-zona-necesidad">${legible([...new Set(n.map((x) => x.categoria))])}</p>
-      <p class="tarjeta-zona-cantidad">${n.length} necesidades publicadas</p>
-      <a class="boton boton-secundario boton-ancho-completo" href="pages/necesidades.html">Ver necesidades</a></li>`).join('') || '<li class="tarjeta">Todavía no hay necesidades publicadas.</li>';
-  },
   async necesidades() {
     const filas = await publicas();
     $('.encabezado-resultados .etiqueta').textContent = `${filas.length} publicadas`;
