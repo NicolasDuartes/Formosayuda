@@ -905,6 +905,8 @@ selector-barrios {
 .formulario:has(#modalidad-ambas:checked) .campos-lugar-fijo,
 .formulario:has(#ayuda-rescate-animales:checked) .campo-medio-traslado,
 .formulario:has(#ayuda-traslado-donaciones:checked) .campo-medio-traslado,
+.formulario:has(#ayuda-traslado-personas:checked) .campo-medio-traslado,
+.formulario:has(#ayuda-fletes:checked) .campo-medio-traslado,
 .formulario:has(#ayuda-veterinaria:checked) .campo-matricula,
 .formulario:has(#ayuda-salud:checked) .campo-matricula {
   display: grid;
