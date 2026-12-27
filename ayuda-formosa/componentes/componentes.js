@@ -18,9 +18,10 @@
 /* ---------- Datos que se usan en todo el sitio ---------- */
 
 const TELEFONOS_EMERGENCIA = [
-  // Al confirmar cada número, completar "numero". Ejemplo: numero: "100"
-  { nombre: "Llamar a emergencias", numero: "" },
-  { nombre: "Llamar por evacuación", numero: "" },
+  { nombre: "Policía de la Provincia", numero: "911" },
+  { nombre: "Bomberos", numero: "100" },
+  { nombre: "SIPEC (Emergencias médicas)", numero: "107" },
+  { nombre: "Defensa Civil", numero: "103" },
 ];
 
 const MENU_PRINCIPAL = [
