@@ -60,6 +60,7 @@ Los nombres siguen la forma `bloque-parte`: `tarjeta-contacto`, `tarjeta-contact
 - **Prioridad:** `prioridad-urgente`, `prioridad-alta`, `prioridad-media`, `prioridad-baja`.
 - **Estado:** `estado-pendiente`, `estado-en-revision`, `estado-asignado`, `estado-en-camino`, `estado-entregado`, `estado-cancelado`, `estado-duplicado`, `estado-disponible`, `estado-publicado`, `estado-dado-de-baja`. Se usan junto con `etiqueta`.
 - **Página:** `data-pagina` en `<body>` indica qué función de `js/app.js` se ejecuta.
+- **Publicación:** las necesidades y los contactos se publican solos. Para sacar un contacto, poner `estado` en `dado-de-baja`; para ocultar una necesidad, `publicada` en `false`. Con `confirmado_el` completo, el contacto figura como "Verificado".
 - **Valores:** en la base se guarda `agua-potable`, y `legible()` muestra "Agua potable".
 - **Reportes y recuperar contraseña:** todavía son solo visuales.
 

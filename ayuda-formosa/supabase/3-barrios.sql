@@ -1,4 +1,4 @@
--- Esquema de Ayuda Formosa, parte 3.
+-- Esquema de Ayuda Formosa, parte 3. Ya está aplicado en el proyecto ayuda-formosa.
 -- La web trabaja solo con Formosa capital. Los contactos guardan los barrios que cubren.
 -- "toda-la-ciudad" aparece en cualquier filtro.
 

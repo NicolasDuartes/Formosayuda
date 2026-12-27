@@ -7,12 +7,14 @@ const pedir = async (consulta) => { const { data, error } = await consulta; if (
 // Acepta números escritos con +54, 9 o 0 adelante
 const wa = (t) => `https://wa.me/549${String(t).replace(/\D/g, '').replace(/^(?:54)?9?0?/, '')}`;
 // En la base se guarda "agua-potable" y en la página se muestra "Agua potable". LISTAS viene de componentes.js
-const NOMBRES = Object.fromEntries([...Object.values(LISTAS).flat(), 'Otro barrio', 'Toda la ciudad', 'A domicilio', 'En un lugar fijo', 'Publicado', 'Dado de baja', 'Disponible', 'Asignada'].map((t) => [slug(t), t]));
+const NOMBRES = Object.fromEntries([...Object.values(LISTAS).flat(), 'Otro barrio', 'Toda la ciudad', 'A domicilio', 'En un lugar fijo', 'Ambas', 'Publicado', 'Dado de baja', 'Disponible', 'Asignada'].map((t) => [slug(t), t]));
 const legible = (v) => esc([v].flat().map((x) => NOMBRES[x] ?? x ?? '').join(', '));
 const lugar = (n) => legible(n.barrio);
 // La web es solo para Formosa capital
 const LOCALIDAD = 'formosa';
 const chip = (clase, v) => `<span class="etiqueta ${clase}-${slug(v)}">${legible(v)}</span>`;
+// Los contactos se publican solos: se avisa cuáles todavía no revisó nadie
+const verificacion = (c) => c.confirmado_el ? '<span class="etiqueta estado-confirmado">Verificado</span>' : '<span class="etiqueta estado-sin-verificar">Sin verificar</span>';
 const boton = (texto, accion, id) => `<button class="boton boton-secundario" type="button" data-accion="${accion}" data-id="${id}">${texto}</button>`;
 const enlaceWa = (t) => `<a class="boton boton-secundario" href="${wa(t)}" target="_blank" rel="noopener">WhatsApp</a>`;
 
@@ -49,7 +51,7 @@ function acciones(mapa) {
   });
 }
 
-const publicas = () => pedir(db.from('necesidades').select('id,categoria,localidad,barrio,prioridad,resumen,estado,creado_el').eq('publicada', true).order('creado_el', { ascending: false }));
+const publicas = () => pedir(db.from('necesidades').select('id,categoria,localidad,barrio,prioridad,resumen,estado,creado_el').eq('publicada', true).in('estado', ['pendiente', 'en-revision', 'asignado', 'en-camino']).order('creado_el', { ascending: false }));
 
 const paginas = {
   async inicio() {
@@ -67,7 +69,7 @@ const paginas = {
     const puedoAyudar = (n) => !['pendiente', 'en-revision'].includes(n.estado) ? '' : `<a class="boton boton-secundario" href="${['transporte', 'alojamiento'].includes(n.categoria) ? 'quiero-ayudar' : 'quiero-donar'}.html">Puedo ayudar</a>`;
     filtrar('.lista-necesidades', filas, (n) => `<li class="tarjeta tarjeta-necesidad">
       <h3 class="tarjeta-necesidad-titulo">${legible(n.categoria)}</h3><p class="tarjeta-necesidad-lugar">${lugar(n)}</p>
-      ${chip('prioridad', n.prioridad)}<p>${esc(n.resumen)}</p><p class="tarjeta-necesidad-estado">${chip('estado', n.estado)}</p>
+      ${chip('prioridad', n.prioridad)}${n.resumen ? `<p>${esc(n.resumen)}</p>` : ''}<p class="tarjeta-necesidad-estado">${chip('estado', n.estado)}</p>
       ${puedoAyudar(n)}</li>`,
       { 'filtro-barrio': 'barrio', 'filtro-categoria': 'categoria', 'filtro-prioridad': 'prioridad' });
   },
@@ -79,10 +81,10 @@ const paginas = {
       <a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a></li>`).join('') || '<li class="tarjeta">Todavía no hay centros cargados.</li>';
   },
   async contactos() {
-    const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medio_traslado').eq('estado', 'publicado'));
+    const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medio_traslado,confirmado_el').eq('estado', 'publicado'));
     filtrar('.lista-contactos', filas, (c) => `<li class="tarjeta tarjeta-contacto"><p class="tarjeta-contacto-categoria">${legible(c.categorias)}</p>
       <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medio_traslado ? `<p>Medio de traslado: ${legible(c.medio_traslado)}</p>` : ''}</div>
-      ${enlaceWa(c.whatsapp)}<a class="enlace-simple" href="reporte-recibido.html">Reportar</a></li>`,
+      ${verificacion(c)}${enlaceWa(c.whatsapp)}<a class="enlace-simple" href="reporte-recibido.html">Reportar</a></li>`,
       { 'filtro-categoria': 'categorias', 'filtro-barrio': 'barrios' });
   },
   pedir() {
@@ -165,11 +167,11 @@ const paginas = {
   },
   async panelContactos() {
     const filas = await pedir(db.from('contactos').select('*').order('creado_el', { ascending: false }));
-    $('.lista-registros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${legible(c.categorias)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>${chip('estado', c.estado)}
+    $('.lista-registros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${legible(c.categorias)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>${chip('estado', c.estado)}${verificacion(c)}
       <div class="registro-datos"><p>${legible(c.modalidad)} · ${legible(c.barrios)}</p>${c.matricula ? `<p>Matrícula: ${esc(c.matricula)}</p>` : ''}<p>${esc(c.disponibilidad)}</p></div>
-      <div class="grupo-acciones">${enlaceWa(c.whatsapp)}${c.estado === 'publicado' ? boton('Dar de baja', 'baja', c.id) : boton('Publicar', 'publicar', c.id)}</div></li>`).join('');
+      <div class="grupo-acciones">${enlaceWa(c.whatsapp)}${c.confirmado_el ? '' : boton('Marcar verificado', 'verificar', c.id)}${c.estado === 'publicado' ? boton('Dar de baja', 'baja', c.id) : boton('Publicar', 'publicar', c.id)}</div></li>`).join('');
     const poner = (id, datos) => pedir(db.from('contactos').update(datos).eq('id', id));
-    acciones({ publicar: (id) => poner(id, { estado: 'publicado', confirmado_el: new Date().toISOString() }), baja: (id) => poner(id, { estado: 'dado-de-baja' }) });
+    acciones({ verificar: (id) => poner(id, { confirmado_el: new Date().toISOString() }), publicar: (id) => poner(id, { estado: 'publicado' }), baja: (id) => poner(id, { estado: 'dado-de-baja' }) });
   },
   async panelDonaciones() {
     const filas = await pedir(db.from('donaciones').select('*').order('creado_el', { ascending: false }));
