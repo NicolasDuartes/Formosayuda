@@ -230,7 +230,7 @@ const paginas = {
     let q = db.from('necesidades').select('*, pedidos(numero)').in('estado', ['pendiente', 'en-revision']);
     if (id) q = q.eq('id', id);
     const [n] = await pedir(q.limit(1));
-    if (!n) { $('main form').hidden = $('.solicitud-destacada').hidden = true; return alert('No hay solicitudes para asignar.'); }
+    if (!n) { $('main form').hidden = $('.solicitud-destacada').hidden = true; const m = $('.mensaje-formulario'); if (m) { m.hidden = false; m.textContent = 'No hay solicitudes para asignar.'; m.classList.add('mensaje-error'); } else alert('No hay solicitudes para asignar.'); return; }
     $('.solicitud-destacada').innerHTML = `<p class="antetitulo-panel">${esc(n.pedidos.numero)}</p><h2 class="titulo-solicitud-destacada" id="titulo-solicitud">${legible(n.categoria)}</h2><p>${lugar(n)}</p>${chip('prioridad', n.prioridad)}`;
     const recurso = (nombre, valor, titulo, detalle) => `<label class="tarjeta recurso"><input class="boton-radio" type="radio" name="${nombre}" value="${valor}" required><span class="recurso-nombre">${legible(titulo)}</span><span class="recurso-detalle">${esc(detalle)}</span></label>`;
     const [donaciones, vehiculos] = document.querySelectorAll('.lista-recursos');
