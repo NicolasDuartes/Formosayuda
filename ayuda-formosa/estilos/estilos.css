@@ -933,14 +933,6 @@ selector-barrios {
   color: var(--color-azul-principal);
 }
 
-.aviso-donacion {
-  background-color: var(--color-fondo-verde-suave);
-}
-
-.aviso-donacion .icono {
-  color: var(--color-verde-oscuro);
-}
-
 .formulario > .boton {
   width: 100%;
 }
@@ -1046,22 +1038,11 @@ selector-barrios {
   display: none;
 }
 
-.seccion-participar,
-.seccion-zonas,
-.seccion-accesos {
+.seccion-participar {
   padding-block: 24px;
 }
 
-.seccion-zonas {
-  background-color: var(--color-fondo-tarjeta);
-}
-
-.seccion-accesos {
-  background-color: var(--color-fondo-celeste);
-}
-
-.lista-participar,
-.lista-zonas {
+.lista-participar {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
@@ -1089,57 +1070,10 @@ selector-barrios {
   flex: 1;
 }
 
-.encabezado-zonas {
-  display: grid;
-  gap: 12px;
-}
-
-.titulo-zonas {
-  font-size: clamp(25px, 3vw, 32px);
-  letter-spacing: -0.035em;
-}
-
 .nota-demostracion {
   color: var(--color-texto-secundario);
   font-size: 13px;
   font-weight: 500;
-}
-
-.tarjeta-zona {
-  display: grid;
-  gap: 9px;
-  background-color: var(--color-fondo-pagina);
-}
-
-.tarjeta-zona-encabezado {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.tarjeta-zona-nombre {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.tarjeta-zona-necesidad {
-  font-weight: 500;
-}
-
-.tarjeta-zona-cantidad {
-  color: var(--color-texto-secundario);
-  font-size: 13px;
-}
-
-.titulo-accesos {
-  font-size: clamp(24px, 3vw, 30px);
-}
-
-.texto-accesos {
-  margin-block: 10px 14px;
-  color: var(--color-texto-secundario);
-  font-size: 15px;
 }
 
 .lista-accesos {
@@ -1153,12 +1087,6 @@ selector-barrios {
 }
 
 @media (min-width: 640px) {
-  .encabezado-zonas {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
   .lista-accesos {
     display: flex;
     flex-wrap: wrap;
@@ -1183,8 +1111,7 @@ selector-barrios {
     font-size: 26px;
   }
 
-  .lista-participar,
-  .lista-zonas {
+  .lista-participar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
@@ -1210,10 +1137,6 @@ selector-barrios {
 
   .tarjeta-participar-titulo {
     font-size: 22px;
-  }
-
-  .seccion-zonas {
-    padding-block: 32px;
   }
 }
 
