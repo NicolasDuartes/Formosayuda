@@ -9,6 +9,7 @@ const wa = (t) => `https://wa.me/549${String(t).replace(/\D/g, '').replace(/^(?:
 // En la base se guarda "agua-potable" y en la página se muestra "Agua potable". LISTAS viene de componentes.js
 const NOMBRES = Object.fromEntries([...Object.values(LISTAS).flat(), 'Otro barrio', 'Toda la ciudad', 'A domicilio', 'En un lugar fijo', 'Ambas', 'Publicado', 'Dado de baja', 'Disponible', 'Asignada'].map((t) => [slug(t), t]));
 const legible = (v) => esc([v].flat().map((x) => NOMBRES[x] ?? x ?? '').join(', '));
+const dondeSeRetira = (d) => d.zona ? `Retirar en: ${legible(d.zona)}${d.direccion_retiro ? `, ${esc(d.direccion_retiro)}` : ''}` : 'La lleva quien dona';
 const lugar = (n) => legible(n.barrio);
 // La web es solo para Formosa capital
 const LOCALIDAD = 'formosa';
@@ -205,9 +206,19 @@ const paginas = {
     });
   },
   donar() {
+    const direccion = $('#direccion-retiro');
+    const exigirDireccion = () => { direccion.required = $('#entrega-sin-movilidad').checked; };
+    document.querySelectorAll('[name="entrega"]').forEach((opcion) => opcion.addEventListener('change', exigirDireccion));
+    exigirDireccion();
     alEnviar(async (d) => {
-      const fila = { tipos: marcadas(d, 'donacion'), localidad: LOCALIDAD, zona: d.get('zona-entrega'), cantidad: Number(d.get('cantidad')) };
+      const fila = { tipos: marcadas(d, 'donacion'), localidad: LOCALIDAD, cantidad: Number(d.get('cantidad')), entrega: d.get('entrega') };
       for (const c of ['nombre', 'telefono', 'unidad', 'descripcion', 'disponibilidad']) fila[c] = d.get(c);
+      // El barrio y la dirección solo hacen falta si hay que pasar a buscarla
+      if (fila.entrega === 'retiro-a-domicilio') {
+        fila.zona = d.get('barrio-retiro');
+        fila.direccion_retiro = d.get('direccion-retiro').trim();
+        fila.detalle_retiro = d.get('detalle-retiro').trim() || null;
+      }
       await pedir(db.from('donaciones').insert(fila));
       location.href = 'donacion-registrada.html';
     });
@@ -266,7 +277,7 @@ const paginas = {
   async panelDonaciones() {
     const filas = await pedir(db.from('donaciones').select('*').order('creado_el', { ascending: false }));
     $('.lista-registros').innerHTML = filas.map((d) => `<li class="tarjeta tarjeta-registro"><h2 class="registro-titulo">${legible(d.tipos)}</h2>${chip('estado', d.estado)}
-      <div class="registro-datos"><p>${d.cantidad} ${legible(d.unidad)} · ${legible(d.zona)}</p><p>${esc(d.descripcion)}</p><p>${esc(d.disponibilidad)}</p></div>
+      <div class="registro-datos"><p>${d.cantidad} ${legible(d.unidad)}</p><p>${esc(d.descripcion)}</p><p>${dondeSeRetira(d)}</p>${d.detalle_retiro ? `<p>Detalles: ${esc(d.detalle_retiro)}</p>` : ''}<p>${esc(d.disponibilidad)}</p></div>
       <div class="grupo-acciones">${enlaceWa(d.telefono)}${d.estado === 'pendiente' ? boton('Marcar disponible', 'disponible', d.id) : ''}</div></li>`).join('');
     acciones({ disponible: (id) => pedir(db.from('donaciones').update({ estado: 'disponible' }).eq('id', id)) });
   },
@@ -279,7 +290,7 @@ const paginas = {
     $('.solicitud-destacada').innerHTML = `<p class="antetitulo-panel">${esc(n.pedidos.numero)}</p><h2 class="titulo-solicitud-destacada" id="titulo-solicitud">${legible(n.categoria)}</h2><p>${lugar(n)}</p>${chip('prioridad', n.prioridad)}`;
     const recurso = (nombre, valor, titulo, detalle) => `<label class="tarjeta recurso"><input class="boton-radio" type="radio" name="${nombre}" value="${valor}" required><span class="recurso-nombre">${legible(titulo)}</span><span class="recurso-detalle">${esc(detalle)}</span></label>`;
     const [donaciones, vehiculos] = document.querySelectorAll('.lista-recursos');
-    donaciones.innerHTML = (await pedir(db.from('donaciones').select('*').eq('estado', 'disponible'))).map((d) => recurso('donacion', d.id, d.tipos, `${d.cantidad} ${NOMBRES[d.unidad] ?? d.unidad} · ${NOMBRES[d.zona] ?? d.zona}`)).join('');
+    donaciones.innerHTML = (await pedir(db.from('donaciones').select('*').eq('estado', 'disponible'))).map((d) => recurso('donacion', d.id, d.tipos, `${d.cantidad} ${NOMBRES[d.unidad] ?? d.unidad} · ${d.zona ? `Retirar en ${NOMBRES[d.zona] ?? d.zona}` : 'La lleva quien dona'}`)).join('');
     vehiculos.innerHTML = (await pedir(db.from('contactos').select('*').eq('estado', 'publicado').not('medio_traslado', 'is', null))).map((c) => recurso('vehiculo', c.id, c.medio_traslado, c.nombre)).join('');
     alEnviar(async (d) => {
       await pedir(db.rpc('asignar', { p_necesidad: n.id, p_donacion: Number(d.get('donacion')), p_contacto: Number(d.get('vehiculo')) }));
