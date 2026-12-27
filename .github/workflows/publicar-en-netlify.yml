@@ -1,0 +1,38 @@
+# Publica la web en https://ayuda-formosa.netlify.app cada vez que cambia main.
+# Necesita un secreto del repositorio llamado NETLIFY_AUTH_TOKEN.
+name: Publicar en Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite publicar a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+
+# Si hay dos cambios seguidos, se publican en orden
+concurrency:
+  group: publicar-en-netlify
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publicar la carpeta ayuda-formosa
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: 2bdff265-27e5-4b18-be96-8df61be2a35b
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "::error::Falta el secreto NETLIFY_AUTH_TOKEN (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+          npx --yes netlify-cli@27.33.0 deploy --prod --no-build --dir=ayuda-formosa --message "main ${GITHUB_SHA::7}"
