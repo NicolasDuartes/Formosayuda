@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportar un contacto | Ayuda Formosa</title>
+  <meta name="description" content="Avisanos si un contacto publicado tiene un problema.">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-pagina="reportar">
+  <encabezado-sitio></encabezado-sitio>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenedor-formulario contenido-pagina">
+      <a class="enlace-volver" href="contactos.html"><span class="icono icono-volver" aria-hidden="true"></span> Volver a contactos</a>
+
+      <header class="presentacion-pagina">
+        <h1 class="presentacion-titulo">Reportar un contacto</h1>
+        <p class="presentacion-texto">Contanos qué pasó con <strong class="nombre-reportado">este contacto</strong>. No le avisamos que lo reportaste.</p>
+      </header>
+
+      <form class="formulario" method="post">
+        <fieldset class="grupo-opciones">
+          <legend class="titulo-grupo">¿Cuál es el problema?</legend>
+          <div class="lista-opciones">
+            <label class="opcion" for="motivo-numero-equivocado">
+              <input class="boton-radio" type="radio" id="motivo-numero-equivocado" name="motivo" value="numero-equivocado" required>
+              El número no es de esa persona
+            </label>
+            <label class="opcion" for="motivo-estafa">
+              <input class="boton-radio" type="radio" id="motivo-estafa" name="motivo" value="estafa" required>
+              Pidió dinero, claves o parece una estafa
+            </label>
+            <label class="opcion" for="motivo-trato-inadecuado">
+              <input class="boton-radio" type="radio" id="motivo-trato-inadecuado" name="motivo" value="trato-inadecuado" required>
+              Trato inadecuado o peligroso
+            </label>
+            <label class="opcion" for="motivo-ya-no-ayuda">
+              <input class="boton-radio" type="radio" id="motivo-ya-no-ayuda" name="motivo" value="ya-no-ayuda" required>
+              Ya no ofrece esa ayuda
+            </label>
+            <label class="opcion" for="motivo-otro">
+              <input class="boton-radio" type="radio" id="motivo-otro" name="motivo" value="otro" required>
+              Otro motivo
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label class="nombre-campo" for="detalle">Detalle (opcional)</label>
+          <textarea class="area-texto" id="detalle" name="detalle" rows="3" maxlength="500" placeholder="No incluyas datos personales de otras personas"></textarea>
+        </div>
+
+        <p class="aviso-informativo"><span class="icono icono-informacion" aria-hidden="true"></span> Si estás en peligro, no esperes una respuesta por acá: comunicate con los servicios de emergencia.</p>
+
+        <button class="boton boton-principal" type="submit">Enviar reporte</button>
+      </form>
+    </div>
+  </main>
+
+  <pie-sitio></pie-sitio>
+</body>
+</html>

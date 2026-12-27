@@ -299,6 +299,12 @@
 }
 
 
+.reportes-contacto {
+  color: var(--color-rojo-texto);
+  font-weight: 600;
+}
+
+
 /* ---------- Asignaciones ---------- */
 
 .solicitud-destacada {

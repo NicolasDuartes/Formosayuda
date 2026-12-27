@@ -1,0 +1,27 @@
+# Netlify publica esta carpeta tal como está, sin pasos de compilación
+[build]
+  publish = "ayuda-formosa"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Quitar esta línea cuando la web esté lista para aparecer en Google
+    X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Solo permite cargar código propio, la librería de Supabase y conectarse a la base
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://xqdgbvunubzhoyftuxjf.supabase.co; img-src 'self' data:; style-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+
+# Archivos del proyecto que no son parte de la web
+[[redirects]]
+  from = "/supabase/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/LEEME.md"
+  to = "/index.html"
+  status = 404
+  force = true
