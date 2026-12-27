@@ -87,6 +87,8 @@ const LISTAS = {
     "Veterinaria",
     "Rescate y traslado de animales",
     "Traslado de donaciones",
+    "Traslado de personas",
+    "Fletes",
     "Alojamiento",
     "Alimentos y agua",
     "Salud",
