@@ -57,6 +57,7 @@
   /* Etiquetas de prioridad y estado */
   --color-rojo-fondo: #fee2e2;
   --color-rojo-texto: #991b1b;
+  --color-rojo-intenso: #7f1d1d;
   --color-amarillo-fondo: #fef3c7;
   --color-amarillo-texto: #854d0e;
   --color-celeste-fondo: #dbeafe;
@@ -65,6 +66,24 @@
   --color-verde-texto: #166534;
   --color-gris-fondo: #e8eef5;
   --color-gris-texto: #475569;
+
+  /* Categorías de ayuda: fondo y texto de cada píldora */
+  --color-veterinaria-fondo: #ccfbf1;
+  --color-veterinaria-texto: #115e59;
+  --color-rescate-fondo: #ffedd5;
+  --color-rescate-texto: #9a3412;
+  --color-donaciones-fondo: #dbeafe;
+  --color-donaciones-texto: #1e40af;
+  --color-personas-fondo: #ede9fe;
+  --color-personas-texto: #5b21b6;
+  --color-fletes-fondo: #fef3c7;
+  --color-fletes-texto: #854d0e;
+  --color-alojamiento-fondo: #fce7f3;
+  --color-alojamiento-texto: #9d174d;
+  --color-alimentos-fondo: #dcfce7;
+  --color-alimentos-texto: #166534;
+  --color-salud-fondo: #fee2e2;
+  --color-salud-texto: #991b1b;
 
   /* Tipografía */
   --fuente-principal: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

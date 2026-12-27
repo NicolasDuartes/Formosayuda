@@ -62,7 +62,9 @@ Los nombres siguen la forma `bloque-parte`: `tarjeta-contacto`, `tarjeta-contact
 - **Página:** `data-pagina` en `<body>` indica qué función de `js/app.js` se ejecuta.
 - **Publicación (política A):** las necesidades y los contactos se publican automáticamente (moderación posterior). "Verificado" significa que la coordinación revisó los datos. Para sacar un contacto, poner `estado` en `dado-de-baja`; para ocultar una necesidad, `publicada` en `false`.
 - **Valores:** en la base se guarda `agua-potable`, y `legible()` muestra "Agua potable".
-- **Reportes:** con 3 reportes de conexiones distintas, un contacto sin verificar se da de baja solo. Se ven en el panel, en Contactos.
+- **Colores de las categorías:** cada una tiene su clase, como `categoria-fletes`, y sus colores en `variables.css`. Al sumar una categoría, agregar los dos.
+- **Borrar una tarjeta:** al publicarla, la persona recibe un enlace privado. Desde el mismo dispositivo también ve "Borrar mi tarjeta" en Contactos.
+- **Reportes:** la página existe, pero hoy ningún enlace lleva a ella. Con 3 reportes de conexiones distintas, un contacto sin verificar se da de baja solo. Se ven en el panel, en Contactos.
 - **Límite de envíos:** cada 10 minutos y por conexión, 20 pedidos, 10 donaciones, 5 contactos y 10 reportes. Se cambia en `supabase/5-reportes-y-limite.sql`.
 - **Netlify:** publica esta carpeta con cada cambio en `main`. La configuración está en `netlify.toml`.
 - **Recuperar contraseña:** todavía es solo visual.

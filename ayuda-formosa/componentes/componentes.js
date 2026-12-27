@@ -18,9 +18,10 @@
 /* ---------- Datos que se usan en todo el sitio ---------- */
 
 const TELEFONOS_EMERGENCIA = [
-  // Al confirmar cada número, completar "numero". Ejemplo: numero: "100"
-  { nombre: "Llamar a emergencias", numero: "" },
-  { nombre: "Llamar por evacuación", numero: "" },
+  { nombre: "Policía de la Provincia", numero: "911" },
+  { nombre: "Bomberos", numero: "100" },
+  { nombre: "SIPEC (Emergencias médicas)", numero: "107" },
+  { nombre: "Defensa Civil", numero: "103" },
 ];
 
 const MENU_PRINCIPAL = [
@@ -227,7 +228,7 @@ class MenuPanel extends HTMLElement {
 //
 //   multiple       Permite elegir varios barrios
 //   filtro         Agrega "Todos los barrios"
-//   obligatorio    No deja enviar el formulario sin elegir
+//   obligatorio    No deja enviar el formulario sin elegir, si el selector está a la vista
 //   aviso-otro     Texto que aparece al elegir "Otro barrio"
 
 class SelectorBarrios extends HTMLElement {
@@ -348,7 +349,8 @@ class SelectorBarrios extends HTMLElement {
   }
 
   revisar(evento) {
-    if (this.querySelector(".lista-barrios :checked")) return;
+    const estaOculto = this.boton.getClientRects().length === 0;
+    if (estaOculto || this.querySelector(".lista-barrios :checked")) return;
     evento.preventDefault();
     evento.stopImmediatePropagation();
     this.querySelector(".error-barrio").hidden = false;

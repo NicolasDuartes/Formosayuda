@@ -895,13 +895,15 @@ selector-barrios {
   font-weight: 600;
 }
 
-/* Campos que aparecen según lo que se elige en "Quiero ayudar" */
+/* Campos que aparecen según lo que se elige en "Quiero ayudar" y "Quiero donar" */
+.campos-retiro,
 .campos-lugar-fijo,
 .campo-medio-traslado,
 .campo-matricula {
   display: none;
 }
 
+.formulario:has(#entrega-sin-movilidad:checked) .campos-retiro,
 .formulario:has(#modalidad-lugar-fijo:checked) .campos-lugar-fijo,
 .formulario:has(#modalidad-ambas:checked) .campos-lugar-fijo,
 .formulario:has(#ayuda-rescate-animales:checked) .campo-medio-traslado,
@@ -911,6 +913,10 @@ selector-barrios {
 .formulario:has(#ayuda-veterinaria:checked) .campo-matricula,
 .formulario:has(#ayuda-salud:checked) .campo-matricula {
   display: grid;
+}
+
+.campos-retiro {
+  gap: 16px;
 }
 
 .aviso-informativo {
@@ -1333,13 +1339,58 @@ selector-barrios {
   gap: 9px;
 }
 
-.tarjeta-contacto-categoria {
+.lista-categorias {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.categoria-veterinaria {
+  background-color: var(--color-veterinaria-fondo);
+  color: var(--color-veterinaria-texto);
+}
+
+.categoria-rescate-y-traslado-de-animales {
+  background-color: var(--color-rescate-fondo);
+  color: var(--color-rescate-texto);
+}
+
+.categoria-traslado-de-donaciones {
+  background-color: var(--color-donaciones-fondo);
+  color: var(--color-donaciones-texto);
+}
+
+.categoria-traslado-de-personas {
+  background-color: var(--color-personas-fondo);
+  color: var(--color-personas-texto);
+}
+
+.categoria-fletes {
+  background-color: var(--color-fletes-fondo);
+  color: var(--color-fletes-texto);
+}
+
+.categoria-alojamiento {
+  background-color: var(--color-alojamiento-fondo);
+  color: var(--color-alojamiento-texto);
+}
+
+.categoria-alimentos-y-agua {
+  background-color: var(--color-alimentos-fondo);
+  color: var(--color-alimentos-texto);
+}
+
+.categoria-salud {
+  background-color: var(--color-salud-fondo);
+  color: var(--color-salud-texto);
+}
+
+/* categoria-otros usa el gris de .etiqueta */
+
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  color: var(--color-azul-principal);
-  font-size: 13px;
-  font-weight: 700;
 }
 
 .tarjeta-contacto-nombre {
@@ -1503,6 +1554,30 @@ selector-barrios {
   font-size: 24px;
   font-weight: 700;
   line-height: 1.3;
+}
+
+/* Enlace privado para borrar la tarjeta */
+.datos-borrado {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 11px;
+  text-align: left;
+}
+
+.formulario-borrar {
+  width: 100%;
+}
+
+.boton-borrar {
+  background-color: var(--color-rojo-texto);
+  color: var(--color-blanco);
+}
+
+.boton-borrar:hover {
+  background-color: var(--color-rojo-intenso);
 }
 
 .tarjeta-confirmacion .boton {

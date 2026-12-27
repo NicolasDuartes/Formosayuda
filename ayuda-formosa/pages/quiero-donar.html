@@ -34,7 +34,6 @@
             <label class="nombre-campo" for="telefono">Teléfono</label>
             <input class="entrada-texto" type="tel" id="telefono" name="telefono" placeholder="Ej. código de área + número" autocomplete="tel" inputmode="tel" required>
           </div>
-          <selector-barrios id="zona-entrega" nombre="zona-entrega" titulo="Barrio de entrega" aviso-otro="Escribí el nombre del barrio en “Descripción”." obligatorio></selector-barrios>
         </div>
 
         <fieldset class="grupo-opciones">
@@ -86,9 +85,39 @@
           <textarea class="area-texto" id="descripcion" name="descripcion" rows="3" placeholder="Describí lo que podés donar"></textarea>
         </div>
 
+        <fieldset class="grupo-opciones">
+          <legend class="titulo-grupo">¿Podés llevar la donación?</legend>
+          <div class="lista-opciones opciones-en-dos-columnas">
+            <label class="opcion" for="entrega-la-llevo">
+              <input class="boton-radio" type="radio" id="entrega-la-llevo" name="entrega" value="la-llevo" required>
+              Sí, la puedo llevar
+            </label>
+            <label class="opcion" for="entrega-sin-movilidad">
+              <input class="boton-radio" type="radio" id="entrega-sin-movilidad" name="entrega" value="retiro-a-domicilio" required>
+              No tengo móvil, necesito que la retiren
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Aparece al elegir "No tengo móvil" -->
+        <div class="campos-retiro">
+          <div class="fila-campos">
+            <selector-barrios id="barrio-retiro" nombre="barrio-retiro" titulo="Barrio donde se retira" aviso-otro="Escribí el nombre del barrio en “Dirección”." obligatorio></selector-barrios>
+            <div class="campo">
+              <label class="nombre-campo" for="direccion-retiro">Dirección</label>
+              <input class="entrada-texto" type="text" id="direccion-retiro" name="direccion-retiro" placeholder="Calle y número, o una referencia" autocomplete="street-address" minlength="3" maxlength="200">
+            </div>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="detalle-retiro">Más detalles de la donación</label>
+            <textarea class="area-texto" id="detalle-retiro" name="detalle-retiro" rows="3" maxlength="1000" placeholder="Ej. tamaño, peso, estado, si entra en un auto o hace falta ayuda para cargarla"></textarea>
+          </div>
+          <p class="texto-secundario">Tu dirección no se publica: solo la ve la coordinación.</p>
+        </div>
+
         <div class="campo">
           <label class="nombre-campo" for="disponibilidad">Disponibilidad</label>
-          <input class="entrada-texto" type="text" id="disponibilidad" name="disponibilidad" placeholder="Ej. días y horarios para entregar" required>
+          <input class="entrada-texto" type="text" id="disponibilidad" name="disponibilidad" placeholder="Días y horarios" required>
         </div>
 
         <p class="aviso-informativo aviso-donacion"><span class="icono icono-informacion" aria-hidden="true"></span> Los coordinadores te ayudarán a conectar tu donación con una necesidad real. Tus datos se usan solo para coordinar la entrega; para pedir corrección o baja, contactá a la coordinación.</p>

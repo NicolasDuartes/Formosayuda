@@ -9,16 +9,28 @@ const wa = (t) => `https://wa.me/549${String(t).replace(/\D/g, '').replace(/^(?:
 // En la base se guarda "agua-potable" y en la página se muestra "Agua potable". LISTAS viene de componentes.js
 const NOMBRES = Object.fromEntries([...Object.values(LISTAS).flat(), 'Otro barrio', 'Toda la ciudad', 'A domicilio', 'En un lugar fijo', 'Ambas', 'Publicado', 'Dado de baja', 'Disponible', 'Asignada'].map((t) => [slug(t), t]));
 const legible = (v) => esc([v].flat().map((x) => NOMBRES[x] ?? x ?? '').join(', '));
+const dondeSeRetira = (d) => d.zona ? `Retirar en: ${legible(d.zona)}${d.direccion_retiro ? `, ${esc(d.direccion_retiro)}` : ''}` : 'La lleva quien dona';
 const lugar = (n) => legible(n.barrio);
 // La web es solo para Formosa capital
 const LOCALIDAD = 'formosa';
 const chip = (clase, v) => `<span class="etiqueta ${clase}-${slug(v)}">${legible(v)}</span>`;
-// Los contactos se publican solos: se avisa cuáles todavía no revisó nadie
+// Cada categoría tiene su color en estilos.css (categoria-salud, categoria-fletes...)
+const pildoras = (categorias) => `<ul class="lista-categorias">${categorias.map((v) => `<li>${chip('categoria', v)}</li>`).join('')}</ul>`;
+// Solo se ve en el panel
 const verificacion = (c) => c.confirmado_el ? '<span class="etiqueta estado-confirmado">Verificado</span>' : '<span class="etiqueta estado-sin-verificar">Sin verificar</span>';
 const MOTIVOS = { 'numero-equivocado': 'número equivocado', estafa: 'posible estafa', 'trato-inadecuado': 'trato inadecuado', 'ya-no-ayuda': 'ya no ayuda', otro: 'otro motivo' };
 const reportes = (c) => c.reportes?.length ? `<p class="reportes-contacto">Reportes (${c.reportes.length}): ${c.reportes.map((r) => esc(MOTIVOS[r.motivo] + (r.detalle ? ` (${r.detalle})` : ''))).join('; ')}</p>` : '';
 const boton = (texto, accion, id) => `<button class="boton boton-secundario" type="button" data-accion="${accion}" data-id="${id}">${texto}</button>`;
 const enlaceWa = (t) => `<a class="boton boton-secundario" href="${wa(t)}" target="_blank" rel="noopener">WhatsApp</a>`;
+
+// Códigos para borrar las tarjetas creadas desde este dispositivo: { id: codigo }
+const misTarjetas = () => { try { return JSON.parse(localStorage.getItem('misTarjetas')) ?? {}; } catch { return {}; } };
+const guardarMisTarjetas = (tarjetas) => { try { localStorage.setItem('misTarjetas', JSON.stringify(tarjetas)); } catch { /* Sin almacenamiento, queda el enlace para borrar */ } };
+async function borrarTarjeta(codigo) {
+  const borrada = await pedir(db.rpc('borrar_contacto', { p_codigo: codigo }));
+  guardarMisTarjetas(Object.fromEntries(Object.entries(misTarjetas()).filter(([, c]) => c !== codigo)));
+  return borrada;
+}
 
 function mensajeFormulario(texto, tipo = 'error') {
   const el = $('.mensaje-formulario');
@@ -92,11 +104,13 @@ const paginas = {
       <a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a></li>`).join('') || '<li class="tarjeta mensaje-sin-resultados"><h2 class="titulo-sin-resultados">Todavía no hay centros cargados</h2><p class="texto-secundario">Mientras tanto, podés buscar ayuda directa en Contactos o revisar las necesidades publicadas.</p><div class="lista-accesos"><a class="boton boton-secundario" href="contactos.html">Ver contactos</a><a class="boton boton-secundario" href="necesidades.html">Ver necesidades</a></div></li>';
   },
   async contactos() {
-    const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medio_traslado,confirmado_el').eq('estado', 'publicado'));
-    filtrar('.lista-contactos', filas, (c) => `<li class="tarjeta tarjeta-contacto"><p class="tarjeta-contacto-categoria">${legible(c.categorias)}</p>
+    const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medio_traslado').eq('estado', 'publicado'));
+    const mias = misTarjetas();
+    filtrar('.lista-contactos', filas, (c) => `<li class="tarjeta tarjeta-contacto">${pildoras(c.categorias)}
       <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medio_traslado ? `<p>Medio de traslado: ${legible(c.medio_traslado)}</p>` : ''}</div>
-      ${verificacion(c)}${enlaceWa(c.whatsapp)}<a class="enlace-simple" href="reportar-contacto.html?id=${c.id}" aria-label="Reportar a ${esc(c.nombre)}">Reportar</a></li>`,
+      <div class="grupo-botones">${enlaceWa(c.whatsapp)}${mias[c.id] ? boton('Borrar mi tarjeta', 'borrar', c.id) : ''}</div></li>`,
       { 'filtro-categoria': 'categorias', 'filtro-barrio': 'barrios' });
+    acciones({ borrar: (id) => confirm('¿Borrar tu tarjeta? No se puede deshacer.') && borrarTarjeta(mias[id]) });
   },
   async reportar() {
     const id = Number(new URLSearchParams(location.search).get('id'));
@@ -155,14 +169,56 @@ const paginas = {
       fila.nombre_lugar = d.get('nombre-lugar');
       fila.direccion_lugar = d.get('direccion-lugar');
       fila.medio_traslado = d.get('medio-traslado') || null;
-      await pedir(db.from('contactos').insert(fila));
+      fila.codigo_borrado = crypto.randomUUID?.() ?? null;
+      const [{ id }] = await pedir(db.from('contactos').insert(fila).select('id'));
+      if (fila.codigo_borrado) {
+        guardarMisTarjetas({ ...misTarjetas(), [id]: fila.codigo_borrado });
+        sessionStorage.setItem('codigoBorrado', fila.codigo_borrado);
+      }
       location.href = 'contacto-recibido.html';
     });
   },
+  contactoRecibido() {
+    const codigo = sessionStorage.getItem('codigoBorrado');
+    if (!codigo) return;
+    // El código va después de # para que no quede en los registros del servidor
+    const enlace = $('#enlace-borrado');
+    enlace.value = new URL(`borrar-contacto.html#${codigo}`, location.href).href;
+    $('.datos-borrado').hidden = false;
+    $('#copiar-enlace').addEventListener('click', async (e) => {
+      enlace.select();
+      try { await navigator.clipboard.writeText(enlace.value); } catch { document.execCommand('copy'); }
+      e.target.textContent = 'Enlace copiado';
+    });
+  },
+  borrarContacto() {
+    const codigo = location.hash.slice(1);
+    if (!/^[0-9a-f-]{36}$/i.test(codigo)) {
+      $('main form').hidden = true;
+      $('.mensaje-borrado').textContent = 'El enlace está incompleto. Abrí el que te dimos al publicar tu tarjeta.';
+      return;
+    }
+    alEnviar(async () => {
+      const borrada = await borrarTarjeta(codigo);
+      $('main form').hidden = true;
+      $('.titulo-confirmacion').textContent = borrada ? 'Tu tarjeta se borró' : 'Esa tarjeta ya no existe';
+      $('.mensaje-borrado').textContent = borrada ? 'Ya no aparece en Contactos. Gracias por haber ayudado.' : 'Puede que ya la hayas borrado antes.';
+    });
+  },
   donar() {
+    const direccion = $('#direccion-retiro');
+    const exigirDireccion = () => { direccion.required = $('#entrega-sin-movilidad').checked; };
+    document.querySelectorAll('[name="entrega"]').forEach((opcion) => opcion.addEventListener('change', exigirDireccion));
+    exigirDireccion();
     alEnviar(async (d) => {
-      const fila = { tipos: marcadas(d, 'donacion'), localidad: LOCALIDAD, zona: d.get('zona-entrega'), cantidad: Number(d.get('cantidad')) };
+      const fila = { tipos: marcadas(d, 'donacion'), localidad: LOCALIDAD, cantidad: Number(d.get('cantidad')), entrega: d.get('entrega') };
       for (const c of ['nombre', 'telefono', 'unidad', 'descripcion', 'disponibilidad']) fila[c] = d.get(c);
+      // El barrio y la dirección solo hacen falta si hay que pasar a buscarla
+      if (fila.entrega === 'retiro-a-domicilio') {
+        fila.zona = d.get('barrio-retiro');
+        fila.direccion_retiro = d.get('direccion-retiro').trim();
+        fila.detalle_retiro = d.get('detalle-retiro').trim() || null;
+      }
       await pedir(db.from('donaciones').insert(fila));
       location.href = 'donacion-registrada.html';
     });
@@ -221,7 +277,7 @@ const paginas = {
   async panelDonaciones() {
     const filas = await pedir(db.from('donaciones').select('*').order('creado_el', { ascending: false }));
     $('.lista-registros').innerHTML = filas.map((d) => `<li class="tarjeta tarjeta-registro"><h2 class="registro-titulo">${legible(d.tipos)}</h2>${chip('estado', d.estado)}
-      <div class="registro-datos"><p>${d.cantidad} ${legible(d.unidad)} · ${legible(d.zona)}</p><p>${esc(d.descripcion)}</p><p>${esc(d.disponibilidad)}</p></div>
+      <div class="registro-datos"><p>${d.cantidad} ${legible(d.unidad)}</p><p>${esc(d.descripcion)}</p><p>${dondeSeRetira(d)}</p>${d.detalle_retiro ? `<p>Detalles: ${esc(d.detalle_retiro)}</p>` : ''}<p>${esc(d.disponibilidad)}</p></div>
       <div class="grupo-acciones">${enlaceWa(d.telefono)}${d.estado === 'pendiente' ? boton('Marcar disponible', 'disponible', d.id) : ''}</div></li>`).join('');
     acciones({ disponible: (id) => pedir(db.from('donaciones').update({ estado: 'disponible' }).eq('id', id)) });
   },
@@ -234,7 +290,7 @@ const paginas = {
     $('.solicitud-destacada').innerHTML = `<p class="antetitulo-panel">${esc(n.pedidos.numero)}</p><h2 class="titulo-solicitud-destacada" id="titulo-solicitud">${legible(n.categoria)}</h2><p>${lugar(n)}</p>${chip('prioridad', n.prioridad)}`;
     const recurso = (nombre, valor, titulo, detalle) => `<label class="tarjeta recurso"><input class="boton-radio" type="radio" name="${nombre}" value="${valor}" required><span class="recurso-nombre">${legible(titulo)}</span><span class="recurso-detalle">${esc(detalle)}</span></label>`;
     const [donaciones, vehiculos] = document.querySelectorAll('.lista-recursos');
-    donaciones.innerHTML = (await pedir(db.from('donaciones').select('*').eq('estado', 'disponible'))).map((d) => recurso('donacion', d.id, d.tipos, `${d.cantidad} ${NOMBRES[d.unidad] ?? d.unidad} · ${NOMBRES[d.zona] ?? d.zona}`)).join('');
+    donaciones.innerHTML = (await pedir(db.from('donaciones').select('*').eq('estado', 'disponible'))).map((d) => recurso('donacion', d.id, d.tipos, `${d.cantidad} ${NOMBRES[d.unidad] ?? d.unidad} · ${d.zona ? `Retirar en ${NOMBRES[d.zona] ?? d.zona}` : 'La lleva quien dona'}`)).join('');
     vehiculos.innerHTML = (await pedir(db.from('contactos').select('*').eq('estado', 'publicado').not('medio_traslado', 'is', null))).map((c) => recurso('vehiculo', c.id, c.medio_traslado, c.nombre)).join('');
     alEnviar(async (d) => {
       await pedir(db.rpc('asignar', { p_necesidad: n.id, p_donacion: Number(d.get('donacion')), p_contacto: Number(d.get('vehiculo')) }));
