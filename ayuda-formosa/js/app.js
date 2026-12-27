@@ -15,6 +15,8 @@ const LOCALIDAD = 'formosa';
 const chip = (clase, v) => `<span class="etiqueta ${clase}-${slug(v)}">${legible(v)}</span>`;
 // Los contactos se publican solos: se avisa cuáles todavía no revisó nadie
 const verificacion = (c) => c.confirmado_el ? '<span class="etiqueta estado-confirmado">Verificado</span>' : '<span class="etiqueta estado-sin-verificar">Sin verificar</span>';
+const MOTIVOS = { 'numero-equivocado': 'número equivocado', estafa: 'posible estafa', 'trato-inadecuado': 'trato inadecuado', 'ya-no-ayuda': 'ya no ayuda', otro: 'otro motivo' };
+const reportes = (c) => c.reportes?.length ? `<p class="reportes-contacto">Reportes (${c.reportes.length}): ${c.reportes.map((r) => esc(MOTIVOS[r.motivo] + (r.detalle ? ` (${r.detalle})` : ''))).join('; ')}</p>` : '';
 const boton = (texto, accion, id) => `<button class="boton boton-secundario" type="button" data-accion="${accion}" data-id="${id}">${texto}</button>`;
 const enlaceWa = (t) => `<a class="boton boton-secundario" href="${wa(t)}" target="_blank" rel="noopener">WhatsApp</a>`;
 
@@ -84,8 +86,18 @@ const paginas = {
     const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medio_traslado,confirmado_el').eq('estado', 'publicado'));
     filtrar('.lista-contactos', filas, (c) => `<li class="tarjeta tarjeta-contacto"><p class="tarjeta-contacto-categoria">${legible(c.categorias)}</p>
       <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medio_traslado ? `<p>Medio de traslado: ${legible(c.medio_traslado)}</p>` : ''}</div>
-      ${verificacion(c)}${enlaceWa(c.whatsapp)}<a class="enlace-simple" href="reporte-recibido.html">Reportar</a></li>`,
+      ${verificacion(c)}${enlaceWa(c.whatsapp)}<a class="enlace-simple" href="reportar-contacto.html?id=${c.id}" aria-label="Reportar a ${esc(c.nombre)}">Reportar</a></li>`,
       { 'filtro-categoria': 'categorias', 'filtro-barrio': 'barrios' });
+  },
+  async reportar() {
+    const id = Number(new URLSearchParams(location.search).get('id'));
+    const [contacto] = id ? await pedir(db.from('contactos').select('nombre').eq('id', id).eq('estado', 'publicado')) : [];
+    if (!contacto) return location.replace('contactos.html');
+    $('.nombre-reportado').textContent = contacto.nombre;
+    alEnviar(async (d) => {
+      await pedir(db.rpc('reportar_contacto', { p_contacto: id, p_motivo: d.get('motivo'), p_detalle: d.get('detalle') }));
+      location.href = 'reporte-recibido.html';
+    });
   },
   pedir() {
     alEnviar(async (d) => {
@@ -166,9 +178,9 @@ const paginas = {
     });
   },
   async panelContactos() {
-    const filas = await pedir(db.from('contactos').select('*').order('creado_el', { ascending: false }));
+    const filas = await pedir(db.from('contactos').select('*, reportes(motivo,detalle)').order('creado_el', { ascending: false }));
     $('.lista-registros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${legible(c.categorias)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>${chip('estado', c.estado)}${verificacion(c)}
-      <div class="registro-datos"><p>${legible(c.modalidad)} · ${legible(c.barrios)}</p>${c.matricula ? `<p>Matrícula: ${esc(c.matricula)}</p>` : ''}<p>${esc(c.disponibilidad)}</p></div>
+      <div class="registro-datos"><p>${legible(c.modalidad)} · ${legible(c.barrios)}</p>${c.matricula ? `<p>Matrícula: ${esc(c.matricula)}</p>` : ''}<p>${esc(c.disponibilidad)}</p>${reportes(c)}</div>
       <div class="grupo-acciones">${enlaceWa(c.whatsapp)}${c.confirmado_el ? '' : boton('Marcar verificado', 'verificar', c.id)}${c.estado === 'publicado' ? boton('Dar de baja', 'baja', c.id) : boton('Publicar', 'publicar', c.id)}</div></li>`).join('');
     const poner = (id, datos) => pedir(db.from('contactos').update(datos).eq('id', id));
     acciones({ verificar: (id) => poner(id, { confirmado_el: new Date().toISOString() }), publicar: (id) => poner(id, { estado: 'publicado' }), baja: (id) => poner(id, { estado: 'dado-de-baja' }) });

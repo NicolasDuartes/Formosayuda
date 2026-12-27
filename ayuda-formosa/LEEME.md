@@ -62,7 +62,10 @@ Los nombres siguen la forma `bloque-parte`: `tarjeta-contacto`, `tarjeta-contact
 - **Página:** `data-pagina` en `<body>` indica qué función de `js/app.js` se ejecuta.
 - **Publicación:** las necesidades y los contactos se publican solos. Para sacar un contacto, poner `estado` en `dado-de-baja`; para ocultar una necesidad, `publicada` en `false`. Con `confirmado_el` completo, el contacto figura como "Verificado".
 - **Valores:** en la base se guarda `agua-potable`, y `legible()` muestra "Agua potable".
-- **Reportes y recuperar contraseña:** todavía son solo visuales.
+- **Reportes:** con 3 reportes de conexiones distintas, un contacto sin verificar se da de baja solo. Se ven en el panel, en Contactos.
+- **Límite de envíos:** cada 10 minutos y por conexión, 20 pedidos, 10 donaciones, 5 contactos y 10 reportes. Se cambia en `supabase/5-reportes-y-limite.sql`.
+- **Netlify:** publica esta carpeta con cada cambio en `main`. La configuración está en `netlify.toml`.
+- **Recuperar contraseña:** todavía es solo visual.
 
 ## Dar acceso a un coordinador
 
@@ -78,5 +81,6 @@ select id from auth.users where email = 'correo@ejemplo.com';
 
 - Completar los teléfonos de emergencia, con una fuente oficial, en `componentes/componentes.js`.
 - Cargar los centros reales en la tabla `centros`.
-- Desactivar el registro público en Authentication y sumar protección contra spam.
+- Desactivar el registro público en Authentication.
+- Quitar `noindex` de `netlify.toml` para aparecer en Google.
 - Crear las páginas del pie: Sobre el proyecto, Contacto, Privacidad y Términos.
