@@ -227,7 +227,7 @@ class MenuPanel extends HTMLElement {
 //
 //   multiple       Permite elegir varios barrios
 //   filtro         Agrega "Todos los barrios"
-//   obligatorio    No deja enviar el formulario sin elegir
+//   obligatorio    No deja enviar el formulario sin elegir, si el selector está a la vista
 //   aviso-otro     Texto que aparece al elegir "Otro barrio"
 
 class SelectorBarrios extends HTMLElement {
@@ -348,7 +348,8 @@ class SelectorBarrios extends HTMLElement {
   }
 
   revisar(evento) {
-    if (this.querySelector(".lista-barrios :checked")) return;
+    const estaOculto = this.boton.getClientRects().length === 0;
+    if (estaOculto || this.querySelector(".lista-barrios :checked")) return;
     evento.preventDefault();
     evento.stopImmediatePropagation();
     this.querySelector(".error-barrio").hidden = false;

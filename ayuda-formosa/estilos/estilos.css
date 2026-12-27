@@ -895,13 +895,15 @@ selector-barrios {
   font-weight: 600;
 }
 
-/* Campos que aparecen según lo que se elige en "Quiero ayudar" */
+/* Campos que aparecen según lo que se elige en "Quiero ayudar" y "Quiero donar" */
+.campos-retiro,
 .campos-lugar-fijo,
 .campo-medio-traslado,
 .campo-matricula {
   display: none;
 }
 
+.formulario:has(#entrega-sin-movilidad:checked) .campos-retiro,
 .formulario:has(#modalidad-lugar-fijo:checked) .campos-lugar-fijo,
 .formulario:has(#modalidad-ambas:checked) .campos-lugar-fijo,
 .formulario:has(#ayuda-rescate-animales:checked) .campo-medio-traslado,
@@ -911,6 +913,10 @@ selector-barrios {
 .formulario:has(#ayuda-veterinaria:checked) .campo-matricula,
 .formulario:has(#ayuda-salud:checked) .campo-matricula {
   display: grid;
+}
+
+.campos-retiro {
+  gap: 16px;
 }
 
 .aviso-informativo {
