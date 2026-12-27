@@ -16,7 +16,7 @@ fuentes/  imagenes/
 
 | Quiero cambiar... | Archivo |
 |---|---|
-| Menú, pie, teléfonos de emergencia, barrios o categorías de las listas | `componentes/componentes.js` (arriba de todo) |
+| Menú, teléfonos de emergencia, barrios o categorías de las listas | `componentes/componentes.js` (arriba de todo) |
 | Colores, tipografía y medidas | `estilos/variables.css` |
 | Diseño del sitio público | `estilos/estilos.css` |
 | Diseño del panel | `estilos/panel.css` |
@@ -60,7 +60,7 @@ Los nombres siguen la forma `bloque-parte`: `tarjeta-contacto`, `tarjeta-contact
 - **Prioridad:** `prioridad-urgente`, `prioridad-alta`, `prioridad-media`, `prioridad-baja`.
 - **Estado:** `estado-pendiente`, `estado-en-revision`, `estado-asignado`, `estado-en-camino`, `estado-entregado`, `estado-cancelado`, `estado-duplicado`, `estado-disponible`, `estado-publicado`, `estado-dado-de-baja`. Se usan junto con `etiqueta`.
 - **Página:** `data-pagina` en `<body>` indica qué función de `js/app.js` se ejecuta.
-- **Publicación:** las necesidades y los contactos se publican solos. Para sacar un contacto, poner `estado` en `dado-de-baja`; para ocultar una necesidad, `publicada` en `false`. Con `confirmado_el` completo, el contacto figura como "Verificado".
+- **Publicación (política A):** las necesidades y los contactos se publican automáticamente (moderación posterior). "Verificado" significa que la coordinación revisó los datos. Para sacar un contacto, poner `estado` en `dado-de-baja`; para ocultar una necesidad, `publicada` en `false`.
 - **Valores:** en la base se guarda `agua-potable`, y `legible()` muestra "Agua potable".
 - **Colores de las categorías:** cada una tiene su clase, como `categoria-fletes`, y sus colores en `variables.css`. Al sumar una categoría, agregar los dos.
 - **Borrar una tarjeta:** al publicarla, la persona recibe un enlace privado. Desde el mismo dispositivo también ve "Borrar mi tarjeta" en Contactos.

@@ -1625,3 +1625,8 @@ summary:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* Mensajes de formulario */
+.mensaje-formulario { margin: 0; font-size: 14px; line-height: 1.5; }
+.mensaje-error { color: #b91c1c; }

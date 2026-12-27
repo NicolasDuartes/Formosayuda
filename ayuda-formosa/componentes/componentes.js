@@ -38,13 +38,6 @@ const MENU_PANEL = [
   { nombre: "Contactos", pagina: "pages/panel-contactos.html", icono: "persona" },
 ];
 
-// Al crear estas páginas, completar "pagina"
-const ENLACES_PIE = [
-  { nombre: "Sobre el proyecto", pagina: "" },
-  { nombre: "Contacto", pagina: "" },
-  { nombre: "Privacidad", pagina: "" },
-  { nombre: "Términos y condiciones", pagina: "" },
-];
 
 const LISTAS = {
   // Barrios de Formosa capital, según el anexo del informe Hestía 2024 del Poder Judicial de Formosa
@@ -194,29 +187,6 @@ class EncabezadoSitio extends HTMLElement {
           </nav>
         </div>
       </header>`;
-  }
-}
-
-
-/* ---------- Pie de página ---------- */
-
-class PieSitio extends HTMLElement {
-  connectedCallback() {
-    const enlaces = ENLACES_PIE.map(({ nombre, pagina }) => `
-      <li><a class="enlace-pie" href="${direccionDe(pagina)}">${nombre}</a></li>`);
-
-    this.innerHTML = `
-      <footer class="pie-pagina">
-        <div class="contenedor pie-pagina-contenido">
-          ${marca()}
-          <ul class="lista-enlaces-pie">
-            ${enlaces.join("")}
-            <li>
-              <a class="enlace-pie enlace-pie-destacado" href="${direccionDe("pages/acceso-coordinadores.html")}">Acceso coordinadores</a>
-            </li>
-          </ul>
-        </div>
-      </footer>`;
   }
 }
 
@@ -402,7 +372,6 @@ function completarListas() {
 /* ---------- Registro ---------- */
 
 customElements.define("encabezado-sitio", EncabezadoSitio);
-customElements.define("pie-sitio", PieSitio);
 customElements.define("volver-inicio", VolverInicio);
 customElements.define("menu-panel", MenuPanel);
 customElements.define("selector-barrios", SelectorBarrios);
