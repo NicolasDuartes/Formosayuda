@@ -2,6 +2,7 @@
 -- Quien publicó un contacto puede modificarlo usando su código secreto, sin cuenta.
 -- No se puede modificar si ya participó de una entrega.
 
+-- Devuelve los datos editables del contacto si el código es válido y sigue publicado
 create function public.obtener_contacto(p_codigo uuid)
 returns table (
   nombre text, whatsapp text, categorias text[], modalidad text,
@@ -15,6 +16,7 @@ language sql stable security definer set search_path = '' as $$
   where codigo_borrado = p_codigo and estado = 'publicado';
 $$;
 
+-- Actualiza el contacto por código privado, excepto si ya participó de una entrega
 create function public.editar_contacto(
   p_codigo uuid, p_nombre text, p_whatsapp text, p_categorias text[],
   p_modalidad text, p_barrios text[], p_nombre_lugar text,
@@ -45,5 +47,6 @@ begin
 end;
 $$;
 
+-- Habilita ambas RPCs al público sin exponer el código de borrado
 revoke execute on function public.obtener_contacto, public.editar_contacto from public;
 grant execute on function public.obtener_contacto, public.editar_contacto to anon, authenticated;

@@ -1,5 +1,6 @@
 -- Esquema de Ayuda Formosa, parte 1. Ya está aplicado en el proyecto ayuda-formosa.
 
+-- Centros de ayuda visibles para el público
 create table public.centros (
   id bigint generated always as identity primary key,
   nombre text not null check (char_length(nombre) <= 120),
@@ -12,6 +13,7 @@ create table public.centros (
   visible boolean not null default true
 );
 
+-- Voluntarios y recursos ofrecidos por la comunidad
 create table public.contactos (
   id bigint generated always as identity primary key,
   nombre text not null check (char_length(nombre) between 2 and 120),
@@ -24,7 +26,9 @@ create table public.contactos (
     check (cardinality(localidades) between 1 and 20 and char_length(localidades::text) <= 800),
   nombre_lugar text check (char_length(nombre_lugar) <= 120),
   direccion_lugar text check (char_length(direccion_lugar) <= 200),
+  -- Medio de traslado original, conservado para compatibilidad con migración 8
   medio_traslado text check (char_length(medio_traslado) <= 60),
+  -- Matrícula profesional opcional del voluntario
   matricula text check (char_length(matricula) <= 60),
   disponibilidad text not null check (char_length(disponibilidad) <= 200),
   estado text not null default 'pendiente'
@@ -64,12 +68,15 @@ create table public.necesidades (
   publicada boolean not null default false,
   creado_el timestamptz not null default now()
 );
+-- Índice para buscar las necesidades de un pedido
 create index necesidades_pedido_id on public.necesidades (pedido_id);
 
+-- Usuarios de Auth autorizados a coordinar
 create table public.coordinadores (
   user_id uuid primary key references auth.users(id) on delete cascade
 );
 
+-- Indica si el usuario autenticado pertenece a coordinadores
 create function public.es_coordinador() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.coordinadores where user_id = (select auth.uid()));
@@ -77,6 +84,7 @@ $$;
 revoke execute on function public.es_coordinador() from public, anon;
 grant execute on function public.es_coordinador() to authenticated;
 
+-- Activa RLS en todas las tablas del esquema
 alter table public.centros enable row level security;
 alter table public.contactos enable row level security;
 alter table public.pedidos enable row level security;
@@ -88,8 +96,10 @@ revoke all on public.centros, public.contactos, public.pedidos,
 
 -- Público
 grant select on public.centros to anon;
+-- Lectura pública limitada a centros visibles
 create policy "ver centros" on public.centros for select to anon using (visible);
 
+-- Columnas públicas de contactos; codigo_borrado y matricula quedan fuera
 grant select (id, nombre, whatsapp, categorias, modalidad, localidades, nombre_lugar,
   direccion_lugar, medio_traslado, confirmado_el, estado) on public.contactos to anon;
 create policy "ver publicados" on public.contactos for select to anon
@@ -117,6 +127,7 @@ create policy "coordina" on public.necesidades for all to authenticated
   using ((select public.es_coordinador())) with check ((select public.es_coordinador()));
 
 -- El público no lee ni escribe pedidos directo: usa estas dos funciones
+-- Crea pedido privado y una fila por categoría en necesidades; devuelve el número
 create function public.crear_pedido(
   p_nombre text, p_telefono text, p_localidad text, p_barrio text,
   p_categorias text[], p_personas int, p_urgencia text,
@@ -144,6 +155,7 @@ begin
 end;
 $$;
 
+-- Consulta el estado de un pedido validando número y teléfono
 create function public.consultar_pedido(p_numero text, p_telefono text) returns text
 language sql stable security definer set search_path = '' as $$
   select estado from public.pedidos

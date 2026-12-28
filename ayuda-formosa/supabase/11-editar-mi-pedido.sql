@@ -2,6 +2,7 @@
 -- Quien hizo un pedido puede modificarlo con su número y teléfono mientras esté pendiente o en revisión.
 -- Las necesidades ya asignadas se conservan para no borrar asignaciones.
 
+-- Devuelve los datos editables del pedido validando número y teléfono
 create function public.obtener_pedido(p_numero text, p_telefono text)
 returns table (
   nombre text, barrio text, personas int, categorias text[],
@@ -22,6 +23,7 @@ language sql stable security definer set search_path = '' as $$
   group by p.id;
 $$;
 
+-- Actualiza pedido y necesidades sin borrar las filas ya asignadas
 create function public.editar_pedido(
   p_numero text, p_telefono text, p_nombre text, p_barrio text,
   p_personas int, p_categorias text[], p_urgencia text,
@@ -67,5 +69,6 @@ begin
 end;
 $$;
 
+-- Habilita ambas RPCs al público validando número y teléfono
 revoke execute on function public.obtener_pedido, public.editar_pedido from public;
 grant execute on function public.obtener_pedido, public.editar_pedido to anon, authenticated;

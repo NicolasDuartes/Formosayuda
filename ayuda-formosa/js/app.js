@@ -1,37 +1,53 @@
+// Cliente de Supabase importado desde supabase.js
 import { supabase as db } from './supabase.js';
 
+// Busca el primer elemento del DOM que coincide con el selector
 const $ = (s) => document.querySelector(s);
+// Escapa caracteres especiales antes de insertar texto en HTML
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// Convierte una etiqueta legible en el valor guardado en la base
 const slug = (v) => convertirEnValor(String(v ?? ''));
+// Ejecuta una consulta de Supabase y lanza su error si falla
 const pedir = async (consulta) => { const { data, error } = await consulta; if (error) throw error; return data; };
 // Acepta números escritos con +54, 9 o 0 adelante
 const wa = (t) => `https://wa.me/549${String(t).replace(/\D/g, '').replace(/^(?:54)?9?0?/, '')}`;
 // En la base se guarda "agua-potable" y en la página se muestra "Agua potable". LISTAS viene de componentes.js
 const NOMBRES = Object.fromEntries([...Object.values(LISTAS).flat(), 'Otro barrio', 'Toda la ciudad', 'A domicilio', 'En un lugar fijo', 'Ambas', 'Publicado', 'Dado de baja', 'Disponible', 'Asignada'].map((t) => [slug(t), t]));
+// Traduce valores slug a etiquetas legibles separadas por coma
 const legible = (v) => esc([v].flat().map((x) => NOMBRES[x] ?? x ?? '').join(', '));
+// Describe dónde se retira una donación según su modalidad de entrega
 const dondeSeRetira = (d) => d.zona ? `Retirar en: ${legible(d.zona)}${d.direccion_retiro ? `, ${esc(d.direccion_retiro)}` : ''}` : 'La lleva quien dona';
+// Devuelve el barrio legible de una necesidad
 const lugar = (n) => legible(n.barrio);
 // La web es solo para Formosa capital
 const LOCALIDAD = 'formosa';
+// Etiqueta HTML con clase de color según categoría o estado
 const chip = (clase, v) => `<span class="etiqueta ${clase}-${slug(v)}">${legible(v)}</span>`;
 // Cada categoría tiene su color en estilos.css (categoria-salud, categoria-fletes...)
 const pildoras = (categorias) => `<ul class="lista-categorias">${categorias.map((v) => `<li>${chip('categoria', v)}</li>`).join('')}</ul>`;
 // Solo se ve en el panel
 const verificacion = (c) => c.confirmado_el ? '<span class="etiqueta estado-confirmado">Verificado</span>' : '<span class="etiqueta estado-sin-verificar">Sin verificar</span>';
+// Textos legibles de los motivos de reporte
 const MOTIVOS = { 'numero-equivocado': 'número equivocado', estafa: 'posible estafa', 'trato-inadecuado': 'trato inadecuado', 'ya-no-ayuda': 'ya no ayuda', otro: 'otro motivo' };
+// Muestra los reportes recibidos de un contacto
 const reportes = (c) => c.reportes?.length ? `<p class="reportes-contacto">Reportes (${c.reportes.length}): ${c.reportes.map((r) => esc(MOTIVOS[r.motivo] + (r.detalle ? ` (${r.detalle})` : ''))).join('; ')}</p>` : '';
+// Botón genérico que dispara una acción por data-accion
 const boton = (texto, accion, id) => `<button class="boton boton-secundario" type="button" data-accion="${accion}" data-id="${id}">${texto}</button>`;
+// Enlace a WhatsApp para contactar a la persona
 const enlaceWa = (t) => `<a class="boton boton-secundario" href="${wa(t)}" target="_blank" rel="noopener">WhatsApp</a>`;
 
 // Códigos para borrar las tarjetas creadas desde este dispositivo: { id: codigo }
 const misTarjetas = () => { try { return JSON.parse(localStorage.getItem('misTarjetas')) ?? {}; } catch { return {}; } };
+// Guarda el mapa de códigos privados de borrado en localStorage
 const guardarMisTarjetas = (tarjetas) => { try { localStorage.setItem('misTarjetas', JSON.stringify(tarjetas)); } catch { /* Sin almacenamiento, queda el enlace para borrar */ } };
+// Borra una tarjeta por su código y quita el registro local
 async function borrarTarjeta(codigo) {
   const borrada = await pedir(db.rpc('borrar_contacto', { p_codigo: codigo }));
   guardarMisTarjetas(Object.fromEntries(Object.entries(misTarjetas()).filter(([, c]) => c !== codigo)));
   return borrada;
 }
 
+// Muestra mensajes de éxito o error en el formulario
 function mensajeFormulario(texto, tipo = 'error') {
   const el = $('.mensaje-formulario');
   if (!el) { if (tipo === 'error') alert(texto); return; }
@@ -40,8 +56,10 @@ function mensajeFormulario(texto, tipo = 'error') {
   el.classList.toggle('mensaje-error', tipo === 'error');
 }
 
+// Maneja promesas rechazadas sin capturar y muestra el error al usuario
 window.addEventListener('unhandledrejection', (e) => { console.error(e.reason); mensajeFormulario(e.reason?.message ?? 'Ocurrió un error. Intentá de nuevo.'); });
 
+// Envuelve el submit del formulario principal: bloquea el botón y entrega FormData
 function alEnviar(accion) {
   const f = $('main form');
   f.addEventListener('submit', async (e) => {
@@ -52,12 +70,15 @@ function alEnviar(accion) {
     try { await accion(new FormData(f)); } finally { b.disabled = false; }
   });
 }
+// Exige al menos una opción seleccionada en un grupo de checkboxes
 const marcadas = (d, nombre) => { const v = d.getAll(nombre); if (!v.length) throw new Error('Elegí al menos una opción'); return v; };
+// Marca los checkboxes cuyo valor aparece en la lista recibida
 const marcar = (nombre, valores) => {
   const elegidos = [valores].flat().filter(Boolean);
   document.querySelectorAll(`input[name="${nombre}"]`).forEach((i) => { i.checked = elegidos.includes(i.value); });
 };
 
+// Filtra y dibuja una lista según los selectores indicados
 function filtrar(lista, filas, pintar, filtros) {
   const dibujar = () => {
     const visibles = filas.filter((fila) => Object.entries(filtros).every(([id, campo]) => {
@@ -70,6 +91,7 @@ function filtrar(lista, filas, pintar, filtros) {
   dibujar();
 }
 
+// Despacha acciones de los botones data-accion y recarga al terminar
 function acciones(mapa) {
   $('main').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-accion]');
@@ -78,9 +100,12 @@ function acciones(mapa) {
   });
 }
 
+// Trae las necesidades publicadas ordenadas de más nuevas a más viejas
 const publicas = () => pedir(db.from('necesidades').select('id,categoria,localidad,barrio,prioridad,resumen,estado,creado_el').eq('publicada', true).in('estado', ['pendiente', 'en-revision', 'asignado', 'en-camino']).order('creado_el', { ascending: false }));
 
+// Enrutador por data-pagina: cada método inicializa una página
 const paginas = {
+  // Inicio: agrupa las necesidades publicadas por barrio
   async inicio() {
     const zonas = {};
     for (const n of await publicas()) (zonas[lugar(n)] ??= []).push(n);
@@ -89,6 +114,7 @@ const paginas = {
       <p class="tarjeta-zona-cantidad">${n.length} necesidades publicadas</p>
       <a class="boton boton-secundario boton-ancho-completo" href="pages/necesidades.html">Ver necesidades</a></li>`).join('') || '<li class="tarjeta">Todavía no hay necesidades publicadas.</li>';
   },
+  // Necesidades: lista filtrable con botón para ofrecer ayuda
   async necesidades() {
     const filas = await publicas();
     $('.encabezado-resultados .etiqueta').textContent = `${filas.length} publicadas`;
@@ -100,6 +126,7 @@ const paginas = {
       ${puedoAyudar(n)}</li>`,
       { 'filtro-barrio': 'barrio', 'filtro-categoria': 'categoria', 'filtro-prioridad': 'prioridad' });
   },
+  // Centros: lista de puntos de ayuda con enlace al mapa
   async centros() {
     const filas = await pedir(db.from('centros').select('*'));
     $('.lista-centros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-centro"><div>
@@ -107,6 +134,7 @@ const paginas = {
       <div class="tarjeta-centro-datos"><p>${esc(c.direccion)}</p><p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p class="fecha-actualizacion">Actualizado: ${esc(c.actualizado_el)}</p></div></div>
       <a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a></li>`).join('') || '<li class="tarjeta mensaje-sin-resultados"><h2 class="titulo-sin-resultados">Todavía no hay centros cargados</h2><p class="texto-secundario">Mientras tanto, podés buscar ayuda directa en Contactos o revisar las necesidades publicadas.</p><div class="lista-accesos"><a class="boton boton-secundario" href="contactos.html">Ver contactos</a><a class="boton boton-secundario" href="necesidades.html">Ver necesidades</a></div></li>';
   },
+  // Contactos: lista con medios de traslado y enlaces privados de edición y borrado
   async contactos() {
     const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medios_traslado').eq('estado', 'publicado'));
     const mias = misTarjetas();
@@ -116,6 +144,7 @@ const paginas = {
       { 'filtro-categoria': 'categorias', 'filtro-barrio': 'barrios' });
     acciones({ borrar: (id) => confirm('¿Borrar tu tarjeta? No se puede deshacer.') && borrarTarjeta(mias[id]) });
   },
+  // Reportar: valida el contacto y envía el motivo del reporte
   async reportar() {
     const id = Number(new URLSearchParams(location.search).get('id'));
     const [contacto] = id ? await pedir(db.from('contactos').select('nombre').eq('id', id).eq('estado', 'publicado')) : [];
@@ -126,6 +155,7 @@ const paginas = {
       location.href = 'reporte-recibido.html';
     });
   },
+  // Pedir ayuda: crea el pedido y guarda el número en sessionStorage
   pedir() {
     alEnviar(async (d) => {
       const numero = await pedir(db.rpc('crear_pedido', {
@@ -136,7 +166,9 @@ const paginas = {
       location.href = 'solicitud-recibida.html';
     });
   },
+  // Solicitud recibida: muestra el número de referencia
   recibida() { $('.referencia-valor').textContent = sessionStorage.getItem('numeroPedido') ?? '—'; },
+  // Consultar pedido: valida número y teléfono y guarda el estado
   consultar() {
     const numero = sessionStorage.getItem('numeroPedido');
     if (numero) $('#numero-solicitud').value = numero;
@@ -148,10 +180,12 @@ const paginas = {
       location.href = 'estado-pedido.html';
     });
   },
+  // Estado del pedido: muestra el estado guardado o consulta uno nuevo
   estado() {
     const numero = sessionStorage.getItem('numeroPedido');
     const e = sessionStorage.getItem('estadoPedido');
     if (numero) $('#numero-solicitud').value = numero;
+    // Dibuja el resultado de estado del pedido
     const mostrar = (estado, num) => {
       $('#estado-etiqueta').innerHTML = chip('estado', estado);
       $('#estado-numero').textContent = num || '';
@@ -166,6 +200,7 @@ const paginas = {
       mostrar(estado, d.get('numero-solicitud').trim());
     });
   },
+  // Quiero ayudar: publica el contacto con medios de traslado y código privado
   ayudar() {
     alEnviar(async (d) => {
       const fila = { categorias: marcadas(d, 'ayuda'), localidades: [LOCALIDAD], barrios: marcadas(d, 'barrios') };
@@ -182,6 +217,7 @@ const paginas = {
       location.href = 'contacto-recibido.html';
     });
   },
+  // Contacto recibido: arma los enlaces privados de borrado y edición
   contactoRecibido() {
     const codigo = sessionStorage.getItem('codigoBorrado');
     if (!codigo) return;
@@ -196,6 +232,7 @@ const paginas = {
       e.target.textContent = 'Enlace copiado';
     });
   },
+  // Borrar contacto: valida el UUID del hash y confirma el borrado
   borrarContacto() {
     const codigo = location.hash.slice(1);
     if (!/^[0-9a-f-]{36}$/i.test(codigo)) {
@@ -210,8 +247,10 @@ const paginas = {
       $('.mensaje-borrado').textContent = borrada ? 'Ya no aparece en Contactos. Gracias por haber ayudado.' : 'Puede que ya la hayas borrado antes.';
     });
   },
+  // Editar contacto: precarga la tarjeta y guarda los cambios por código privado
   async editarContacto() {
     const codigo = location.hash.slice(1);
+    // Oculta el formulario y muestra el motivo del rechazo
     const fallar = (texto) => {
       $('main form').hidden = true;
       $('.mensaje-edicion').textContent = texto;
@@ -248,8 +287,10 @@ const paginas = {
       location.href = 'contacto-recibido.html';
     });
   },
+  // Editar donación: precarga la donación y exige dirección si hay retiro
   async editarDonacion() {
     const codigo = location.hash.slice(1);
+    // Oculta el formulario y muestra el motivo del rechazo
     const fallar = (texto) => {
       $('main form').hidden = true;
       $('.mensaje-edicion').textContent = texto;
@@ -290,12 +331,14 @@ const paginas = {
       location.href = 'donacion-registrada.html';
     });
   },
+  // Donación registrada: habilita el enlace privado de edición
   donacionRegistrada() {
     const codigo = sessionStorage.getItem('codigoDonacion');
     if (!codigo) return;
     $('#enlace-editar').href = new URL(`editar-donacion.html#${codigo}`, location.href).href;
     $('.datos-edicion').hidden = false;
   },
+  // Editar pedido: autoriza con número y teléfono antes de mostrar el formulario
   async editarPedido() {
     const autorizar = $('#form-autorizar');
     const editar = $('#form-editar');
@@ -344,6 +387,7 @@ const paginas = {
       } finally { b.disabled = false; }
     });
   },
+  // Donar: registra la donación con código privado de edición
   donar() {
     const direccion = $('#direccion-retiro');
     const exigirDireccion = () => { direccion.required = $('#entrega-sin-movilidad').checked; };
@@ -364,14 +408,17 @@ const paginas = {
       location.href = 'donacion-registrada.html';
     });
   },
+  // Acceso de coordinadores: inicia sesión con correo y contraseña
   acceso() {
     alEnviar(async (d) => {
       await pedir(db.auth.signInWithPassword({ email: d.get('correo'), password: d.get('contrasena') }));
       location.href = 'panel-resumen.html';
     });
   },
+  // Resumen del panel: totales, solicitudes filtrables y acciones de coordinación
   async resumen() {
     const filas = await pedir(db.from('necesidades').select('*, pedidos(numero,telefono)').order('creado_el', { ascending: false }));
+    // Cuenta filas de una tabla con un valor exacto
     const contar = async (tabla, col, val) => { const { count, error } = await db.from(tabla).select('*', { count: 'exact', head: true }).eq(col, val); if (error) throw error; return count; };
     const totales = [await contar('pedidos', 'estado', 'pendiente'), filas.filter((n) => n.prioridad === 'urgente').length,
       await contar('donaciones', 'estado', 'disponible'), (await pedir(db.from('contactos').select('id').eq('estado', 'publicado').not('medios_traslado', 'is', null))).length,
@@ -382,7 +429,9 @@ const paginas = {
       <div class="grupo-acciones"><a class="boton boton-secundario" href="panel-asignaciones.html?id=${n.id}">Ver asignación</a>${enlaceWa(n.pedidos.telefono)}
       ${boton(n.publicada ? 'Ocultar' : 'Publicar', 'publicar', n.id)}${boton('Confirmar urgencia', 'urgencia', n.id)}${boton('Cambiar estado', 'estado', n.id)}</div></li>`,
       { 'filtro-barrio': 'barrio', 'filtro-prioridad': 'prioridad', 'filtro-estado': 'estado' });
+    // Actualiza una necesidad por id
     const cambiar = (id, datos) => pedir(db.from('necesidades').update(datos).eq('id', id));
+    // Busca una necesidad ya cargada en memoria
     const una = (id) => filas.find((n) => n.id === id);
     acciones({
       publicar: (id) => {
@@ -399,9 +448,12 @@ const paginas = {
       },
     });
   },
+  // Panel de contactos: revisión, verificación y publicación
   async panelContactos() {
     const filas = await pedir(db.from('contactos').select('*, reportes(motivo,detalle,creado_el)').order('creado_el', { ascending: false }));
+    // Recorta una marca de tiempo a la fecha YYYY-MM-DD
     const fecha = (v) => v ? v.slice(0, 10) : '';
+    // Dibuja una tarjeta de contacto del panel
     const tarjeta = (c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${legible(c.categorias)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>${chip('estado', c.estado)}${verificacion(c)}
       <div class="registro-datos"><p>${legible(c.modalidad)} · ${legible(c.barrios)}</p>${c.matricula ? `<p>Matrícula: ${esc(c.matricula)}</p>` : ''}<p>${esc(c.disponibilidad)}</p><p class="fecha-actualizacion">Cargado: ${fecha(c.creado_el)}</p>${reportes(c)}</div>
       <div class="grupo-acciones">${enlaceWa(c.whatsapp)}${c.confirmado_el ? '' : boton('Marcar verificado', 'verificar', c.id)}${c.estado === 'publicado' ? boton('Dar de baja', 'baja', c.id) : boton('Publicar', 'publicar', c.id)}</div></li>`;
@@ -412,9 +464,11 @@ const paginas = {
     };
     $('#filtro-estado-contacto')?.addEventListener('change', dibujar);
     dibujar();
+    // Actualiza un contacto por id
     const poner = (id, datos) => pedir(db.from('contactos').update(datos).eq('id', id));
     acciones({ verificar: (id) => poner(id, { confirmado_el: new Date().toISOString() }), publicar: (id) => poner(id, { estado: 'publicado' }), baja: (id) => poner(id, { estado: 'dado-de-baja' }) });
   },
+  // Panel de donaciones: listado y cambio de estado a disponible
   async panelDonaciones() {
     const filas = await pedir(db.from('donaciones').select('*').order('creado_el', { ascending: false }));
     $('.lista-registros').innerHTML = filas.map((d) => `<li class="tarjeta tarjeta-registro"><h2 class="registro-titulo">${legible(d.tipos)}</h2>${chip('estado', d.estado)}
@@ -422,6 +476,7 @@ const paginas = {
       <div class="grupo-acciones">${enlaceWa(d.telefono)}${d.estado === 'pendiente' ? boton('Marcar disponible', 'disponible', d.id) : ''}</div></li>`).join('');
     acciones({ disponible: (id) => pedir(db.from('donaciones').update({ estado: 'disponible' }).eq('id', id)) });
   },
+  // Asignaciones: elige donación y vehículo para una necesidad
   async asignar() {
     const id = new URLSearchParams(location.search).get('id');
     let q = db.from('necesidades').select('*, pedidos(numero)').in('estado', ['pendiente', 'en-revision']);
@@ -429,6 +484,7 @@ const paginas = {
     const [n] = await pedir(q.limit(1));
     if (!n) { $('main form').hidden = $('.solicitud-destacada').hidden = true; const m = $('.mensaje-formulario'); if (m) { m.hidden = false; m.textContent = 'No hay solicitudes para asignar.'; m.classList.add('mensaje-error'); } else alert('No hay solicitudes para asignar.'); return; }
     $('.solicitud-destacada').innerHTML = `<p class="antetitulo-panel">${esc(n.pedidos.numero)}</p><h2 class="titulo-solicitud-destacada" id="titulo-solicitud">${legible(n.categoria)}</h2><p>${lugar(n)}</p>${chip('prioridad', n.prioridad)}`;
+    // Dibuja una opción radio de donación o vehículo
     const recurso = (nombre, valor, titulo, detalle) => `<label class="tarjeta recurso"><input class="boton-radio" type="radio" name="${nombre}" value="${valor}" required><span class="recurso-nombre">${legible(titulo)}</span><span class="recurso-detalle">${esc(detalle)}</span></label>`;
     const [donaciones, vehiculos] = document.querySelectorAll('.lista-recursos');
     donaciones.innerHTML = (await pedir(db.from('donaciones').select('*').eq('estado', 'disponible'))).map((d) => recurso('donacion', d.id, d.tipos, `${d.cantidad} ${NOMBRES[d.unidad] ?? d.unidad} · ${d.zona ? `Retirar en ${NOMBRES[d.zona] ?? d.zona}` : 'La lleva quien dona'}`)).join('');
@@ -440,7 +496,9 @@ const paginas = {
   },
 };
 
+// Página actual declarada en data-pagina del body
 const pagina = document.body.dataset.pagina;
+// Verifica el rol de coordinador en el panel antes de despachar la página
 if (document.body.classList.contains('pagina-panel') && !(await pedir(db.rpc('es_coordinador')).catch(() => false))) {
   location.replace('acceso-coordinadores.html');
 } else {
