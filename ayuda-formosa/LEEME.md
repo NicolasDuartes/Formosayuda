@@ -16,6 +16,7 @@ fuentes/  imagenes/
 
 | Quiero cambiar... | Archivo |
 |---|---|
+| Mail y WhatsApp de sugerencias | `pages/sugerencias.html` |
 | Menú, teléfonos de emergencia, barrios o categorías de las listas | `componentes/componentes.js` (arriba de todo) |
 | Colores, tipografía y medidas | `estilos/variables.css` |
 | Diseño del sitio público | `estilos/estilos.css` |
@@ -63,7 +64,7 @@ Los nombres siguen la forma `bloque-parte`: `tarjeta-contacto`, `tarjeta-contact
 - **Publicación (política A):** las necesidades y los contactos se publican automáticamente (moderación posterior). "Verificado" significa que la coordinación revisó los datos. Para sacar un contacto, poner `estado` en `dado-de-baja`; para ocultar una necesidad, `publicada` en `false`.
 - **Valores:** en la base se guarda `agua-potable`, y `legible()` muestra "Agua potable".
 - **Colores de las categorías:** cada una tiene su clase, como `categoria-fletes`, y sus colores en `variables.css`. Al sumar una categoría, agregar los dos.
-- **Borrar o editar una tarjeta:** al publicarla, la persona recibe un enlace privado con `#codigo`. Desde el mismo dispositivo también ve "Borrar mi tarjeta" y "Editar mi tarjeta" en Contactos. Las donaciones reciben un enlace privado para editarlas mientras sigan pendientes; los pedidos se editan con número y teléfono mientras estén pendientes o en revisión. Los vehículos se eligen en `medio_traslado text[]`.
+- **Borrar o editar una tarjeta:** al publicarla, la persona recibe un enlace privado con `#codigo`. Desde el mismo dispositivo también ve "Borrar mi tarjeta" y "Editar mi tarjeta" en Contactos. Las donaciones reciben un enlace privado para editarlas mientras sigan pendientes; los centros, uno para editarlos o borrarlos, y la coordinación puede hacerlo con cualquiera desde el panel; los pedidos se editan con número y teléfono mientras estén pendientes o en revisión. Los vehículos se eligen en `medio_traslado text[]`.
 - **Reportes:** la página existe, pero hoy ningún enlace lleva a ella. Con 3 reportes de conexiones distintas, un contacto sin verificar se da de baja solo. Se ven en el panel, en Contactos.
 - **Límite de envíos:** cada 10 minutos y por conexión, 20 pedidos, 10 donaciones, 5 contactos, 5 centros y 10 reportes. Se cambia en `supabase/5-reportes-y-limite.sql`.
 - **Netlify:** publica esta carpeta con cada cambio en `main`. La configuración está en `netlify.toml`.

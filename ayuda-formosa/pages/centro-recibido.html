@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centro agregado | Ayuda Formosa</title>
+  <meta name="description" content="El centro ya aparece en la lista.">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-pagina="centroRecibido">
+  <encabezado-sitio></encabezado-sitio>
+
+  <main class="contenido-principal pagina-confirmacion" id="contenido">
+    <div class="contenedor">
+      <div class="tarjeta tarjeta-confirmacion">
+        <span class="distintivo-icono distintivo-verde distintivo-confirmacion"><span class="icono icono-confirmado" aria-hidden="true"></span></span>
+        <h1 class="titulo-confirmacion">Agregaste el centro.</h1>
+        <p class="texto-confirmacion">Ya aparece en la lista de centros. Si cambia el horario o lo que recibe, actualizalo.</p>
+        <div class="referencia-confirmacion">
+          <p class="referencia-nombre">ESTADO</p>
+          <p class="referencia-valor">Publicado</p>
+        </div>
+        <div class="datos-borrado" hidden>
+          <label class="nombre-campo" for="enlace-centro">Enlace para editar o borrar el centro</label>
+          <p class="texto-secundario">Guardalo para corregir los datos o borrarlo si cierra. No lo compartas: quien lo tenga puede cambiarlo.</p>
+          <input class="entrada-texto" type="text" id="enlace-centro" readonly>
+          <button class="boton boton-secundario" type="button" id="copiar-enlace">Copiar enlace</button>
+        </div>
+        <a class="boton boton-principal" href="centros.html">Ver centros</a>
+        <a class="boton boton-secundario" href="../index.html">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

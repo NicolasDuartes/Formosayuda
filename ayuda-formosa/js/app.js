@@ -10,7 +10,10 @@ const slug = (v) => convertirEnValor(String(v ?? ''));
 // Ejecuta una consulta de Supabase y lanza su error si falla
 const pedir = async (consulta) => { const { data, error } = await consulta; if (error) throw error; return data; };
 // Acepta números escritos con +54, 9 o 0 adelante
-const wa = (t) => `https://wa.me/549${String(t).replace(/\D/g, '').replace(/^(?:54)?9?0?/, '')}`;
+const sinPrefijos = (t) => String(t).replace(/\D/g, '').replace(/^(?:54)?9?0?/, '');
+const wa = (t) => `https://wa.me/549${sinPrefijos(t)}`;
+// Con código de área son 10 dígitos. Si faltan, se marca tal como lo escribieron
+const llamada = (t) => sinPrefijos(t).length === 10 ? `tel:+549${sinPrefijos(t)}` : `tel:${String(t).replace(/[^\d+]/g, '')}`;
 // En la base se guarda "agua-potable" y en la página se muestra "Agua potable". LISTAS viene de componentes.js
 const NOMBRES = Object.fromEntries([...Object.values(LISTAS).flat(), 'Otro barrio', 'Toda la ciudad', 'A domicilio', 'En un lugar fijo', 'Ambas', 'Publicado', 'Dado de baja', 'Disponible', 'Asignada'].map((t) => [slug(t), t]));
 // Traduce valores slug a etiquetas legibles separadas por coma
@@ -33,13 +36,18 @@ const MOTIVOS = { 'numero-equivocado': 'número equivocado', estafa: 'posible es
 const reportes = (c) => c.reportes?.length ? `<p class="reportes-contacto">Reportes (${c.reportes.length}): ${c.reportes.map((r) => esc(MOTIVOS[r.motivo] + (r.detalle ? ` (${r.detalle})` : ''))).join('; ')}</p>` : '';
 // Botón genérico que dispara una acción por data-accion
 const boton = (texto, accion, id) => `<button class="boton boton-secundario" type="button" data-accion="${accion}" data-id="${id}">${texto}</button>`;
-// Enlace a WhatsApp para contactar a la persona
-const enlaceWa = (t) => `<a class="boton boton-secundario" href="${wa(t)}" target="_blank" rel="noopener">WhatsApp</a>`;
+// Botones para escribirle por WhatsApp o llamar a la persona
+const enlacesContacto = (t) => `<a class="boton boton-secundario" href="${wa(t)}" target="_blank" rel="noopener">WhatsApp</a><a class="boton boton-secundario" href="${llamada(t)}">Llamar</a>`;
 
 // Códigos para borrar las tarjetas creadas desde este dispositivo: { id: codigo }
 const misTarjetas = () => { try { return JSON.parse(localStorage.getItem('misTarjetas')) ?? {}; } catch { return {}; } };
 // Guarda el mapa de códigos privados de borrado en localStorage
 const guardarMisTarjetas = (tarjetas) => { try { localStorage.setItem('misTarjetas', JSON.stringify(tarjetas)); } catch { /* Sin almacenamiento, queda el enlace para borrar */ } };
+// Códigos de los centros agregados desde este dispositivo: { id: codigo }
+const misCentros = () => { try { return JSON.parse(localStorage.getItem('misCentros')) ?? {}; } catch { return {}; } };
+const guardarMisCentros = (centros) => { try { localStorage.setItem('misCentros', JSON.stringify(centros)); } catch { /* Sin almacenamiento, queda el enlace para editar */ } };
+// Los códigos privados son UUID y viajan después de # en el enlace
+const esCodigo = (codigo) => /^[0-9a-f-]{36}$/i.test(codigo);
 // Borra una tarjeta por su código y quita el registro local
 async function borrarTarjeta(codigo) {
   const borrada = await pedir(db.rpc('borrar_contacto', { p_codigo: codigo }));
@@ -119,11 +127,12 @@ const paginas = {
   },
   // Centros: lista de puntos de ayuda con enlace al mapa
   async centros() {
-    const filas = await pedir(db.from('centros').select('*').eq('visible', true));
+    const filas = await pedir(db.from('centros').select('id,nombre,tipo,direccion,horario,recibe,actualizado_el').eq('visible', true));
+    const mios = misCentros();
     $('.lista-centros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-centro"><div>
       <h2 class="tarjeta-centro-nombre">${esc(c.nombre)}</h2><p class="tarjeta-centro-tipo">${esc(c.tipo)}</p>
       <div class="tarjeta-centro-datos"><p>${esc(c.direccion)}</p><p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p class="fecha-actualizacion">Actualizado: ${esc(c.actualizado_el)}</p></div></div>
-      <a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a></li>`).join('') || '<li class="tarjeta mensaje-sin-resultados"><h2 class="titulo-sin-resultados">Todavía no hay centros cargados</h2><p class="texto-secundario">Mientras tanto, podés buscar ayuda directa en Contactos o revisar las necesidades publicadas.</p><div class="lista-accesos"><a class="boton boton-secundario" href="contactos.html">Ver contactos</a><a class="boton boton-secundario" href="necesidades.html">Ver necesidades</a></div></li>';
+      <div class="grupo-botones"><a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a>${mios[c.id] ? `<a class="boton boton-secundario" href="editar-centro.html#${mios[c.id]}">Editar o borrar</a>` : ''}</div></li>`).join('') || '<li class="tarjeta mensaje-sin-resultados"><h2 class="titulo-sin-resultados">Todavía no hay centros cargados</h2><p class="texto-secundario">Mientras tanto, podés buscar ayuda directa en Contactos o revisar las necesidades publicadas.</p><div class="lista-accesos"><a class="boton boton-secundario" href="contactos.html">Ver contactos</a><a class="boton boton-secundario" href="necesidades.html">Ver necesidades</a></div></li>';
   },
   // Contactos: lista con medios de traslado y enlaces privados de edición y borrado
   async contactos() {
@@ -131,7 +140,7 @@ const paginas = {
     const mias = misTarjetas();
     filtrar('.lista-contactos', filas, (c) => `<li class="tarjeta tarjeta-contacto">${pildoras(c.categorias)}
       <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medio_traslado ? `<p>Medios de traslado: ${legible(c.medio_traslado)}</p>` : ''}</div>
-      <div class="grupo-botones">${enlaceWa(c.whatsapp)}${mias[c.id] ? `<a class="boton boton-secundario" href="editar-contacto.html#${mias[c.id]}">Editar mi tarjeta</a>${boton('Borrar mi tarjeta', 'borrar', c.id)}` : ''}</div></li>`,
+      <div class="grupo-botones">${enlacesContacto(c.whatsapp)}${mias[c.id] ? `<a class="boton boton-secundario" href="editar-contacto.html#${mias[c.id]}">Editar mi tarjeta</a>${boton('Borrar mi tarjeta', 'borrar', c.id)}` : ''}</div></li>`,
       { 'filtro-categoria': 'categorias', 'filtro-barrio': 'barrios' });
     acciones({ borrar: (id) => confirm('¿Borrar tu tarjeta? No se puede deshacer.') && borrarTarjeta(mias[id]) });
   },
@@ -417,7 +426,7 @@ const paginas = {
     document.querySelectorAll('.cantidad-indicador').forEach((el, i) => el.textContent = totales[i]);
     filtrar('.lista-solicitudes', filas, (n) => `<li class="solicitud"><div class="solicitud-datos"><p class="solicitud-numero">${esc(n.pedidos.numero)}</p>
       <h3 class="solicitud-categoria">${legible(n.categoria)}</h3><p class="solicitud-lugar">${lugar(n)}</p><p class="solicitud-prioridad">${chip('prioridad', n.prioridad)}</p><p class="solicitud-estado">${chip('estado', n.estado)}</p><p class="solicitud-fecha">${n.creado_el.slice(0, 10)}</p></div>
-      <div class="grupo-acciones"><a class="boton boton-secundario" href="panel-asignaciones.html?id=${n.id}">Ver asignación</a>${enlaceWa(n.pedidos.telefono)}
+      <div class="grupo-acciones"><a class="boton boton-secundario" href="panel-asignaciones.html?id=${n.id}">Ver asignación</a>${enlacesContacto(n.pedidos.telefono)}
       ${boton(n.publicada ? 'Ocultar' : 'Publicar', 'publicar', n.id)}${boton('Confirmar urgencia', 'urgencia', n.id)}${boton('Cambiar estado', 'estado', n.id)}</div></li>`,
       { 'filtro-barrio': 'barrio', 'filtro-prioridad': 'prioridad', 'filtro-estado': 'estado' });
     // Actualiza una necesidad por id
@@ -447,7 +456,7 @@ const paginas = {
     // Dibuja una tarjeta de contacto del panel
     const tarjeta = (c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${legible(c.categorias)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>${chip('estado', c.estado)}${verificacion(c)}
       <div class="registro-datos"><p>${legible(c.modalidad)} · ${legible(c.barrios)}</p>${c.matricula ? `<p>Matrícula: ${esc(c.matricula)}</p>` : ''}<p>${esc(c.disponibilidad)}</p><p class="fecha-actualizacion">Cargado: ${fecha(c.creado_el)}</p>${reportes(c)}</div>
-      <div class="grupo-acciones">${enlaceWa(c.whatsapp)}${c.confirmado_el ? '' : boton('Marcar verificado', 'verificar', c.id)}${c.estado === 'publicado' ? boton('Dar de baja', 'baja', c.id) : boton('Publicar', 'publicar', c.id)}</div></li>`;
+      <div class="grupo-acciones">${enlacesContacto(c.whatsapp)}${c.confirmado_el ? '' : boton('Marcar verificado', 'verificar', c.id)}${c.estado === 'publicado' ? boton('Dar de baja', 'baja', c.id) : boton('Publicar', 'publicar', c.id)}</div></li>`;
     const dibujar = () => {
       const f = $('#filtro-estado-contacto')?.value || '';
       const visibles = filas.filter((c) => !f || (f === 'sin-verificar' ? !c.confirmado_el && c.estado === 'publicado' : c.estado === f));
@@ -464,7 +473,7 @@ const paginas = {
     const filas = await pedir(db.from('donaciones').select('*').order('creado_el', { ascending: false }));
     $('.lista-registros').innerHTML = filas.map((d) => `<li class="tarjeta tarjeta-registro"><h2 class="registro-titulo">${legible(d.tipos)}</h2>${chip('estado', d.estado)}
       <div class="registro-datos"><p>${d.cantidad} ${legible(d.unidad)}</p><p>${esc(d.descripcion)}</p><p>${dondeSeRetira(d)}</p>${d.detalle_retiro ? `<p>Detalles: ${esc(d.detalle_retiro)}</p>` : ''}<p>${esc(d.disponibilidad)}</p></div>
-      <div class="grupo-acciones">${enlaceWa(d.telefono)}${d.estado === 'pendiente' ? boton('Marcar disponible', 'disponible', d.id) : ''}</div></li>`).join('');
+      <div class="grupo-acciones">${enlacesContacto(d.telefono)}${d.estado === 'pendiente' ? boton('Marcar disponible', 'disponible', d.id) : ''}</div></li>`).join('');
     acciones({ disponible: (id) => pedir(db.from('donaciones').update({ estado: 'disponible' }).eq('id', id)) });
   },
   // Alta pública de centros, sin iniciar sesión
@@ -473,8 +482,57 @@ const paginas = {
       const fila = { localidad: LOCALIDAD };
       for (const c of ['nombre', 'tipo', 'direccion', 'horario', 'recibe']) fila[c] = d.get(c).trim();
       if (!fila.nombre || !fila.tipo || !fila.direccion) throw new Error('Completá nombre, tipo y dirección.');
-      await pedir(db.from('centros').insert(fila));
+      fila.codigo_edicion = crypto.randomUUID?.();
+      const [{ id }] = await pedir(db.from('centros').insert(fila).select('id'));
+      if (fila.codigo_edicion) {
+        guardarMisCentros({ ...misCentros(), [id]: fila.codigo_edicion });
+        sessionStorage.setItem('codigoCentro', fila.codigo_edicion);
+      }
+      location.href = 'centro-recibido.html';
+    });
+  },
+  // Centro recibido: muestra el enlace privado para editarlo o borrarlo
+  centroRecibido() {
+    const codigo = sessionStorage.getItem('codigoCentro');
+    if (!codigo) return;
+    const enlace = $('#enlace-centro');
+    enlace.value = new URL(`editar-centro.html#${codigo}`, location.href).href;
+    $('.datos-borrado').hidden = false;
+    $('#copiar-enlace').addEventListener('click', async (e) => {
+      enlace.select();
+      try { await navigator.clipboard.writeText(enlace.value); } catch { document.execCommand('copy'); }
+      e.target.textContent = 'Enlace copiado';
+    });
+  },
+  // Editar centro: precarga los datos y permite guardarlos o borrar el centro
+  async editarCentro() {
+    const codigo = location.hash.slice(1);
+    const campos = ['nombre', 'tipo', 'direccion', 'horario', 'recibe'];
+    // Oculta el formulario y muestra el motivo
+    const cerrar = (texto) => {
+      $('main form').hidden = true;
+      $('.mensaje-edicion').textContent = texto;
+      $('.mensaje-edicion').hidden = false;
+    };
+    if (!esCodigo(codigo)) return cerrar('El enlace está incompleto. Abrí el que te dimos al agregar el centro.');
+    const [c] = await pedir(db.rpc('obtener_centro', { p_codigo: codigo }));
+    if (!c) return cerrar('El enlace no es válido o este centro ya no se puede modificar.');
+    campos.forEach((campo) => { $('#' + campo).value = c[campo] ?? ''; });
+    $('main form').hidden = false;
+
+    alEnviar(async (d) => {
+      const ok = await pedir(db.rpc('editar_centro', { p_codigo: codigo, ...Object.fromEntries(campos.map((campo) => ['p_' + campo, d.get(campo)])) }));
+      if (!ok) throw new Error('El enlace dejó de ser válido.');
       location.href = 'centros.html';
+    });
+    $('#borrar-centro').addEventListener('click', async (e) => {
+      if (!confirm('¿Borrar este centro? No se puede deshacer.')) return;
+      e.target.disabled = true;
+      try {
+        await pedir(db.rpc('borrar_centro', { p_codigo: codigo }));
+        guardarMisCentros(Object.fromEntries(Object.entries(misCentros()).filter(([, guardado]) => guardado !== codigo)));
+        cerrar('El centro se borró. Ya no aparece en la lista.');
+      } finally { e.target.disabled = false; }
     });
   },
   // Panel de centros: carga nuevos puntos y permite ocultarlos o mostrarlos
@@ -495,7 +553,7 @@ const paginas = {
     const filas = await pedir(db.from('centros').select('*').order('id', { ascending: false }));
     $('.lista-registros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${esc(c.tipo)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>
       <div class="registro-datos"><p>${esc(c.direccion)}</p><p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p>${c.visible ? 'Visible en la web' : 'Oculto'}</p></div>
-      <div class="grupo-acciones">${c.visible ? boton('Ocultar', 'ocultar', c.id) : boton('Mostrar', 'mostrar', c.id)}</div></li>`).join('') || '<li class="tarjeta">Todavía no hay centros cargados.</li>';
+      <div class="grupo-acciones">${c.codigo_edicion ? `<a class="boton boton-secundario" href="editar-centro.html#${c.codigo_edicion}">Editar o borrar</a>` : ''}${c.visible ? boton('Ocultar', 'ocultar', c.id) : boton('Mostrar', 'mostrar', c.id)}</div></li>`).join('') || '<li class="tarjeta">Todavía no hay centros cargados.</li>';
   },
   // Asignaciones: elige donación y vehículo para una necesidad
   async asignar() {
