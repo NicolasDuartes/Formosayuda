@@ -113,7 +113,7 @@ function acciones(mapa) {
 }
 
 // Trae las necesidades publicadas ordenadas de más nuevas a más viejas
-const publicas = () => pedir(db.from('necesidades').select('id,categoria,localidad,barrio,prioridad,resumen,estado,creado_el').eq('publicada', true).in('estado', ['pendiente', 'en-revision', 'asignado', 'en-camino']).order('creado_el', { ascending: false }));
+const publicas = () => pedir(db.from('necesidades').select('id,categoria,localidad,barrio,prioridad,resumen,estado,creado_el,telefono_publico').eq('publicada', true).in('estado', ['pendiente', 'en-revision', 'asignado', 'en-camino']).order('creado_el', { ascending: false }));
 
 // Enrutador por data-pagina: cada método inicializa una página
 const paginas = {
@@ -126,7 +126,7 @@ const paginas = {
     filtrar('.lista-necesidades', filas, (n) => `<li class="tarjeta tarjeta-necesidad">
       <h3 class="tarjeta-necesidad-titulo">${legible(n.categoria)}</h3><p class="tarjeta-necesidad-lugar">${lugar(n)}</p>
       ${chip('prioridad', n.prioridad)}${n.resumen ? `<p>${esc(n.resumen)}</p>` : ''}<p class="tarjeta-necesidad-estado">${chip('estado', n.estado)}</p>
-      ${puedoAyudar(n)}</li>`,
+      <div class="grupo-botones">${n.telefono_publico ? enlacesContacto(n.telefono_publico) : ''}${puedoAyudar(n)}</div></li>`,
       { 'filtro-barrio': 'barrio', 'filtro-categoria': 'categoria', 'filtro-prioridad': 'prioridad' });
   },
   // Centros: lista de puntos de ayuda con enlace al mapa
@@ -168,13 +168,18 @@ const paginas = {
       const numero = await pedir(db.rpc('crear_pedido', {
         p_nombre: d.get('nombre'), p_telefono: d.get('telefono'), p_localidad: LOCALIDAD, p_barrio: d.get('barrio'),
         p_categorias: marcadas(d, 'necesidad'), p_personas: Number(d.get('cantidad-personas')), p_urgencia: slug(d.get('urgencia')),
-        p_descripcion: d.get('descripcion'), p_referencia: d.get('referencia') }));
+        p_descripcion: d.get('descripcion'), p_referencia: d.get('referencia'), p_mostrar_telefono: d.get('mostrar-telefono') === 'si' }));
       sessionStorage.setItem('numeroPedido', numero);
+      sessionStorage.setItem('telefonoPublico', d.get('mostrar-telefono'));
       location.href = 'solicitud-recibida.html';
     });
   },
-  // Solicitud recibida: muestra el número de referencia
-  recibida() { $('.referencia-valor').textContent = sessionStorage.getItem('numeroPedido') ?? '—'; },
+  // Solicitud recibida: muestra el número de referencia y si el teléfono quedó público
+  recibida() {
+    $('.referencia-valor').textContent = sessionStorage.getItem('numeroPedido') ?? '—';
+    const publico = sessionStorage.getItem('telefonoPublico') === 'si';
+    $('.aviso-telefono').textContent = publico ? ', con tu teléfono para que te llamen. Si querés sacarlo, tocá “Modificar mi solicitud”' : ', sin tu teléfono';
+  },
   // Consultar pedido: valida número y teléfono y guarda el estado
   consultar() {
     const numero = sessionStorage.getItem('numeroPedido');
@@ -370,6 +375,7 @@ const paginas = {
         $('#urgencia').value = p.urgencia ?? 'media';
         $('#descripcion').value = p.descripcion ?? '';
         $('#referencia').value = p.referencia ?? '';
+        $(p.mostrar_telefono ? '#mostrar-telefono-si' : '#mostrar-telefono-no').checked = true;
         autorizar.hidden = true;
         editar.hidden = false;
       } finally { b.disabled = false; }
@@ -387,7 +393,7 @@ const paginas = {
           p_nombre: f.get('nombre'), p_barrio: $('#barrio').value,
           p_personas: Number(f.get('cantidad-personas')), p_categorias: marcadas(f, 'necesidad'),
           p_urgencia: slug(f.get('urgencia')), p_descripcion: f.get('descripcion'),
-          p_referencia: f.get('referencia')
+          p_referencia: f.get('referencia'), p_mostrar_telefono: f.get('mostrar-telefono') === 'si'
         }));
         if (!ok) throw new Error('El pedido ya no se puede modificar.');
         location.href = 'estado-pedido.html';
