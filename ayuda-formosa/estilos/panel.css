@@ -523,3 +523,11 @@
     font-weight: 600;
   }
 }
+
+
+/* ---------- Diseño renovado ---------- */
+.enlace-panel { border-radius: 999px; transition: background-color .2s; }
+.cantidad-indicador { font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.solicitud { border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
+.solicitud:hover { border-color: var(--color-borde-casilla); box-shadow: var(--sombra-suave); }
+.solicitud-destacada { border-left: 5px solid var(--color-rojo-marca); }

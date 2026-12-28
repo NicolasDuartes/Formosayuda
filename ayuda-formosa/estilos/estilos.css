@@ -1,29 +1,3 @@
-/* ==========================================================
-   ESTILOS GENERALES
-   Se escribe primero para celular y se adapta a pantallas
-   más grandes con @media (min-width).
-
-   Índice
-    1. Base
-    2. Estructura
-    3. Franja de emergencias
-    4. Encabezado y menú
-    5. Pie de página
-    6. Botones y enlaces
-    7. Etiquetas de prioridad y estado
-    8. Tarjetas
-    9. Presentación de cada página
-   10. Formularios
-   11. Página: Inicio
-   12. Página: Necesidades
-   13. Página: Contactos
-   14. Página: Centros
-   15. Páginas de confirmación
-   16. Accesibilidad y movimiento
-   ========================================================== */
-
-
-/* ---------- 1. Base ---------- */
 
 *,
 *::before,
@@ -1583,3 +1557,132 @@ summary:focus-visible {
 /* Mensajes de formulario */
 .mensaje-formulario { margin: 0; font-size: 14px; line-height: 1.5; }
 .mensaje-error { color: #b91c1c; }
+
+
+/* ==========================================================
+   17. DISEÑO RENOVADO
+   Va al final para pisar lo anterior sin borrar clases.
+   ========================================================== */
+
+body { font-size: 15.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-arena); color: var(--color-texto); }
+
+/* Encabezado */
+.encabezado { box-shadow: var(--sombra-suave); }
+.marca-distintivo { background: var(--color-rojo-marca); }
+.enlace-menu { border-radius: 999px; transition: background-color .2s, color .2s; }
+.enlace-menu:hover,
+.enlace-menu[aria-current="page"] { background: var(--color-fondo-azul-suave); color: var(--color-azul-oscuro); }
+
+@media (min-width: 900px) {
+  .encabezado {
+    position: sticky; top: 0; z-index: 8;
+    background: color-mix(in srgb, var(--color-blanco) 90%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .lista-menu { gap: 4px; }
+  .enlace-menu { padding-inline: 14px; }
+}
+
+/* Botones */
+.boton {
+  min-height: 48px; padding-inline: 20px; border-radius: 999px; font-weight: 700;
+  transition: background-color .2s, border-color .2s, box-shadow .2s, translate .2s;
+}
+.boton:hover { translate: 0 -2px; box-shadow: var(--sombra-suave); }
+.boton:active { translate: 0 0; box-shadow: none; }
+.boton .icono { transition: translate .2s; }
+.boton:hover .icono-flecha { translate: 4px 0; }
+.boton-principal { background: var(--color-rojo-marca); }
+.boton-principal:hover { background: var(--color-rojo-marca-intenso); }
+.boton-ayudar { background: var(--color-arena); color: var(--color-texto); }
+.boton-ayudar:hover { background: var(--color-arena-intensa); }
+.boton-secundario { color: var(--color-azul-oscuro); }
+
+/* Tarjetas */
+.tarjeta { box-shadow: var(--sombra-suave); }
+.distintivo-icono { background: #fbe9e6; color: var(--color-rojo-marca); border-radius: 14px; }
+.distintivo-verde { background: var(--color-fondo-verde-suave); color: var(--color-verde-oscuro); }
+.distintivo-oscuro { background: var(--color-fondo-gris-azulado); color: #7a5418; }
+.distintivo-rojo { background: var(--color-rojo-fondo); color: var(--color-rojo-texto); }
+
+/* Portada */
+.portada {
+  background:
+    radial-gradient(circle at 85% 30%, rgb(231 190 130 / .45), transparent 42%),
+    radial-gradient(circle at 5% 100%, rgb(156 166 118 / .28), transparent 40%),
+    var(--color-fondo-celeste);
+}
+.portada-contenido { gap: 20px; padding-block: clamp(28px, 6vw, 72px); }
+.portada-mensaje { gap: 18px; }
+.portada-titulo { font-size: clamp(40px, 6.5vw, 68px); line-height: 1.02; }
+.portada-texto { max-width: 52ch; }
+.portada-ubicacion { box-shadow: var(--sombra-suave); }
+.portada-ubicacion .icono { color: var(--color-rojo-marca); }
+.portada-ilustracion {
+  display: block; order: -1; justify-self: center;
+  width: min(230px, 65%); aspect-ratio: 1; object-fit: contain;
+  border-radius: 50%; background: #fff; box-shadow: var(--sombra-alta);
+}
+
+/* Tarjetas de participación: franja de color según la acción */
+.seccion-participar { padding-block: 40px 56px; }
+.tarjeta-participar {
+  --acento: var(--color-rojo-marca);
+  border-top: 5px solid var(--acento);
+  transition: translate .25s, box-shadow .25s;
+}
+.tarjeta-participar:nth-child(2) { --acento: var(--color-verde-oscuro); }
+.tarjeta-participar:nth-child(3) { --acento: var(--color-arena-intensa); }
+.tarjeta-participar:hover,
+.tarjeta-participar:focus-within { translate: 0 -4px; box-shadow: var(--sombra-alta); }
+
+@media (min-width: 900px) {
+  .portada-contenido { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; }
+  .portada-ilustracion { order: 0; width: 100%; }
+  .lista-participar { gap: 22px; }
+  .tarjeta-participar { padding: 26px; }
+}
+
+/* Presentación de páginas */
+.presentacion-pagina { padding: clamp(22px, 4vw, 36px); border-radius: var(--radio-tarjeta); }
+.presentacion-ayudar .presentacion-antetitulo { color: #7a5418; }
+
+/* Formularios */
+.formulario {
+  gap: 24px; border-radius: 24px; box-shadow: var(--sombra-alta);
+  padding: clamp(20px, 4vw, 36px);
+}
+.titulo-formulario { padding-bottom: 14px; border-bottom: 1px solid var(--color-borde); }
+.entrada-texto,
+.lista-desplegable,
+.area-texto,
+.selector-barrios-boton {
+  min-height: 52px; padding-inline: 16px; border-width: 1.5px;
+  background-color: var(--color-fondo-pagina);
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.entrada-texto:hover,
+.lista-desplegable:hover,
+.area-texto:hover,
+.selector-barrios-boton:hover { border-color: var(--color-borde-casilla); }
+.entrada-texto:focus,
+.lista-desplegable:focus,
+.area-texto:focus {
+  background-color: #fff; outline: 2px solid transparent;
+  box-shadow: 0 0 0 4px rgb(86 105 47 / .22);
+}
+.opcion {
+  gap: 10px; min-height: 52px; padding: 12px 14px; border-width: 1.5px;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.opcion:has(:checked) { box-shadow: inset 0 0 0 1px var(--color-azul-principal); }
+.casilla, .boton-radio { width: 20px; height: 20px; }
+.aviso-informativo { border-left: 4px solid var(--color-azul-principal); }
+.selector-barrios-panel { border-radius: 16px; box-shadow: var(--sombra-alta); }
+
+/* Confirmaciones */
+.tarjeta-confirmacion { border-radius: 28px; box-shadow: var(--sombra-alta); }
+.distintivo-confirmacion { border-radius: 50%; box-shadow: 0 0 0 10px rgb(238 243 228 / .6); }
