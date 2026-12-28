@@ -105,15 +105,6 @@ const publicas = () => pedir(db.from('necesidades').select('id,categoria,localid
 
 // Enrutador por data-pagina: cada método inicializa una página
 const paginas = {
-  // Inicio: agrupa las necesidades publicadas por barrio
-  async inicio() {
-    const zonas = {};
-    for (const n of await publicas()) (zonas[lugar(n)] ??= []).push(n);
-    $('.lista-zonas').innerHTML = Object.entries(zonas).slice(0, 3).map(([zona, n]) => `<li class="tarjeta tarjeta-zona">
-      <h3 class="tarjeta-zona-nombre">${zona}</h3><p class="tarjeta-zona-necesidad">${legible([...new Set(n.map((x) => x.categoria))])}</p>
-      <p class="tarjeta-zona-cantidad">${n.length} necesidades publicadas</p>
-      <a class="boton boton-secundario boton-ancho-completo" href="pages/necesidades.html">Ver necesidades</a></li>`).join('') || '<li class="tarjeta">Todavía no hay necesidades publicadas.</li>';
-  },
   // Necesidades: lista filtrable con botón para ofrecer ayuda
   async necesidades() {
     const filas = await publicas();
