@@ -19,9 +19,9 @@
 
 // Números de emergencia mostrados en la franja superior con enlace tel:
 const TELEFONOS_EMERGENCIA = [
-  { nombre: "Policía de la Provincia", numero: "911" },
+  { nombre: "Policía", numero: "911" },
+  { nombre: "SIPEC", numero: "107" },
   { nombre: "Bomberos", numero: "100" },
-  { nombre: "SIPEC (Emergencias médicas)", numero: "107" },
   { nombre: "Defensa Civil", numero: "103" },
 ];
 
@@ -162,11 +162,11 @@ function marca() {
 
 // Dibuja una tarjeta de emergencia con enlace tel: al número
 function telefonoEmergencia({ nombre, numero }) {
+  const etiqueta = numero ? `${nombre}, llamar al ${numero}` : nombre;
   return `
     <li>
-      <a class="telefono-emergencia" ${numero ? `href="tel:${numero}"` : ""}>
+      <a class="telefono-emergencia" ${numero ? `href="tel:${numero}"` : ""} aria-label="${etiqueta}">
         ${nombre}
-        <span class="numero-emergencia">${numero || "[número a confirmar]"}</span>
       </a>
     </li>`;
 }

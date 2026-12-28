@@ -1,0 +1,36 @@
+# Publica un preview (sin tocar producción) cuando cambia la rama trabajo-matias.
+# Necesita el secreto del repositorio NETLIFY_AUTH_TOKEN.
+name: Preview rama trabajo-matias
+
+on:
+  push:
+    branches: [trabajo-matias]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-trabajo-matias
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publicar preview en Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: 2bdff265-27e5-4b18-be96-8df61be2a35b
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "::error::Falta el secreto NETLIFY_AUTH_TOKEN (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+          npx --yes netlify-cli@27.33.0 deploy --no-build --dir=ayuda-formosa --alias=preview-matias --message "trabajo-matias ${GITHUB_SHA::7}"

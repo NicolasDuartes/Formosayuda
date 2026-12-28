@@ -1,15 +1,16 @@
 -- Esquema de Ayuda Formosa, parte 8.
--- Una persona puede ofrecer más de un medio de traslado.
+-- Una persona puede ofrecer más de un medio de traslado en el mismo campo medio_traslado.
 
--- Columna de medios de traslado múltiples para cada contacto
+-- El constraint original valida char_length sobre text y debe soltarse antes de cambiar el tipo
 alter table public.contactos
-  add column medios_traslado text[]
-    check (cardinality(medios_traslado) between 1 and 10 and char_length(medios_traslado::text) <= 400);
+  drop constraint if exists contactos_medio_traslado_check;
 
--- Migra el medio_traslado antiguo al nuevo arreglo
-update public.contactos
-  set medios_traslado = array[medio_traslado]
-  where medio_traslado is not null and medios_traslado is null;
+-- Conserva el nombre singular del campo y convierte los valores existentes en un arreglo
+alter table public.contactos
+  alter column medio_traslado type text[]
+    using case when medio_traslado is null then null else array[medio_traslado] end;
 
--- Permite leer y enviar medios_traslado al público
-grant select (medios_traslado), insert (medios_traslado) on public.contactos to anon;
+-- Valida la cantidad y el tamaño total del arreglo de medios
+alter table public.contactos
+  add constraint contactos_medio_traslado_check
+    check (cardinality(medio_traslado) between 1 and 10 and char_length(medio_traslado::text) <= 400);

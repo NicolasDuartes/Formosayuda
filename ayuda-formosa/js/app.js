@@ -127,10 +127,10 @@ const paginas = {
   },
   // Contactos: lista con medios de traslado y enlaces privados de edición y borrado
   async contactos() {
-    const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medios_traslado').eq('estado', 'publicado'));
+    const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medio_traslado').eq('estado', 'publicado'));
     const mias = misTarjetas();
     filtrar('.lista-contactos', filas, (c) => `<li class="tarjeta tarjeta-contacto">${pildoras(c.categorias)}
-      <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medios_traslado ? `<p>Medios de traslado: ${legible(c.medios_traslado)}</p>` : ''}</div>
+      <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medio_traslado ? `<p>Medios de traslado: ${legible(c.medio_traslado)}</p>` : ''}</div>
       <div class="grupo-botones">${enlaceWa(c.whatsapp)}${mias[c.id] ? `<a class="boton boton-secundario" href="editar-contacto.html#${mias[c.id]}">Editar mi tarjeta</a>${boton('Borrar mi tarjeta', 'borrar', c.id)}` : ''}</div></li>`,
       { 'filtro-categoria': 'categorias', 'filtro-barrio': 'barrios' });
     acciones({ borrar: (id) => confirm('¿Borrar tu tarjeta? No se puede deshacer.') && borrarTarjeta(mias[id]) });
@@ -198,7 +198,7 @@ const paginas = {
       for (const c of ['nombre', 'whatsapp', 'modalidad', 'matricula', 'disponibilidad']) fila[c] = d.get(c);
       fila.nombre_lugar = d.get('nombre-lugar');
       fila.direccion_lugar = d.get('direccion-lugar');
-      fila.medios_traslado = d.getAll('medios-traslado').length ? d.getAll('medios-traslado') : null;
+      fila.medio_traslado = d.getAll('medio-traslado').length ? d.getAll('medio-traslado') : null;
       fila.codigo_borrado = crypto.randomUUID?.() ?? null;
       const [{ id }] = await pedir(db.from('contactos').insert(fila).select('id'));
       if (fila.codigo_borrado) {
@@ -254,7 +254,7 @@ const paginas = {
     $('#nombre').value = c.nombre ?? '';
     $('#whatsapp').value = c.whatsapp ?? '';
     marcar('ayuda', c.categorias);
-    marcar('medios-traslado', c.medios_traslado ?? (c.medio_traslado ? [c.medio_traslado] : []));
+    marcar('medio-traslado', c.medio_traslado ?? []);
     const modalidad = document.querySelector(`input[name="modalidad"][value="${c.modalidad}"]`);
     if (modalidad) modalidad.checked = true;
     $('#nombre-lugar').value = c.nombre_lugar ?? '';
@@ -265,12 +265,12 @@ const paginas = {
     $('#enlace-borrar').href = `borrar-contacto.html#${codigo}`;
 
     alEnviar(async (d) => {
-      const medios = d.getAll('medios-traslado');
+      const medios = d.getAll('medio-traslado');
       const ok = await pedir(db.rpc('editar_contacto', {
         p_codigo: codigo, p_nombre: d.get('nombre'), p_whatsapp: d.get('whatsapp'),
         p_categorias: marcadas(d, 'ayuda'), p_modalidad: d.get('modalidad'),
         p_barrios: marcadas(d, 'barrios'), p_nombre_lugar: d.get('nombre-lugar'),
-        p_direccion_lugar: d.get('direccion-lugar'), p_medios_traslado: medios.length ? medios : null,
+        p_direccion_lugar: d.get('direccion-lugar'), p_medio_traslado: medios.length ? medios : null,
         p_matricula: d.get('matricula'), p_disponibilidad: d.get('disponibilidad')
       }));
       if (!ok) throw new Error('El enlace dejó de ser válido.');
@@ -412,7 +412,7 @@ const paginas = {
     // Cuenta filas de una tabla con un valor exacto
     const contar = async (tabla, col, val) => { const { count, error } = await db.from(tabla).select('*', { count: 'exact', head: true }).eq(col, val); if (error) throw error; return count; };
     const totales = [await contar('pedidos', 'estado', 'pendiente'), filas.filter((n) => n.prioridad === 'urgente').length,
-      await contar('donaciones', 'estado', 'disponible'), (await pedir(db.from('contactos').select('id').eq('estado', 'publicado').not('medios_traslado', 'is', null))).length,
+      await contar('donaciones', 'estado', 'disponible'), (await pedir(db.from('contactos').select('id').eq('estado', 'publicado').not('medio_traslado', 'is', null))).length,
       await contar('pedidos', 'estado', 'en-camino'), await contar('pedidos', 'estado', 'entregado')];
     document.querySelectorAll('.cantidad-indicador').forEach((el, i) => el.textContent = totales[i]);
     filtrar('.lista-solicitudes', filas, (n) => `<li class="solicitud"><div class="solicitud-datos"><p class="solicitud-numero">${esc(n.pedidos.numero)}</p>
@@ -479,7 +479,7 @@ const paginas = {
     const recurso = (nombre, valor, titulo, detalle) => `<label class="tarjeta recurso"><input class="boton-radio" type="radio" name="${nombre}" value="${valor}" required><span class="recurso-nombre">${legible(titulo)}</span><span class="recurso-detalle">${esc(detalle)}</span></label>`;
     const [donaciones, vehiculos] = document.querySelectorAll('.lista-recursos');
     donaciones.innerHTML = (await pedir(db.from('donaciones').select('*').eq('estado', 'disponible'))).map((d) => recurso('donacion', d.id, d.tipos, `${d.cantidad} ${NOMBRES[d.unidad] ?? d.unidad} · ${d.zona ? `Retirar en ${NOMBRES[d.zona] ?? d.zona}` : 'La lleva quien dona'}`)).join('');
-    vehiculos.innerHTML = (await pedir(db.from('contactos').select('*').eq('estado', 'publicado').not('medios_traslado', 'is', null))).map((c) => recurso('vehiculo', c.id, c.medios_traslado, c.nombre)).join('');
+    vehiculos.innerHTML = (await pedir(db.from('contactos').select('*').eq('estado', 'publicado').not('medio_traslado', 'is', null))).map((c) => recurso('vehiculo', c.id, c.medio_traslado, c.nombre)).join('');
     alEnviar(async (d) => {
       await pedir(db.rpc('asignar', { p_necesidad: n.id, p_donacion: Number(d.get('donacion')), p_contacto: Number(d.get('vehiculo')) }));
       location.href = 'operacion-asignada.html';
