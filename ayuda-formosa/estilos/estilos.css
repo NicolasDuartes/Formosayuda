@@ -1679,3 +1679,24 @@ p { text-wrap: pretty; }
 /* Confirmaciones */
 .tarjeta-confirmacion { border-radius: 28px; box-shadow: var(--sombra-alta); }
 .distintivo-confirmacion { border-radius: 50%; box-shadow: 0 0 0 10px rgb(238 243 228 / .6); }
+
+/* Página: Sugerencias y soporte */
+.tarjeta-sugerencias {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 4vw, 36px);
+}
+
+.canal-sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.canal-dato {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}

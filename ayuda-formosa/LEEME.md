@@ -16,6 +16,7 @@ fuentes/  imagenes/
 
 | Quiero cambiar... | Archivo |
 |---|---|
+| Mail y WhatsApp de sugerencias | `pages/sugerencias.html` |
 | Menú, teléfonos de emergencia, barrios o categorías de las listas | `componentes/componentes.js` (arriba de todo) |
 | Colores, tipografía y medidas | `estilos/variables.css` |
 | Diseño del sitio público | `estilos/estilos.css` |
