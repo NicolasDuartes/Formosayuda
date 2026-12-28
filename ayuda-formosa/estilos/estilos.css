@@ -151,6 +151,8 @@ selector-barrios {
 .telefono-emergencia {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   height: 100%;
   min-width: 0;
   padding: 5px 4px;
@@ -159,18 +161,13 @@ selector-barrios {
   background-color: var(--color-fondo-tarjeta);
   font-size: 10px;
   font-weight: 600;
+  text-align: center;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
 
 .telefono-emergencia:hover {
   border-color: var(--color-emergencia-texto);
-}
-
-.numero-emergencia {
-  color: var(--color-emergencia-texto-suave);
-  font-size: 9px;
-  font-weight: 400;
 }
 
 @media (min-width: 640px) {
@@ -190,10 +187,6 @@ selector-barrios {
   .telefono-emergencia {
     padding: 6px 9px;
     font-size: 12px;
-  }
-
-  .numero-emergencia {
-    font-size: 11px;
   }
 }
 
