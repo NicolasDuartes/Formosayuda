@@ -309,6 +309,15 @@ class SelectorBarrios extends HTMLElement {
     return this.querySelector(".lista-barrios :checked")?.value ?? "";
   }
 
+  // Permite precargar barrios al editar una publicación
+  set value(valores) {
+    const elegidos = [valores].flat().map(convertirEnValor).filter(Boolean);
+    this.querySelectorAll(".lista-barrios input").forEach((input) => {
+      input.checked = elegidos.includes(input.value);
+    });
+    this.mostrarElegidos();
+  }
+
   buscar() {
     const palabras = convertirEnValor(this.buscador.value).split("-").filter(Boolean);
     let encontrados = 0;

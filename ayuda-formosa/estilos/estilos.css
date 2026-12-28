@@ -147,39 +147,46 @@ selector-barrios {
 }
 
 .franja-emergencias-contenido {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
   padding-block: 10px;
 }
 
 .aviso-emergencias {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 4px;
+  font-size: 11px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .aviso-emergencias .icono {
-  --tamano-icono: 19px;
+  --tamano-icono: 15px;
 }
 
 .lista-telefonos-emergencia {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
 }
 
 .telefono-emergencia {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 6px 9px;
+  min-width: 0;
+  padding: 5px 4px;
   border: 1px solid var(--color-emergencia-borde-boton);
   border-radius: 8px;
   background-color: var(--color-fondo-tarjeta);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 600;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .telefono-emergencia:hover {
@@ -188,15 +195,31 @@ selector-barrios {
 
 .numero-emergencia {
   color: var(--color-emergencia-texto-suave);
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 400;
 }
 
 @media (min-width: 640px) {
   .franja-emergencias-contenido {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    column-gap: 50px;
+  }
+
+  .aviso-emergencias {
+    gap: 7px;
+    font-size: 14px;
+  }
+
+  .aviso-emergencias .icono {
+    --tamano-icono: 19px;
+  }
+
+  .telefono-emergencia {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+
+  .numero-emergencia {
+    font-size: 11px;
   }
 }
 
@@ -1557,7 +1580,8 @@ selector-barrios {
 }
 
 /* Enlace privado para borrar la tarjeta */
-.datos-borrado {
+.datos-borrado,
+.datos-edicion {
   display: grid;
   gap: 8px;
   width: 100%;

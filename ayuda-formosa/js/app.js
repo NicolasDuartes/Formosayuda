@@ -53,6 +53,10 @@ function alEnviar(accion) {
   });
 }
 const marcadas = (d, nombre) => { const v = d.getAll(nombre); if (!v.length) throw new Error('Elegí al menos una opción'); return v; };
+const marcar = (nombre, valores) => {
+  const elegidos = [valores].flat().filter(Boolean);
+  document.querySelectorAll(`input[name="${nombre}"]`).forEach((i) => { i.checked = elegidos.includes(i.value); });
+};
 
 function filtrar(lista, filas, pintar, filtros) {
   const dibujar = () => {
@@ -104,11 +108,11 @@ const paginas = {
       <a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a></li>`).join('') || '<li class="tarjeta mensaje-sin-resultados"><h2 class="titulo-sin-resultados">Todavía no hay centros cargados</h2><p class="texto-secundario">Mientras tanto, podés buscar ayuda directa en Contactos o revisar las necesidades publicadas.</p><div class="lista-accesos"><a class="boton boton-secundario" href="contactos.html">Ver contactos</a><a class="boton boton-secundario" href="necesidades.html">Ver necesidades</a></div></li>';
   },
   async contactos() {
-    const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medio_traslado').eq('estado', 'publicado'));
+    const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medios_traslado').eq('estado', 'publicado'));
     const mias = misTarjetas();
     filtrar('.lista-contactos', filas, (c) => `<li class="tarjeta tarjeta-contacto">${pildoras(c.categorias)}
-      <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medio_traslado ? `<p>Medio de traslado: ${legible(c.medio_traslado)}</p>` : ''}</div>
-      <div class="grupo-botones">${enlaceWa(c.whatsapp)}${mias[c.id] ? boton('Borrar mi tarjeta', 'borrar', c.id) : ''}</div></li>`,
+      <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medios_traslado ? `<p>Medios de traslado: ${legible(c.medios_traslado)}</p>` : ''}</div>
+      <div class="grupo-botones">${enlaceWa(c.whatsapp)}${mias[c.id] ? `<a class="boton boton-secundario" href="editar-contacto.html#${mias[c.id]}">Editar mi tarjeta</a>${boton('Borrar mi tarjeta', 'borrar', c.id)}` : ''}</div></li>`,
       { 'filtro-categoria': 'categorias', 'filtro-barrio': 'barrios' });
     acciones({ borrar: (id) => confirm('¿Borrar tu tarjeta? No se puede deshacer.') && borrarTarjeta(mias[id]) });
   },
@@ -168,7 +172,7 @@ const paginas = {
       for (const c of ['nombre', 'whatsapp', 'modalidad', 'matricula', 'disponibilidad']) fila[c] = d.get(c);
       fila.nombre_lugar = d.get('nombre-lugar');
       fila.direccion_lugar = d.get('direccion-lugar');
-      fila.medio_traslado = d.get('medio-traslado') || null;
+      fila.medios_traslado = d.getAll('medios-traslado').length ? d.getAll('medios-traslado') : null;
       fila.codigo_borrado = crypto.randomUUID?.() ?? null;
       const [{ id }] = await pedir(db.from('contactos').insert(fila).select('id'));
       if (fila.codigo_borrado) {
@@ -184,6 +188,7 @@ const paginas = {
     // El código va después de # para que no quede en los registros del servidor
     const enlace = $('#enlace-borrado');
     enlace.value = new URL(`borrar-contacto.html#${codigo}`, location.href).href;
+    $('#enlace-editar').href = new URL(`editar-contacto.html#${codigo}`, location.href).href;
     $('.datos-borrado').hidden = false;
     $('#copiar-enlace').addEventListener('click', async (e) => {
       enlace.select();
@@ -205,6 +210,140 @@ const paginas = {
       $('.mensaje-borrado').textContent = borrada ? 'Ya no aparece en Contactos. Gracias por haber ayudado.' : 'Puede que ya la hayas borrado antes.';
     });
   },
+  async editarContacto() {
+    const codigo = location.hash.slice(1);
+    const fallar = (texto) => {
+      $('main form').hidden = true;
+      $('.mensaje-edicion').textContent = texto;
+      $('.mensaje-edicion').hidden = false;
+    };
+    if (!/^[0-9a-f-]{36}$/i.test(codigo)) return fallar('El enlace está incompleto. Abrí el que te dimos al publicar tu tarjeta.');
+    const [c] = await pedir(db.rpc('obtener_contacto', { p_codigo: codigo }));
+    if (!c) return fallar('El enlace no es válido o esta tarjeta ya no se puede modificar.');
+
+    $('#nombre').value = c.nombre ?? '';
+    $('#whatsapp').value = c.whatsapp ?? '';
+    marcar('ayuda', c.categorias);
+    marcar('medios-traslado', c.medios_traslado ?? (c.medio_traslado ? [c.medio_traslado] : []));
+    const modalidad = document.querySelector(`input[name="modalidad"][value="${c.modalidad}"]`);
+    if (modalidad) modalidad.checked = true;
+    $('#nombre-lugar').value = c.nombre_lugar ?? '';
+    $('#direccion-lugar').value = c.direccion_lugar ?? '';
+    $('#barrios').value = c.barrios ?? [];
+    $('#matricula').value = c.matricula ?? '';
+    $('#disponibilidad').value = c.disponibilidad ?? '';
+    $('#enlace-borrar').href = `borrar-contacto.html#${codigo}`;
+
+    alEnviar(async (d) => {
+      const medios = d.getAll('medios-traslado');
+      const ok = await pedir(db.rpc('editar_contacto', {
+        p_codigo: codigo, p_nombre: d.get('nombre'), p_whatsapp: d.get('whatsapp'),
+        p_categorias: marcadas(d, 'ayuda'), p_modalidad: d.get('modalidad'),
+        p_barrios: marcadas(d, 'barrios'), p_nombre_lugar: d.get('nombre-lugar'),
+        p_direccion_lugar: d.get('direccion-lugar'), p_medios_traslado: medios.length ? medios : null,
+        p_matricula: d.get('matricula'), p_disponibilidad: d.get('disponibilidad')
+      }));
+      if (!ok) throw new Error('El enlace dejó de ser válido.');
+      sessionStorage.setItem('codigoBorrado', codigo);
+      location.href = 'contacto-recibido.html';
+    });
+  },
+  async editarDonacion() {
+    const codigo = location.hash.slice(1);
+    const fallar = (texto) => {
+      $('main form').hidden = true;
+      $('.mensaje-edicion').textContent = texto;
+      $('.mensaje-edicion').hidden = false;
+    };
+    if (!/^[0-9a-f-]{36}$/i.test(codigo)) return fallar('El enlace está incompleto. Abrí el que te dimos al registrar tu donación.');
+    const [d] = await pedir(db.rpc('obtener_donacion', { p_codigo: codigo }));
+    if (!d) return fallar('El enlace no es válido o esta donación ya no se puede modificar.');
+
+    $('#nombre').value = d.nombre ?? '';
+    $('#telefono').value = d.telefono ?? '';
+    marcar('donacion', d.tipos);
+    $('#cantidad').value = d.cantidad ?? '';
+    $('#unidad').value = d.unidad ?? '';
+    $('#descripcion').value = d.descripcion ?? '';
+    const entrega = document.querySelector(`input[name="entrega"][value="${d.entrega}"]`);
+    if (entrega) entrega.checked = true;
+    $('#barrio-retiro').value = d.zona ? [d.zona] : [];
+    $('#direccion-retiro').value = d.direccion_retiro ?? '';
+    $('#detalle-retiro').value = d.detalle_retiro ?? '';
+    $('#disponibilidad').value = d.disponibilidad ?? '';
+    const direccion = $('#direccion-retiro');
+    const exigirDireccion = () => { direccion.required = $('#entrega-sin-movilidad').checked; };
+    document.querySelectorAll('[name="entrega"]').forEach((opcion) => opcion.addEventListener('change', exigirDireccion));
+    exigirDireccion();
+
+    alEnviar(async (f) => {
+      const ok = await pedir(db.rpc('editar_donacion', {
+        p_codigo: codigo, p_tipos: marcadas(f, 'donacion'),
+        p_cantidad: Number(f.get('cantidad')), p_unidad: f.get('unidad'),
+        p_entrega: f.get('entrega'), p_zona: $('#barrio-retiro').value,
+        p_direccion_retiro: f.get('direccion-retiro'), p_detalle_retiro: f.get('detalle-retiro'),
+        p_nombre: f.get('nombre'), p_telefono: f.get('telefono'),
+        p_descripcion: f.get('descripcion'), p_disponibilidad: f.get('disponibilidad')
+      }));
+      if (!ok) throw new Error('El enlace dejó de ser válido.');
+      sessionStorage.setItem('codigoDonacion', codigo);
+      location.href = 'donacion-registrada.html';
+    });
+  },
+  donacionRegistrada() {
+    const codigo = sessionStorage.getItem('codigoDonacion');
+    if (!codigo) return;
+    $('#enlace-editar').href = new URL(`editar-donacion.html#${codigo}`, location.href).href;
+    $('.datos-edicion').hidden = false;
+  },
+  async editarPedido() {
+    const autorizar = $('#form-autorizar');
+    const editar = $('#form-editar');
+    const numero = sessionStorage.getItem('numeroPedido');
+    if (numero) $('#numero-solicitud').value = numero;
+
+    autorizar.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      mensajeFormulario('');
+      const b = autorizar.querySelector('[type="submit"]');
+      b.disabled = true;
+      try {
+        const f = new FormData(autorizar);
+        const n = f.get('numero-solicitud').trim();
+        const [p] = await pedir(db.rpc('obtener_pedido', { p_numero: n, p_telefono: f.get('telefono') }));
+        if (!p) return mensajeFormulario('No encontramos un pedido pendiente con esos datos.');
+        sessionStorage.setItem('numeroPedido', n);
+        $('#nombre').value = p.nombre ?? '';
+        $('#barrio').value = p.barrio ? [p.barrio] : [];
+        marcar('necesidad', p.categorias);
+        $('#cantidad-personas').value = p.personas ?? '';
+        $('#urgencia').value = p.urgencia ?? 'media';
+        $('#descripcion').value = p.descripcion ?? '';
+        $('#referencia').value = p.referencia ?? '';
+        autorizar.hidden = true;
+        editar.hidden = false;
+      } finally { b.disabled = false; }
+    });
+
+    editar.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      mensajeFormulario('');
+      const b = editar.querySelector('[type="submit"]');
+      b.disabled = true;
+      try {
+        const f = new FormData(editar);
+        const ok = await pedir(db.rpc('editar_pedido', {
+          p_numero: $('#numero-solicitud').value.trim(), p_telefono: $('#telefono').value,
+          p_nombre: f.get('nombre'), p_barrio: $('#barrio').value,
+          p_personas: Number(f.get('cantidad-personas')), p_categorias: marcadas(f, 'necesidad'),
+          p_urgencia: slug(f.get('urgencia')), p_descripcion: f.get('descripcion'),
+          p_referencia: f.get('referencia')
+        }));
+        if (!ok) throw new Error('El pedido ya no se puede modificar.');
+        location.href = 'estado-pedido.html';
+      } finally { b.disabled = false; }
+    });
+  },
   donar() {
     const direccion = $('#direccion-retiro');
     const exigirDireccion = () => { direccion.required = $('#entrega-sin-movilidad').checked; };
@@ -219,7 +358,9 @@ const paginas = {
         fila.direccion_retiro = d.get('direccion-retiro').trim();
         fila.detalle_retiro = d.get('detalle-retiro').trim() || null;
       }
+      fila.codigo_edicion = crypto.randomUUID?.() ?? null;
       await pedir(db.from('donaciones').insert(fila));
+      if (fila.codigo_edicion) sessionStorage.setItem('codigoDonacion', fila.codigo_edicion);
       location.href = 'donacion-registrada.html';
     });
   },
@@ -233,7 +374,7 @@ const paginas = {
     const filas = await pedir(db.from('necesidades').select('*, pedidos(numero,telefono)').order('creado_el', { ascending: false }));
     const contar = async (tabla, col, val) => { const { count, error } = await db.from(tabla).select('*', { count: 'exact', head: true }).eq(col, val); if (error) throw error; return count; };
     const totales = [await contar('pedidos', 'estado', 'pendiente'), filas.filter((n) => n.prioridad === 'urgente').length,
-      await contar('donaciones', 'estado', 'disponible'), (await pedir(db.from('contactos').select('id').eq('estado', 'publicado').not('medio_traslado', 'is', null))).length,
+      await contar('donaciones', 'estado', 'disponible'), (await pedir(db.from('contactos').select('id').eq('estado', 'publicado').not('medios_traslado', 'is', null))).length,
       await contar('pedidos', 'estado', 'en-camino'), await contar('pedidos', 'estado', 'entregado')];
     document.querySelectorAll('.cantidad-indicador').forEach((el, i) => el.textContent = totales[i]);
     filtrar('.lista-solicitudes', filas, (n) => `<li class="solicitud"><div class="solicitud-datos"><p class="solicitud-numero">${esc(n.pedidos.numero)}</p>
@@ -291,7 +432,7 @@ const paginas = {
     const recurso = (nombre, valor, titulo, detalle) => `<label class="tarjeta recurso"><input class="boton-radio" type="radio" name="${nombre}" value="${valor}" required><span class="recurso-nombre">${legible(titulo)}</span><span class="recurso-detalle">${esc(detalle)}</span></label>`;
     const [donaciones, vehiculos] = document.querySelectorAll('.lista-recursos');
     donaciones.innerHTML = (await pedir(db.from('donaciones').select('*').eq('estado', 'disponible'))).map((d) => recurso('donacion', d.id, d.tipos, `${d.cantidad} ${NOMBRES[d.unidad] ?? d.unidad} · ${d.zona ? `Retirar en ${NOMBRES[d.zona] ?? d.zona}` : 'La lleva quien dona'}`)).join('');
-    vehiculos.innerHTML = (await pedir(db.from('contactos').select('*').eq('estado', 'publicado').not('medio_traslado', 'is', null))).map((c) => recurso('vehiculo', c.id, c.medio_traslado, c.nombre)).join('');
+    vehiculos.innerHTML = (await pedir(db.from('contactos').select('*').eq('estado', 'publicado').not('medios_traslado', 'is', null))).map((c) => recurso('vehiculo', c.id, c.medios_traslado, c.nombre)).join('');
     alEnviar(async (d) => {
       await pedir(db.rpc('asignar', { p_necesidad: n.id, p_donacion: Number(d.get('donacion')), p_contacto: Number(d.get('vehiculo')) }));
       location.href = 'operacion-asignada.html';

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar mi donación | Ayuda Formosa</title>
+  <meta name="description" content="Modificá los datos de la donación que registraste.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-pagina="editarDonacion">
+  <encabezado-sitio></encabezado-sitio>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenedor-formulario contenido-pagina">
+      <volver-inicio></volver-inicio>
+
+      <header class="presentacion-pagina presentacion-donar">
+        <p class="presentacion-antetitulo"><span class="icono icono-caja" aria-hidden="true"></span> 02 / QUIERO DONAR</p>
+        <h1 class="presentacion-titulo">Editar mi donación</h1>
+        <p class="presentacion-texto">Actualizá lo que podés donar o cómo se puede retirar.</p>
+      </header>
+
+      <p class="mensaje-edicion aviso-informativo" role="status" aria-live="polite" hidden></p>
+
+      <form class="formulario" method="post">
+        <h2 class="titulo-formulario">Tus datos</h2>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label class="nombre-campo" for="nombre">Nombre</label>
+            <input class="entrada-texto" type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="telefono">Teléfono</label>
+            <input class="entrada-texto" type="tel" id="telefono" name="telefono" placeholder="Ej. código de área + número" autocomplete="tel" inputmode="tel" required>
+          </div>
+        </div>
+
+        <fieldset class="grupo-opciones">
+          <legend class="titulo-grupo">Tipo de donación</legend>
+          <p class="ayuda-grupo">Podés elegir más de una opción.</p>
+          <div class="lista-opciones opciones-compactas opciones-en-tres-columnas">
+            <label class="opcion" for="donacion-alimentos">
+              <input class="casilla" type="checkbox" id="donacion-alimentos" name="donacion" value="alimentos">
+              Alimentos
+            </label>
+            <label class="opcion" for="donacion-agua-potable">
+              <input class="casilla" type="checkbox" id="donacion-agua-potable" name="donacion" value="agua-potable">
+              Agua potable
+            </label>
+            <label class="opcion" for="donacion-medicamentos">
+              <input class="casilla" type="checkbox" id="donacion-medicamentos" name="donacion" value="medicamentos">
+              Medicamentos
+            </label>
+            <label class="opcion" for="donacion-ropa-y-calzado">
+              <input class="casilla" type="checkbox" id="donacion-ropa-y-calzado" name="donacion" value="ropa-y-calzado">
+              Ropa y calzado
+            </label>
+            <label class="opcion" for="donacion-higiene-y-limpieza">
+              <input class="casilla" type="checkbox" id="donacion-higiene-y-limpieza" name="donacion" value="higiene-y-limpieza">
+              Higiene y limpieza
+            </label>
+            <label class="opcion" for="donacion-otros">
+              <input class="casilla" type="checkbox" id="donacion-otros" name="donacion" value="otros">
+              Otros
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label class="nombre-campo" for="cantidad">Cantidad</label>
+            <input class="entrada-texto" type="number" id="cantidad" name="cantidad" placeholder="Ej. 10" min="1" inputmode="numeric" required>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="unidad">Unidad de medida</label>
+            <select class="lista-desplegable" id="unidad" name="unidad" data-lista="unidades" required>
+              <option value="">Seleccioná una unidad</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="nombre-campo" for="descripcion">Descripción</label>
+          <textarea class="area-texto" id="descripcion" name="descripcion" rows="3" placeholder="Describí lo que podés donar"></textarea>
+        </div>
+
+        <fieldset class="grupo-opciones">
+          <legend class="titulo-grupo">¿Podés llevar la donación?</legend>
+          <div class="lista-opciones opciones-en-dos-columnas">
+            <label class="opcion" for="entrega-la-llevo">
+              <input class="boton-radio" type="radio" id="entrega-la-llevo" name="entrega" value="la-llevo" required>
+              Sí, la puedo llevar
+            </label>
+            <label class="opcion" for="entrega-sin-movilidad">
+              <input class="boton-radio" type="radio" id="entrega-sin-movilidad" name="entrega" value="retiro-a-domicilio" required>
+              No tengo móvil, necesito que la retiren
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="campos-retiro">
+          <div class="fila-campos">
+            <selector-barrios id="barrio-retiro" nombre="barrio-retiro" titulo="Barrio donde se retira" aviso-otro="Escribí el nombre del barrio en “Dirección”." obligatorio></selector-barrios>
+            <div class="campo">
+              <label class="nombre-campo" for="direccion-retiro">Dirección</label>
+              <input class="entrada-texto" type="text" id="direccion-retiro" name="direccion-retiro" placeholder="Calle y número, o una referencia" autocomplete="street-address" minlength="3" maxlength="200">
+            </div>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="detalle-retiro">Más detalles de la donación</label>
+            <textarea class="area-texto" id="detalle-retiro" name="detalle-retiro" rows="3" maxlength="1000" placeholder="Ej. tamaño, peso, estado, si entra en un auto o hace falta ayuda para cargarla"></textarea>
+          </div>
+          <p class="texto-secundario">Tu dirección no se publica: solo la ve la coordinación.</p>
+        </div>
+
+        <div class="campo">
+          <label class="nombre-campo" for="disponibilidad">Disponibilidad</label>
+          <input class="entrada-texto" type="text" id="disponibilidad" name="disponibilidad" placeholder="Días y horarios" required>
+        </div>
+
+        <p class="mensaje-formulario" role="status" aria-live="polite" hidden></p>
+        <button class="boton boton-donar" type="submit">Guardar cambios</button>
+      </form>
+    </div>
+  </main>
+
+</body>
+</html>

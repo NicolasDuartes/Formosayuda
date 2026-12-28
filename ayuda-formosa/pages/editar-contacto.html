@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar mi contacto | Ayuda Formosa</title>
+  <meta name="description" content="Modificá los datos de tu tarjeta de contacto.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-pagina="editarContacto">
+  <encabezado-sitio></encabezado-sitio>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenedor-formulario contenido-pagina">
+      <volver-inicio></volver-inicio>
+
+      <header class="presentacion-pagina presentacion-ayudar">
+        <p class="presentacion-antetitulo">03 / SUMATE A LA RED</p>
+        <h1 class="presentacion-titulo">Editar mi contacto</h1>
+        <p class="presentacion-texto">Actualizá tus datos para que quienes necesitan ayuda te encuentren correctamente.</p>
+      </header>
+
+      <p class="mensaje-edicion aviso-informativo" role="status" aria-live="polite" hidden></p>
+
+      <form class="formulario" method="post">
+        <h2 class="titulo-formulario">Tu contacto</h2>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label class="nombre-campo" for="nombre">Nombre de la persona, veterinaria u organización</label>
+            <input class="entrada-texto" type="text" id="nombre" name="nombre" placeholder="Nombre o razón social" required>
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="whatsapp">WhatsApp</label>
+            <input class="entrada-texto" type="tel" id="whatsapp" name="whatsapp" placeholder="Código de área y número" autocomplete="tel" inputmode="tel" required>
+          </div>
+        </div>
+
+        <fieldset class="grupo-opciones">
+          <legend class="titulo-grupo">¿Cómo podés ayudar?</legend>
+          <p class="ayuda-grupo">Podés elegir todas las categorías que correspondan.</p>
+          <div class="lista-opciones opciones-en-dos-columnas">
+            <label class="opcion" for="ayuda-veterinaria">
+              <input class="casilla" type="checkbox" id="ayuda-veterinaria" name="ayuda" value="veterinaria">
+              Veterinaria
+            </label>
+            <label class="opcion" for="ayuda-rescate-animales">
+              <input class="casilla" type="checkbox" id="ayuda-rescate-animales" name="ayuda" value="rescate-y-traslado-de-animales">
+              Rescate y traslado de animales
+            </label>
+            <label class="opcion" for="ayuda-traslado-donaciones">
+              <input class="casilla" type="checkbox" id="ayuda-traslado-donaciones" name="ayuda" value="traslado-de-donaciones">
+              Traslado de donaciones
+            </label>
+            <label class="opcion" for="ayuda-traslado-personas">
+              <input class="casilla" type="checkbox" id="ayuda-traslado-personas" name="ayuda" value="traslado-de-personas">
+              Traslado de personas
+            </label>
+            <label class="opcion" for="ayuda-fletes">
+              <input class="casilla" type="checkbox" id="ayuda-fletes" name="ayuda" value="fletes">
+              Fletes (muebles, electrodomésticos, etc.)
+            </label>
+            <label class="opcion" for="ayuda-alojamiento">
+              <input class="casilla" type="checkbox" id="ayuda-alojamiento" name="ayuda" value="alojamiento">
+              Alojamiento
+            </label>
+            <label class="opcion" for="ayuda-alimentos-agua">
+              <input class="casilla" type="checkbox" id="ayuda-alimentos-agua" name="ayuda" value="alimentos-y-agua">
+              Alimentos y agua
+            </label>
+            <label class="opcion" for="ayuda-salud">
+              <input class="casilla" type="checkbox" id="ayuda-salud" name="ayuda" value="salud">
+              Salud
+            </label>
+            <label class="opcion opcion-ancho-completo" for="ayuda-otros">
+              <input class="casilla" type="checkbox" id="ayuda-otros" name="ayuda" value="otros">
+              Otros
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo-opciones">
+          <legend class="titulo-grupo">Modalidad</legend>
+          <div class="lista-opciones opciones-en-tres-columnas">
+            <label class="opcion" for="modalidad-a-domicilio">
+              <input class="boton-radio" type="radio" id="modalidad-a-domicilio" name="modalidad" value="a-domicilio" required>
+              A domicilio
+            </label>
+            <label class="opcion" for="modalidad-lugar-fijo">
+              <input class="boton-radio" type="radio" id="modalidad-lugar-fijo" name="modalidad" value="en-un-lugar-fijo" required>
+              En un lugar fijo
+            </label>
+            <label class="opcion" for="modalidad-ambas">
+              <input class="boton-radio" type="radio" id="modalidad-ambas" name="modalidad" value="ambas" required>
+              Ambas
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="fila-campos campos-lugar-fijo">
+          <div class="campo">
+            <label class="nombre-campo" for="nombre-lugar">Nombre del lugar</label>
+            <input class="entrada-texto" type="text" id="nombre-lugar" name="nombre-lugar" placeholder="Ej. nombre del local">
+          </div>
+          <div class="campo">
+            <label class="nombre-campo" for="direccion-lugar">Dirección</label>
+            <input class="entrada-texto" type="text" id="direccion-lugar" name="direccion-lugar" placeholder="Calle y número">
+          </div>
+        </div>
+
+        <div class="campo-medio-traslado">
+          <fieldset class="grupo-opciones">
+            <legend class="titulo-grupo">Medios de traslado</legend>
+            <p class="ayuda-grupo">Podés elegir más de un medio.</p>
+            <div class="lista-opciones opciones-en-tres-columnas">
+              <label class="opcion" for="medio-lancha">
+                <input class="casilla" type="checkbox" id="medio-lancha" name="medios-traslado" value="lancha">
+                Lancha
+              </label>
+              <label class="opcion" for="medio-bote-a-remo">
+                <input class="casilla" type="checkbox" id="medio-bote-a-remo" name="medios-traslado" value="bote-a-remo">
+                Bote a remo
+              </label>
+              <label class="opcion" for="medio-auto">
+                <input class="casilla" type="checkbox" id="medio-auto" name="medios-traslado" value="auto">
+                Auto
+              </label>
+              <label class="opcion" for="medio-camioneta">
+                <input class="casilla" type="checkbox" id="medio-camioneta" name="medios-traslado" value="camioneta">
+                Camioneta
+              </label>
+              <label class="opcion" for="medio-camion">
+                <input class="casilla" type="checkbox" id="medio-camion" name="medios-traslado" value="camion">
+                Camión
+              </label>
+              <label class="opcion" for="medio-otro">
+                <input class="casilla" type="checkbox" id="medio-otro" name="medios-traslado" value="otro">
+                Otro
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="campo campo-matricula">
+          <label class="nombre-campo" for="matricula">Matrícula</label>
+          <input class="entrada-texto" type="text" id="matricula" name="matricula" placeholder="Número de matrícula">
+        </div>
+
+        <div class="fila-campos">
+          <selector-barrios id="barrios" nombre="barrios" titulo="Barrios que cubrís" multiple obligatorio></selector-barrios>
+          <div class="campo">
+            <label class="nombre-campo" for="disponibilidad">Disponibilidad</label>
+            <input class="entrada-texto" type="text" id="disponibilidad" name="disponibilidad" placeholder="Días y horarios" required>
+          </div>
+        </div>
+
+        <p class="mensaje-formulario" role="status" aria-live="polite" hidden></p>
+        <button class="boton boton-principal boton-ancho-completo" type="submit">Guardar cambios <span class="icono icono-flecha" aria-hidden="true"></span></button>
+      </form>
+
+      <a class="boton boton-secundario" id="enlace-borrar" href="borrar-contacto.html">Borrar mi tarjeta</a>
+    </div>
+  </main>
+
+</body>
+</html>

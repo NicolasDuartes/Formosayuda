@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Donación registrada | Ayuda Formosa</title>
   <meta name="description" content="Gracias por ofrecer una donación. Un coordinador podrá comunicarse con vos para organizar la entrega.">
+  <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="../estilos/principal.css">
   <script src="../componentes/componentes.js"></script>
+  <script type="module" src="../js/app.js"></script>
 </head>
-<body>
+<body data-pagina="donacionRegistrada">
   <encabezado-sitio></encabezado-sitio>
 
   <main class="contenido-principal pagina-confirmacion" id="contenido">
@@ -20,6 +22,10 @@
         <div class="referencia-confirmacion">
           <p class="referencia-nombre">ESTADO</p>
           <p class="referencia-valor">Recibida</p>
+        </div>
+        <div class="datos-edicion" hidden>
+          <p class="texto-secundario">Guardá este enlace privado por si querés modificar tu donación antes de que la coordinación la prepare. No lo compartas.</p>
+          <a class="boton boton-secundario" id="enlace-editar" href="editar-donacion.html">Editar mi donación</a>
         </div>
         <a class="boton boton-principal" href="../index.html">Volver al inicio</a>
       </div>
