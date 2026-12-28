@@ -119,7 +119,7 @@ const paginas = {
   },
   // Centros: lista de puntos de ayuda con enlace al mapa
   async centros() {
-    const filas = await pedir(db.from('centros').select('*'));
+    const filas = await pedir(db.from('centros').select('*').eq('visible', true));
     $('.lista-centros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-centro"><div>
       <h2 class="tarjeta-centro-nombre">${esc(c.nombre)}</h2><p class="tarjeta-centro-tipo">${esc(c.tipo)}</p>
       <div class="tarjeta-centro-datos"><p>${esc(c.direccion)}</p><p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p class="fecha-actualizacion">Actualizado: ${esc(c.actualizado_el)}</p></div></div>
@@ -466,6 +466,36 @@ const paginas = {
       <div class="registro-datos"><p>${d.cantidad} ${legible(d.unidad)}</p><p>${esc(d.descripcion)}</p><p>${dondeSeRetira(d)}</p>${d.detalle_retiro ? `<p>Detalles: ${esc(d.detalle_retiro)}</p>` : ''}<p>${esc(d.disponibilidad)}</p></div>
       <div class="grupo-acciones">${enlaceWa(d.telefono)}${d.estado === 'pendiente' ? boton('Marcar disponible', 'disponible', d.id) : ''}</div></li>`).join('');
     acciones({ disponible: (id) => pedir(db.from('donaciones').update({ estado: 'disponible' }).eq('id', id)) });
+  },
+  // Alta pública de centros, sin iniciar sesión
+  agregarCentro() {
+    alEnviar(async (d) => {
+      const fila = { localidad: LOCALIDAD };
+      for (const c of ['nombre', 'tipo', 'direccion', 'horario', 'recibe']) fila[c] = d.get(c).trim();
+      if (!fila.nombre || !fila.tipo || !fila.direccion) throw new Error('Completá nombre, tipo y dirección.');
+      await pedir(db.from('centros').insert(fila));
+      location.href = 'centros.html';
+    });
+  },
+  // Panel de centros: carga nuevos puntos y permite ocultarlos o mostrarlos
+  async panelCentros() {
+    alEnviar(async (d) => {
+      const fila = { localidad: LOCALIDAD };
+      for (const c of ['nombre', 'tipo', 'direccion', 'horario', 'recibe']) fila[c] = d.get(c).trim();
+      if (!fila.nombre || !fila.tipo || !fila.direccion) throw new Error('Completá nombre, tipo y dirección.');
+      await pedir(db.from('centros').insert(fila));
+      location.reload();
+    });
+    // El .select() permite detectar si la base no cambió ninguna fila
+    const poner = async (id, visible) => {
+      const cambiadas = await pedir(db.from('centros').update({ visible }).eq('id', id).select('id'));
+      if (!cambiadas.length) throw new Error('No se pudo cambiar el centro: revisá los permisos.');
+    };
+    acciones({ ocultar: (id) => poner(id, false), mostrar: (id) => poner(id, true) });
+    const filas = await pedir(db.from('centros').select('*').order('id', { ascending: false }));
+    $('.lista-registros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${esc(c.tipo)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>
+      <div class="registro-datos"><p>${esc(c.direccion)}</p><p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p>${c.visible ? 'Visible en la web' : 'Oculto'}</p></div>
+      <div class="grupo-acciones">${c.visible ? boton('Ocultar', 'ocultar', c.id) : boton('Mostrar', 'mostrar', c.id)}</div></li>`).join('') || '<li class="tarjeta">Todavía no hay centros cargados.</li>';
   },
   // Asignaciones: elige donación y vehículo para una necesidad
   async asignar() {

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agregar centro | Ayuda Formosa</title>
+  <meta name="description" content="Dónde recibir ayuda y acercar donaciones en Formosa.">
+  <link rel="stylesheet" href="../estilos/principal.css">
+  <script src="../componentes/componentes.js"></script>
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-pagina="agregarCentro">
+  <encabezado-sitio></encabezado-sitio>
+
+  <main class="contenido-principal" id="contenido">
+    <div class="contenedor contenedor-formulario contenido-pagina">
+      <a class="enlace-volver" href="centros.html"><span class="icono icono-volver" aria-hidden="true"></span> Volver a centros</a>
+
+      <header class="presentacion-pagina">
+        <h1 class="presentacion-titulo">Agregar centro</h1>
+        <p class="presentacion-texto">Se publica apenas lo guardás. Revisá bien la dirección antes de enviarlo.</p>
+      </header>
+
+    <form class="formulario" method="post">
+      <h2 class="titulo-formulario">Nuevo centro</h2>
+      <div class="fila-campos">
+        <div class="campo">
+          <label class="nombre-campo" for="nombre">Nombre</label>
+          <input class="entrada-texto" type="text" id="nombre" name="nombre" placeholder="Ej. Escuela N.º 1" maxlength="120" required>
+        </div>
+        <div class="campo">
+          <label class="nombre-campo" for="tipo">Tipo</label>
+          <input class="entrada-texto" type="text" id="tipo" name="tipo" placeholder="Ej. Centro de evacuación" maxlength="80" required>
+        </div>
+        <div class="campo">
+          <label class="nombre-campo" for="direccion">Dirección</label>
+          <input class="entrada-texto" type="text" id="direccion" name="direccion" placeholder="Calle y número" maxlength="200" required>
+        </div>
+        <div class="campo">
+          <label class="nombre-campo" for="horario">Horario</label>
+          <input class="entrada-texto" type="text" id="horario" name="horario" placeholder="Ej. todos los días de 8 a 20" maxlength="120" required>
+        </div>
+      </div>
+      <div class="campo">
+        <label class="nombre-campo" for="recibe">Qué recibe</label>
+        <textarea class="area-texto" id="recibe" name="recibe" rows="3" maxlength="300" placeholder="Ej. agua, alimentos, colchones" required></textarea>
+      </div>
+      <p class="mensaje-formulario" role="status" aria-live="polite" hidden></p>
+      <button class="boton boton-principal" type="submit">Guardar centro</button>
+    </form>
+
+    </div>
+  </main>
+
+</body>
+</html>
