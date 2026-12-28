@@ -7,7 +7,7 @@ create function public.obtener_contacto(p_codigo uuid)
 returns table (
   nombre text, whatsapp text, categorias text[], modalidad text,
   barrios text[], nombre_lugar text, direccion_lugar text,
-  medio_traslado text, matricula text, disponibilidad text
+  medio_traslado text[], matricula text, disponibilidad text
 )
 language sql stable security definer set search_path = '' as $$
   select nombre, whatsapp, categorias, modalidad, barrios, nombre_lugar,
@@ -20,7 +20,7 @@ $$;
 create function public.editar_contacto(
   p_codigo uuid, p_nombre text, p_whatsapp text, p_categorias text[],
   p_modalidad text, p_barrios text[], p_nombre_lugar text,
-  p_direccion_lugar text, p_medio_traslado text, p_matricula text,
+  p_direccion_lugar text, p_medio_traslado text[], p_matricula text,
   p_disponibilidad text
 ) returns boolean
 language plpgsql security definer set search_path = '' as $$

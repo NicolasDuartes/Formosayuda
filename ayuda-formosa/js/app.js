@@ -139,7 +139,7 @@ const paginas = {
     const filas = await pedir(db.from('contactos').select('id,nombre,whatsapp,categorias,modalidad,barrios,direccion_lugar,medio_traslado').eq('estado', 'publicado'));
     const mias = misTarjetas();
     filtrar('.lista-contactos', filas, (c) => `<li class="tarjeta tarjeta-contacto">${pildoras(c.categorias)}
-      <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medio_traslado ? `<p>Medio de traslado: ${legible(c.medio_traslado)}</p>` : ''}</div>
+      <h2 class="tarjeta-contacto-nombre">${esc(c.nombre)}</h2><div class="tarjeta-contacto-datos"><p>Modalidad: ${legible(c.modalidad)}</p><p>Barrios: ${legible(c.barrios)}</p>${c.direccion_lugar ? `<p>Dirección: ${esc(c.direccion_lugar)}</p>` : ''}${c.medio_traslado ? `<p>Medios de traslado: ${legible(c.medio_traslado)}</p>` : ''}</div>
       <div class="grupo-botones">${enlaceWa(c.whatsapp)}${mias[c.id] ? `<a class="boton boton-secundario" href="editar-contacto.html#${mias[c.id]}">Editar mi tarjeta</a>${boton('Borrar mi tarjeta', 'borrar', c.id)}` : ''}</div></li>`,
       { 'filtro-categoria': 'categorias', 'filtro-barrio': 'barrios' });
     acciones({ borrar: (id) => confirm('¿Borrar tu tarjeta? No se puede deshacer.') && borrarTarjeta(mias[id]) });
@@ -207,7 +207,7 @@ const paginas = {
       for (const c of ['nombre', 'whatsapp', 'modalidad', 'matricula', 'disponibilidad']) fila[c] = d.get(c);
       fila.nombre_lugar = d.get('nombre-lugar');
       fila.direccion_lugar = d.get('direccion-lugar');
-      fila.medio_traslado = d.get('medio-traslado') || null;
+      fila.medio_traslado = d.getAll('medio-traslado').length ? d.getAll('medio-traslado') : null;
       fila.codigo_borrado = crypto.randomUUID?.() ?? null;
       const [{ id }] = await pedir(db.from('contactos').insert(fila).select('id'));
       if (fila.codigo_borrado) {
@@ -263,7 +263,7 @@ const paginas = {
     $('#nombre').value = c.nombre ?? '';
     $('#whatsapp').value = c.whatsapp ?? '';
     marcar('ayuda', c.categorias);
-    $('#medio-traslado').value = c.medio_traslado ?? '';
+    marcar('medio-traslado', c.medio_traslado ?? []);
     const modalidad = document.querySelector(`input[name="modalidad"][value="${c.modalidad}"]`);
     if (modalidad) modalidad.checked = true;
     $('#nombre-lugar').value = c.nombre_lugar ?? '';
@@ -274,11 +274,12 @@ const paginas = {
     $('#enlace-borrar').href = `borrar-contacto.html#${codigo}`;
 
     alEnviar(async (d) => {
+      const medios = d.getAll('medio-traslado');
       const ok = await pedir(db.rpc('editar_contacto', {
         p_codigo: codigo, p_nombre: d.get('nombre'), p_whatsapp: d.get('whatsapp'),
         p_categorias: marcadas(d, 'ayuda'), p_modalidad: d.get('modalidad'),
         p_barrios: marcadas(d, 'barrios'), p_nombre_lugar: d.get('nombre-lugar'),
-        p_direccion_lugar: d.get('direccion-lugar'), p_medio_traslado: d.get('medio-traslado') || null,
+        p_direccion_lugar: d.get('direccion-lugar'), p_medio_traslado: medios.length ? medios : null,
         p_matricula: d.get('matricula'), p_disponibilidad: d.get('disponibilidad')
       }));
       if (!ok) throw new Error('El enlace dejó de ser válido.');
