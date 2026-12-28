@@ -9,6 +9,7 @@
      <menu-panel>            Navegación del panel de coordinación
      <selector-barrios>      Lista de barrios con buscador
                              multiple: permite elegir varios
+     <mostrar-telefono>      Pregunta si el teléfono se publica en Necesidades
 
    Listas desplegables
      <select data-lista="unidades"> se completa con LISTAS.unidades
@@ -40,6 +41,7 @@ const MENU_PANEL = [
   { nombre: "Donaciones", pagina: "pages/panel-donaciones.html", icono: "caja" },
   { nombre: "Asignaciones", pagina: "pages/panel-asignaciones.html", icono: "asignacion" },
   { nombre: "Contactos", pagina: "pages/panel-contactos.html", icono: "persona" },
+  { nombre: "Centros", pagina: "pages/panel-centros.html", icono: "casa" },
 ];
 
 
@@ -412,11 +414,43 @@ function completarListas() {
 
 /* ---------- Registro ---------- */
 
+/* ---------- Elegir si el teléfono se publica ---------- */
+
+// Se usa al pedir ayuda y al modificar el pedido. No viene nada marcado: la persona tiene que elegir
+class MostrarTelefono extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = `
+      <fieldset class="elegir-telefono">
+        <legend class="elegir-telefono-titulo">¿Querés que te llamen para ayudarte?</legend>
+
+        <label class="opcion opcion-telefono opcion-telefono-si" for="mostrar-telefono-si">
+          <input class="boton-radio" type="radio" id="mostrar-telefono-si" name="mostrar-telefono" value="si" required>
+          <span>
+            <strong class="opcion-telefono-respuesta">SÍ, mostrar mi teléfono</strong>
+            Todos los que entren a la página van a ver tu número. Te pueden llamar o escribir por WhatsApp.
+          </span>
+        </label>
+
+        <label class="opcion opcion-telefono" for="mostrar-telefono-no">
+          <input class="boton-radio" type="radio" id="mostrar-telefono-no" name="mostrar-telefono" value="no" required>
+          <span>
+            <strong class="opcion-telefono-respuesta">NO, no mostrar mi teléfono</strong>
+            Tu número lo ve solo el equipo de esta página.
+          </span>
+        </label>
+
+        <p class="cuidado-telefono">${icono("alerta")} <span><strong>Cuidado:</strong> la ayuda es gratis. No mandes plata y no le des claves ni códigos a nadie.</span></p>
+      </fieldset>`;
+  }
+}
+
+
 // Registra los Web Components del sitio
 customElements.define("encabezado-sitio", EncabezadoSitio);
 customElements.define("volver-inicio", VolverInicio);
 customElements.define("menu-panel", MenuPanel);
 customElements.define("selector-barrios", SelectorBarrios);
+customElements.define("mostrar-telefono", MostrarTelefono);
 
 // Completa los selectores de listas cuando el DOM está listo
 document.addEventListener("DOMContentLoaded", completarListas);

@@ -36,6 +36,8 @@ const MOTIVOS = { 'numero-equivocado': 'número equivocado', estafa: 'posible es
 const reportes = (c) => c.reportes?.length ? `<p class="reportes-contacto">Reportes (${c.reportes.length}): ${c.reportes.map((r) => esc(MOTIVOS[r.motivo] + (r.detalle ? ` (${r.detalle})` : ''))).join('; ')}</p>` : '';
 // Botón genérico que dispara una acción por data-accion
 const boton = (texto, accion, id) => `<button class="boton boton-secundario" type="button" data-accion="${accion}" data-id="${id}">${texto}</button>`;
+// Un centro puede tener teléfono fijo: con el 0 adelante funciona para fijos y celulares
+const llamarCentro = (t) => t ? `<a class="boton boton-secundario" href="${sinPrefijos(t).length === 10 ? `tel:0${sinPrefijos(t)}` : `tel:${String(t).replace(/[^\d+]/g, '')}`}">Llamar</a>` : '';
 // Botones para escribirle por WhatsApp o llamar a la persona
 const enlacesContacto = (t) => `<a class="boton boton-secundario" href="${wa(t)}" target="_blank" rel="noopener">WhatsApp</a><a class="boton boton-secundario" href="${llamada(t)}">Llamar</a>`;
 
@@ -46,6 +48,8 @@ const guardarMisTarjetas = (tarjetas) => { try { localStorage.setItem('misTarjet
 // Códigos de los centros agregados desde este dispositivo: { id: codigo }
 const misCentros = () => { try { return JSON.parse(localStorage.getItem('misCentros')) ?? {}; } catch { return {}; } };
 const guardarMisCentros = (centros) => { try { localStorage.setItem('misCentros', JSON.stringify(centros)); } catch { /* Sin almacenamiento, queda el enlace para editar */ } };
+// Datos que se cargan y editan de cada centro
+const CAMPOS_CENTRO = ['nombre', 'tipo', 'direccion', 'telefono', 'horario', 'recibe'];
 // Los códigos privados son UUID y viajan después de # en el enlace
 const esCodigo = (codigo) => /^[0-9a-f-]{36}$/i.test(codigo);
 // Borra una tarjeta por su código y quita el registro local
@@ -109,7 +113,7 @@ function acciones(mapa) {
 }
 
 // Trae las necesidades publicadas ordenadas de más nuevas a más viejas
-const publicas = () => pedir(db.from('necesidades').select('id,categoria,localidad,barrio,prioridad,resumen,estado,creado_el').eq('publicada', true).in('estado', ['pendiente', 'en-revision', 'asignado', 'en-camino']).order('creado_el', { ascending: false }));
+const publicas = () => pedir(db.from('necesidades').select('id,categoria,localidad,barrio,prioridad,resumen,estado,creado_el,telefono_publico').eq('publicada', true).in('estado', ['pendiente', 'en-revision', 'asignado', 'en-camino']).order('creado_el', { ascending: false }));
 
 // Enrutador por data-pagina: cada método inicializa una página
 const paginas = {
@@ -122,17 +126,20 @@ const paginas = {
     filtrar('.lista-necesidades', filas, (n) => `<li class="tarjeta tarjeta-necesidad">
       <h3 class="tarjeta-necesidad-titulo">${legible(n.categoria)}</h3><p class="tarjeta-necesidad-lugar">${lugar(n)}</p>
       ${chip('prioridad', n.prioridad)}${n.resumen ? `<p>${esc(n.resumen)}</p>` : ''}<p class="tarjeta-necesidad-estado">${chip('estado', n.estado)}</p>
-      ${puedoAyudar(n)}</li>`,
+      <div class="grupo-botones">${n.telefono_publico ? enlacesContacto(n.telefono_publico) : ''}${puedoAyudar(n)}</div></li>`,
       { 'filtro-barrio': 'barrio', 'filtro-categoria': 'categoria', 'filtro-prioridad': 'prioridad' });
   },
   // Centros: lista de puntos de ayuda con enlace al mapa
   async centros() {
-    const filas = await pedir(db.from('centros').select('id,nombre,tipo,direccion,horario,recibe,actualizado_el').eq('visible', true));
-    const mios = misCentros();
+    // La coordinación puede editar cualquiera. El resto, solo los que agregó desde este dispositivo
+    const { session } = (await db.auth.getSession()).data;
+    const coordina = session && await pedir(db.rpc('es_coordinador')).catch(() => false);
+    const filas = await pedir(db.from('centros').select(`id,nombre,tipo,direccion,telefono,horario,recibe,actualizado_el${coordina ? ',codigo_edicion' : ''}`).eq('visible', true));
+    const mios = coordina ? Object.fromEntries(filas.map((c) => [c.id, c.codigo_edicion])) : misCentros();
     $('.lista-centros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-centro"><div>
       <h2 class="tarjeta-centro-nombre">${esc(c.nombre)}</h2><p class="tarjeta-centro-tipo">${esc(c.tipo)}</p>
-      <div class="tarjeta-centro-datos"><p>${esc(c.direccion)}</p><p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p class="fecha-actualizacion">Actualizado: ${esc(c.actualizado_el)}</p></div></div>
-      <div class="grupo-botones"><a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a>${mios[c.id] ? `<a class="boton boton-secundario" href="editar-centro.html#${mios[c.id]}">Editar o borrar</a>` : ''}</div></li>`).join('') || '<li class="tarjeta mensaje-sin-resultados"><h2 class="titulo-sin-resultados">Todavía no hay centros cargados</h2><p class="texto-secundario">Mientras tanto, podés buscar ayuda directa en Contactos o revisar las necesidades publicadas.</p><div class="lista-accesos"><a class="boton boton-secundario" href="contactos.html">Ver contactos</a><a class="boton boton-secundario" href="necesidades.html">Ver necesidades</a></div></li>';
+      <div class="tarjeta-centro-datos"><p>${esc(c.direccion)}</p>${c.telefono ? `<p>Teléfono: ${esc(c.telefono)}</p>` : ''}<p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p class="fecha-actualizacion">Actualizado: ${esc(c.actualizado_el)}</p></div></div>
+      <div class="grupo-botones"><a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion + ', Formosa, Argentina')}">Ver en el mapa</a>${llamarCentro(c.telefono)}${mios[c.id] ? `<a class="boton boton-secundario" href="editar-centro.html#${mios[c.id]}">Editar o borrar</a>` : ''}</div></li>`).join('') || '<li class="tarjeta mensaje-sin-resultados"><h2 class="titulo-sin-resultados">Todavía no hay centros cargados</h2><p class="texto-secundario">Mientras tanto, podés buscar ayuda directa en Contactos o revisar las necesidades publicadas.</p><div class="lista-accesos"><a class="boton boton-secundario" href="contactos.html">Ver contactos</a><a class="boton boton-secundario" href="necesidades.html">Ver necesidades</a></div></li>';
   },
   // Contactos: lista con medios de traslado y enlaces privados de edición y borrado
   async contactos() {
@@ -161,13 +168,18 @@ const paginas = {
       const numero = await pedir(db.rpc('crear_pedido', {
         p_nombre: d.get('nombre'), p_telefono: d.get('telefono'), p_localidad: LOCALIDAD, p_barrio: d.get('barrio'),
         p_categorias: marcadas(d, 'necesidad'), p_personas: Number(d.get('cantidad-personas')), p_urgencia: slug(d.get('urgencia')),
-        p_descripcion: d.get('descripcion'), p_referencia: d.get('referencia') }));
+        p_descripcion: d.get('descripcion'), p_referencia: d.get('referencia'), p_mostrar_telefono: d.get('mostrar-telefono') === 'si' }));
       sessionStorage.setItem('numeroPedido', numero);
+      sessionStorage.setItem('telefonoPublico', d.get('mostrar-telefono'));
       location.href = 'solicitud-recibida.html';
     });
   },
-  // Solicitud recibida: muestra el número de referencia
-  recibida() { $('.referencia-valor').textContent = sessionStorage.getItem('numeroPedido') ?? '—'; },
+  // Solicitud recibida: muestra el número de referencia y si el teléfono quedó público
+  recibida() {
+    $('.referencia-valor').textContent = sessionStorage.getItem('numeroPedido') ?? '—';
+    const publico = sessionStorage.getItem('telefonoPublico') === 'si';
+    $('.aviso-telefono').textContent = publico ? ', con tu teléfono para que te llamen. Si querés sacarlo, tocá “Modificar mi solicitud”' : ', sin tu teléfono';
+  },
   // Consultar pedido: valida número y teléfono y guarda el estado
   consultar() {
     const numero = sessionStorage.getItem('numeroPedido');
@@ -363,6 +375,7 @@ const paginas = {
         $('#urgencia').value = p.urgencia ?? 'media';
         $('#descripcion').value = p.descripcion ?? '';
         $('#referencia').value = p.referencia ?? '';
+        $(p.mostrar_telefono ? '#mostrar-telefono-si' : '#mostrar-telefono-no').checked = true;
         autorizar.hidden = true;
         editar.hidden = false;
       } finally { b.disabled = false; }
@@ -380,7 +393,7 @@ const paginas = {
           p_nombre: f.get('nombre'), p_barrio: $('#barrio').value,
           p_personas: Number(f.get('cantidad-personas')), p_categorias: marcadas(f, 'necesidad'),
           p_urgencia: slug(f.get('urgencia')), p_descripcion: f.get('descripcion'),
-          p_referencia: f.get('referencia')
+          p_referencia: f.get('referencia'), p_mostrar_telefono: f.get('mostrar-telefono') === 'si'
         }));
         if (!ok) throw new Error('El pedido ya no se puede modificar.');
         location.href = 'estado-pedido.html';
@@ -480,7 +493,7 @@ const paginas = {
   agregarCentro() {
     alEnviar(async (d) => {
       const fila = { localidad: LOCALIDAD };
-      for (const c of ['nombre', 'tipo', 'direccion', 'horario', 'recibe']) fila[c] = d.get(c).trim();
+      for (const c of CAMPOS_CENTRO) fila[c] = d.get(c).trim() || null;
       if (!fila.nombre || !fila.tipo || !fila.direccion) throw new Error('Completá nombre, tipo y dirección.');
       fila.codigo_edicion = crypto.randomUUID?.();
       const [{ id }] = await pedir(db.from('centros').insert(fila).select('id'));
@@ -507,7 +520,6 @@ const paginas = {
   // Editar centro: precarga los datos y permite guardarlos o borrar el centro
   async editarCentro() {
     const codigo = location.hash.slice(1);
-    const campos = ['nombre', 'tipo', 'direccion', 'horario', 'recibe'];
     // Oculta el formulario y muestra el motivo
     const cerrar = (texto) => {
       $('main form').hidden = true;
@@ -517,11 +529,11 @@ const paginas = {
     if (!esCodigo(codigo)) return cerrar('El enlace está incompleto. Abrí el que te dimos al agregar el centro.');
     const [c] = await pedir(db.rpc('obtener_centro', { p_codigo: codigo }));
     if (!c) return cerrar('El enlace no es válido o este centro ya no se puede modificar.');
-    campos.forEach((campo) => { $('#' + campo).value = c[campo] ?? ''; });
+    CAMPOS_CENTRO.forEach((campo) => { $('#' + campo).value = c[campo] ?? ''; });
     $('main form').hidden = false;
 
     alEnviar(async (d) => {
-      const ok = await pedir(db.rpc('editar_centro', { p_codigo: codigo, ...Object.fromEntries(campos.map((campo) => ['p_' + campo, d.get(campo)])) }));
+      const ok = await pedir(db.rpc('editar_centro', { p_codigo: codigo, ...Object.fromEntries(CAMPOS_CENTRO.map((campo) => ['p_' + campo, d.get(campo)])) }));
       if (!ok) throw new Error('El enlace dejó de ser válido.');
       location.href = 'centros.html';
     });
@@ -539,7 +551,7 @@ const paginas = {
   async panelCentros() {
     alEnviar(async (d) => {
       const fila = { localidad: LOCALIDAD };
-      for (const c of ['nombre', 'tipo', 'direccion', 'horario', 'recibe']) fila[c] = d.get(c).trim();
+      for (const c of CAMPOS_CENTRO) fila[c] = d.get(c).trim() || null;
       if (!fila.nombre || !fila.tipo || !fila.direccion) throw new Error('Completá nombre, tipo y dirección.');
       await pedir(db.from('centros').insert(fila));
       location.reload();
@@ -552,8 +564,8 @@ const paginas = {
     acciones({ ocultar: (id) => poner(id, false), mostrar: (id) => poner(id, true) });
     const filas = await pedir(db.from('centros').select('*').order('id', { ascending: false }));
     $('.lista-registros').innerHTML = filas.map((c) => `<li class="tarjeta tarjeta-registro"><p class="registro-categoria">${esc(c.tipo)}</p><h2 class="registro-titulo">${esc(c.nombre)}</h2>
-      <div class="registro-datos"><p>${esc(c.direccion)}</p><p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p>${c.visible ? 'Visible en la web' : 'Oculto'}</p></div>
-      <div class="grupo-acciones">${c.codigo_edicion ? `<a class="boton boton-secundario" href="editar-centro.html#${c.codigo_edicion}">Editar o borrar</a>` : ''}${c.visible ? boton('Ocultar', 'ocultar', c.id) : boton('Mostrar', 'mostrar', c.id)}</div></li>`).join('') || '<li class="tarjeta">Todavía no hay centros cargados.</li>';
+      <div class="registro-datos"><p>${esc(c.direccion)}</p>${c.telefono ? `<p>Teléfono: ${esc(c.telefono)}</p>` : ''}<p>Horario: ${esc(c.horario)}</p><p>Recibe: ${esc(c.recibe)}</p><p>${c.visible ? 'Visible en la web' : 'Oculto'}</p></div>
+      <div class="grupo-acciones">${llamarCentro(c.telefono)}${c.codigo_edicion ? `<a class="boton boton-secundario" href="editar-centro.html#${c.codigo_edicion}">Editar o borrar</a>` : ''}${c.visible ? boton('Ocultar', 'ocultar', c.id) : boton('Mostrar', 'mostrar', c.id)}</div></li>`).join('') || '<li class="tarjeta">Todavía no hay centros cargados.</li>';
   },
   // Asignaciones: elige donación y vehículo para una necesidad
   async asignar() {
