@@ -40,6 +40,7 @@ const MENU_PANEL = [
   { nombre: "Donaciones", pagina: "pages/panel-donaciones.html", icono: "caja" },
   { nombre: "Asignaciones", pagina: "pages/panel-asignaciones.html", icono: "asignacion" },
   { nombre: "Contactos", pagina: "pages/panel-contactos.html", icono: "persona" },
+  { nombre: "Centros", pagina: "pages/panel-centros.html", icono: "casa" },
 ];
 
 
