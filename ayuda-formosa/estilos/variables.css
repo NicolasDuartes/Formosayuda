@@ -1,59 +1,63 @@
-/* ==========================================================
-   VARIABLES
-   Colores, tipografía y medidas de todo el sitio.
-   Para cambiar el aspecto general, empezar por acá.
-   ========================================================== */
 
+ 
 @font-face {
-  font-family: "Inter";
-  src: url("../fuentes/inter.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Figtree";
+  src: url("../fuentes/figtree.woff2") format("woff2");
+  font-weight: 300 900;
   font-display: swap;
 }
-
+ 
 :root {
+  /* Paleta tomada del logo. Los nombres "azul" se conservan para no romper nada. */
+  --color-rojo-marca: #b93430;
+  --color-rojo-marca-intenso: #97282a;
+  --color-arena: #e7be82;
+  --color-arena-intensa: #dcaa63;
+  --sombra-suave: 0 1px 2px rgb(72 52 28 / .06), 0 6px 18px -8px rgb(72 52 28 / .14);
+  --sombra-alta: 0 2px 4px rgb(72 52 28 / .05), 0 24px 48px -20px rgb(72 52 28 / .28);
+ 
   /* Colores principales */
-  --color-azul-oscuro: #16324f;
-  --color-azul-principal: #2563eb;
-  --color-azul-intenso: #1d4ed8;
-  --color-verde-oscuro: #166534;
-  --color-verde-intenso: #14532d;
-  --color-azul-oscuro-intenso: #0f2438;
+  --color-azul-oscuro: #34402a;
+  --color-azul-principal: #56692f;
+  --color-azul-intenso: #435323;
+  --color-verde-oscuro: #4f6b35;
+  --color-verde-intenso: #3d5428;
+  --color-azul-oscuro-intenso: #252e1d;
   --color-blanco: #ffffff;
-
+ 
   /* Fondos */
-  --color-fondo-pagina: #f8fafc;
+  --color-fondo-pagina: #fcf9f4;
   --color-fondo-tarjeta: #ffffff;
-  --color-fondo-celeste: #eaf3ff;
-  --color-fondo-azul-suave: #eff6ff;
-  --color-fondo-gris-azulado: #eaf1f8;
-  --color-fondo-verde-suave: #eaf7ef;
-  --color-fondo-ubicacion: #dceaff;
-  --color-fondo-columnas: #edf3fa;
-
+  --color-fondo-celeste: #fbf0e2;
+  --color-fondo-azul-suave: #f2f4e8;
+  --color-fondo-gris-azulado: #f7ecd9;
+  --color-fondo-verde-suave: #eef3e4;
+  --color-fondo-ubicacion: #ffffff;
+  --color-fondo-columnas: #f4efe4;
+ 
   /* Textos */
-  --color-texto: #1e293b;
-  --color-texto-secundario: #475569;
-  --color-texto-sobre-oscuro: #e1ebf6;
-  --color-texto-sobre-oscuro-suave: #c4d7ec;
-  --color-texto-area-panel: #abc7e3;
-
+  --color-texto: #2b2a26;
+  --color-texto-secundario: #5c574e;
+  --color-texto-sobre-oscuro: #f3efe4;
+  --color-texto-sobre-oscuro-suave: #d5d9c4;
+  --color-texto-area-panel: #d5d9c4;
+ 
   /* Bordes */
-  --color-borde: #dce5ef;
-  --color-borde-campo: #c5d1df;
-  --color-borde-casilla: #94a3b8;
-
+  --color-borde: #ebe3d6;
+  --color-borde-campo: #d6ccbb;
+  --color-borde-casilla: #9a9383;
+ 
   /* Emergencias */
   --color-emergencia-fondo: #fff7e6;
   --color-emergencia-borde: #f4d7a2;
   --color-emergencia-texto: #78350f;
   --color-emergencia-texto-suave: #92400e;
   --color-emergencia-borde-boton: #e8c796;
-
+ 
   /* Panel */
-  --color-panel-enlace: #2a4b6c;
-  --color-panel-enlace-activo: #44678c;
-
+  --color-panel-enlace: #46553a;
+  --color-panel-enlace-activo: #61744a;
+ 
   /* Etiquetas de prioridad y estado */
   --color-rojo-fondo: #fee2e2;
   --color-rojo-texto: #991b1b;
@@ -66,7 +70,7 @@
   --color-verde-texto: #166534;
   --color-gris-fondo: #e8eef5;
   --color-gris-texto: #475569;
-
+ 
   /* Categorías de ayuda: fondo y texto de cada píldora */
   --color-veterinaria-fondo: #ccfbf1;
   --color-veterinaria-texto: #115e59;
@@ -84,24 +88,24 @@
   --color-alimentos-texto: #166534;
   --color-salud-fondo: #fee2e2;
   --color-salud-texto: #991b1b;
-
+ 
   /* Tipografía */
-  --fuente-principal: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
+  --fuente-principal: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+ 
   /* Medidas */
   --ancho-maximo: 1152px;
   --ancho-formulario: 840px;
   --margen-lateral: 16px;
-  --radio-boton: 9px;
-  --radio-tarjeta: 14px;
+  --radio-boton: 12px;
+  --radio-tarjeta: 20px;
 }
-
+ 
 @media (min-width: 640px) {
   :root {
     --margen-lateral: 32px;
   }
 }
-
+ 
 @media (min-width: 1100px) {
   :root {
     --margen-lateral: 64px;
