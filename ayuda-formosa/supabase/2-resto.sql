@@ -1,5 +1,6 @@
 -- Esquema de Ayuda Formosa, parte 2. Ya está aplicado en el proyecto ayuda-formosa.
 
+-- Donaciones ofrecidas por la comunidad
 create table public.donaciones (
   id bigint generated always as identity primary key,
   nombre text not null check (char_length(nombre) between 2 and 120),
@@ -16,6 +17,7 @@ create table public.donaciones (
   creado_el timestamptz not null default now()
 );
 
+-- Relación entre una necesidad, la donación y el contacto que la entrega
 create table public.asignaciones (
   id bigint generated always as identity primary key,
   necesidad_id bigint not null references public.necesidades(id) on delete cascade,
@@ -23,10 +25,12 @@ create table public.asignaciones (
   contacto_id bigint not null references public.contactos(id),
   creado_el timestamptz not null default now()
 );
+-- Índices para las consultas y relaciones de asignaciones
 create index asignaciones_necesidad_id on public.asignaciones (necesidad_id);
 create index asignaciones_donacion_id on public.asignaciones (donacion_id);
 create index asignaciones_contacto_id on public.asignaciones (contacto_id);
 
+-- Activa RLS en donaciones y asignaciones
 alter table public.donaciones enable row level security;
 alter table public.asignaciones enable row level security;
 revoke all on public.donaciones, public.asignaciones from anon, authenticated;
@@ -41,6 +45,7 @@ create policy "coordina" on public.donaciones for all to authenticated
 create policy "coordina" on public.asignaciones for all to authenticated
   using ((select public.es_coordinador())) with check ((select public.es_coordinador()));
 
+-- Marca donación y necesidad como asignadas y registra la entrega; solo coordinadores
 create function public.asignar(p_necesidad bigint, p_donacion bigint, p_contacto bigint)
 returns void language plpgsql set search_path = '' as $$
 declare v_pedido bigint;

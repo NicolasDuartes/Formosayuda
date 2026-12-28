@@ -17,12 +17,15 @@
 
 /* ---------- Datos que se usan en todo el sitio ---------- */
 
+// Números de emergencia mostrados en la franja superior con enlace tel:
 const TELEFONOS_EMERGENCIA = [
-  // Al confirmar cada número, completar "numero". Ejemplo: numero: "100"
-  { nombre: "Llamar a emergencias", numero: "" },
-  { nombre: "Llamar por evacuación", numero: "" },
+  { nombre: "Policía de la Provincia", numero: "911" },
+  { nombre: "Bomberos", numero: "100" },
+  { nombre: "SIPEC (Emergencias médicas)", numero: "107" },
+  { nombre: "Defensa Civil", numero: "103" },
 ];
 
+// Enlaces del menú público del encabezado
 const MENU_PRINCIPAL = [
   { nombre: "Inicio", pagina: "index.html" },
   { nombre: "Necesidades", pagina: "pages/necesidades.html" },
@@ -30,6 +33,7 @@ const MENU_PRINCIPAL = [
   { nombre: "Centros", pagina: "pages/centros.html" },
 ];
 
+// Enlaces de navegación del panel de coordinación
 const MENU_PANEL = [
   { nombre: "Resumen", pagina: "pages/panel-resumen.html", icono: "resumen" },
   { nombre: "Donaciones", pagina: "pages/panel-donaciones.html", icono: "caja" },
@@ -38,6 +42,7 @@ const MENU_PANEL = [
 ];
 
 
+// Catálogos compartidos de opciones: barrios, categorías, estados y medios de traslado
 const LISTAS = {
   // Barrios de Formosa capital, según el anexo del informe Hestía 2024 del Poder Judicial de Formosa
   barrios: [
@@ -65,6 +70,7 @@ const LISTAS = {
     "Villa Belgrano", "Villa del Rosario", "Villa Hermosa", "Villa Jardín", "Villa Lourdes",
     "Villa Virgen del Carmen",
   ],
+  // Categorías de necesidades de quienes piden ayuda
   necesidades: [
     "Alimentos",
     "Agua potable",
@@ -75,6 +81,7 @@ const LISTAS = {
     "Alojamiento",
     "Otros",
   ],
+  // Categorías de ayuda ofrecida por voluntarios
   ayudas: [
     "Veterinaria",
     "Rescate y traslado de animales",
@@ -86,7 +93,9 @@ const LISTAS = {
     "Salud",
     "Otros",
   ],
+  // Niveles de prioridad de una necesidad
   prioridades: ["Urgente", "Alta", "Media", "Baja"],
+  // Estados posibles de pedidos y necesidades
   estados: [
     "Pendiente",
     "En revisión",
@@ -96,7 +105,9 @@ const LISTAS = {
     "Cancelado",
     "Duplicado",
   ],
+  // Unidades de medida de las donaciones
   unidades: ["Unidades", "Kilos", "Litros", "Cajas", "Bolsas"],
+  // Medios de traslado ofrecidos por los contactos
   mediosDeTraslado: ["Lancha", "Bote a remo", "Auto", "Camioneta", "Camión", "Otro"],
 };
 
@@ -106,15 +117,18 @@ const LISTAS = {
 // Carpeta principal del sitio, para que los enlaces sirvan desde index y desde pages
 const CARPETA_PRINCIPAL = new URL("../", document.currentScript.src);
 
+// Resuelve una ruta relativa desde la carpeta principal del sitio
 function direccionDe(pagina) {
   return pagina ? new URL(pagina, CARPETA_PRINCIPAL).href : "#";
 }
 
+// Compara la ruta de una página con la actual para resaltar el enlace activo
 function esPaginaActual(pagina) {
   const limpiar = (ruta) => ruta.replace(/index\.html$/, "").replace(/\.html$/, "");
   return limpiar(new URL(direccionDe(pagina)).pathname) === limpiar(location.pathname);
 }
 
+// Devuelve el atributo aria-current cuando la página es la actual
 function marcaDeActual(pagina) {
   return esPaginaActual(pagina) ? 'aria-current="page"' : "";
 }
@@ -129,10 +143,12 @@ function convertirEnValor(texto) {
     .replace(/^-|-$/g, "");
 }
 
+// Genera un icono decorativo por nombre, oculto para lectores de pantalla
 function icono(nombre) {
   return `<span class="icono icono-${nombre}" aria-hidden="true"></span>`;
 }
 
+// Devuelve el logotipo enlazado al inicio
 function marca() {
   return `
     <a class="marca" href="${direccionDe("index.html")}">
@@ -144,6 +160,7 @@ function marca() {
     </a>`;
 }
 
+// Dibuja una tarjeta de emergencia con enlace tel: al número
 function telefonoEmergencia({ nombre, numero }) {
   return `
     <li>
@@ -157,7 +174,9 @@ function telefonoEmergencia({ nombre, numero }) {
 
 /* ---------- Encabezado del sitio ---------- */
 
+// Encabezado compartido: franja de emergencias, marca y menú principal
 class EncabezadoSitio extends HTMLElement {
+  // Renderiza la franja de emergencias y el encabezado al insertarse en el DOM
   connectedCallback() {
     const enlaces = MENU_PRINCIPAL.map(({ nombre, pagina }) => `
       <li><a class="enlace-menu" href="${direccionDe(pagina)}" ${marcaDeActual(pagina)}>${nombre}</a></li>`);
@@ -192,7 +211,9 @@ class EncabezadoSitio extends HTMLElement {
 
 /* ---------- Enlace para volver al inicio ---------- */
 
+// Enlace estandarizado para volver al inicio
 class VolverInicio extends HTMLElement {
+  // Renderiza el enlace al inicio al insertarse en el DOM
   connectedCallback() {
     this.innerHTML = `
       <a class="enlace-volver" href="${direccionDe("index.html")}">${icono("volver")} Volver al inicio</a>`;
@@ -202,7 +223,9 @@ class VolverInicio extends HTMLElement {
 
 /* ---------- Navegación del panel ---------- */
 
+// Navegación lateral del panel de coordinación
 class MenuPanel extends HTMLElement {
+  // Renderiza el menú del panel al insertarse en el DOM
   connectedCallback() {
     const enlaces = MENU_PANEL.map((enlace) => `
       <li>
@@ -229,7 +252,9 @@ class MenuPanel extends HTMLElement {
 //   obligatorio    No deja enviar el formulario sin elegir, si el selector está a la vista
 //   aviso-otro     Texto que aparece al elegir "Otro barrio"
 
+// Selector de barrios con buscador, selección única o múltiple
 class SelectorBarrios extends HTMLElement {
+  // Arma el desplegable, opciones y eventos al insertarse en el DOM
   connectedCallback() {
     const nombre = this.getAttribute("nombre");
     const titulo = this.getAttribute("titulo");
@@ -307,6 +332,16 @@ class SelectorBarrios extends HTMLElement {
     return this.querySelector(".lista-barrios :checked")?.value ?? "";
   }
 
+  // Permite precargar barrios al editar una publicación
+  set value(valores) {
+    const elegidos = [valores].flat().map(convertirEnValor).filter(Boolean);
+    this.querySelectorAll(".lista-barrios input").forEach((input) => {
+      input.checked = elegidos.includes(input.value);
+    });
+    this.mostrarElegidos();
+  }
+
+  // Filtra las opciones del desplegable según el texto buscado
   buscar() {
     const palabras = convertirEnValor(this.buscador.value).split("-").filter(Boolean);
     let encontrados = 0;
@@ -318,6 +353,7 @@ class SelectorBarrios extends HTMLElement {
     this.querySelector(".sin-barrios").hidden = encontrados > 0;
   }
 
+  // Maneja Escape, Enter y la navegación con teclado del buscador
   usarTeclado(evento) {
     if (evento.target.matches("input")) this.tocoLaLista = false;
     if (evento.key === "Escape" && this.desplegable.open) this.cerrar();
@@ -332,11 +368,13 @@ class SelectorBarrios extends HTMLElement {
     if (!this.multiple) this.cerrar();
   }
 
+  // Cierra el desplegable y devuelve el foco al botón
   cerrar() {
     this.desplegable.open = false;
     this.boton.focus();
   }
 
+  // Actualiza el resumen de barrios elegidos y los avisos
   mostrarElegidos() {
     const elegidos = [...this.querySelectorAll(".lista-barrios :checked")];
     this.querySelector(".barrios-elegidos").textContent =
@@ -346,6 +384,7 @@ class SelectorBarrios extends HTMLElement {
     aviso.hidden = this.value !== "otro-barrio" || !aviso.textContent;
   }
 
+  // Valida que se haya elegido un barrio antes de enviar el formulario
   revisar(evento) {
     const estaOculto = this.boton.getClientRects().length === 0;
     if (estaOculto || this.querySelector(".lista-barrios :checked")) return;
@@ -360,6 +399,7 @@ class SelectorBarrios extends HTMLElement {
 
 /* ---------- Listas desplegables ---------- */
 
+// Completa los <select data-lista> con los valores de LISTAS
 function completarListas() {
   document.querySelectorAll("select[data-lista]").forEach((lista) => {
     LISTAS[lista.dataset.lista].forEach((texto) => {
@@ -371,9 +411,11 @@ function completarListas() {
 
 /* ---------- Registro ---------- */
 
+// Registra los Web Components del sitio
 customElements.define("encabezado-sitio", EncabezadoSitio);
 customElements.define("volver-inicio", VolverInicio);
 customElements.define("menu-panel", MenuPanel);
 customElements.define("selector-barrios", SelectorBarrios);
 
+// Completa los selectores de listas cuando el DOM está listo
 document.addEventListener("DOMContentLoaded", completarListas);

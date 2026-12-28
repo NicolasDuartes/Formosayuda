@@ -2,9 +2,11 @@
 -- Quien publica un contacto recibe un código secreto para borrarlo, sin necesidad de una cuenta.
 -- El código se puede enviar al crear el contacto, pero nadie lo puede leer desde la web.
 
+-- Código secreto privado para borrar o editar la propia tarjeta
 alter table public.contactos add column codigo_borrado uuid unique;
 grant insert (codigo_borrado) on public.contactos to anon;
 
+-- Borra la tarjeta por código, o la da de baja si ya hubo una entrega
 create function public.borrar_contacto(p_codigo uuid) returns boolean
 language plpgsql security definer set search_path = '' as $$
 declare v_id bigint;

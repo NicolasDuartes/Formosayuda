@@ -4,17 +4,21 @@
 -- ---------- Límite de envíos ----------
 -- "privado" no se ve desde la web. No se guarda la IP, solo un código irreversible que se borra al día.
 
+-- Esquema interno inaccesible desde la web
 create schema privado;
 revoke all on schema privado from public, anon, authenticated;
 
+-- Clave secreta para hashear el origen sin guardar la IP
 create table privado.clave (valor text not null);
 insert into privado.clave values (gen_random_uuid()::text || gen_random_uuid()::text);
 
+-- Registro de envíos por origen hasheado y tipo de tabla
 create table privado.envios (
   origen text not null,
   tipo text not null,
   creado_el timestamptz not null default now()
 );
+-- Índices para contar envíos recientes y limpiar registros viejos
 create index envios_origen on privado.envios (origen, tipo, creado_el);
 create index envios_creado on privado.envios (creado_el);
 
@@ -28,6 +32,7 @@ language sql stable security definer set search_path = '' as $$
   where ip is not null;
 $$;
 
+-- Trigger que limita envíos por conexión en una ventana de 10 minutos
 create function privado.limitar_envios() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -60,6 +65,7 @@ create trigger limitar before insert on public.contactos
 
 -- ---------- Reportes ----------
 
+-- Reportes de contactos hechos por el público
 create table public.reportes (
   id bigint generated always as identity primary key,
   contacto_id bigint not null references public.contactos(id) on delete cascade,
@@ -77,6 +83,7 @@ grant select (id, contacto_id, motivo, detalle, creado_el), delete on public.rep
 create policy "coordina" on public.reportes for all to authenticated
   using ((select public.es_coordinador())) with check ((select public.es_coordinador()));
 
+-- Límite de 10 reportes cada 10 minutos por conexión
 create trigger limitar before insert on public.reportes
   for each row execute function privado.limitar_envios('10');
 
