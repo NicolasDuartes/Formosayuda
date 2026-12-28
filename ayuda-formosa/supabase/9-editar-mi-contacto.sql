@@ -7,11 +7,11 @@ create function public.obtener_contacto(p_codigo uuid)
 returns table (
   nombre text, whatsapp text, categorias text[], modalidad text,
   barrios text[], nombre_lugar text, direccion_lugar text,
-  medios_traslado text[], matricula text, disponibilidad text
+  medio_traslado text, matricula text, disponibilidad text
 )
 language sql stable security definer set search_path = '' as $$
   select nombre, whatsapp, categorias, modalidad, barrios, nombre_lugar,
-         direccion_lugar, medios_traslado, matricula, disponibilidad
+         direccion_lugar, medio_traslado, matricula, disponibilidad
   from public.contactos
   where codigo_borrado = p_codigo and estado = 'publicado';
 $$;
@@ -20,7 +20,7 @@ $$;
 create function public.editar_contacto(
   p_codigo uuid, p_nombre text, p_whatsapp text, p_categorias text[],
   p_modalidad text, p_barrios text[], p_nombre_lugar text,
-  p_direccion_lugar text, p_medios_traslado text[], p_matricula text,
+  p_direccion_lugar text, p_medio_traslado text, p_matricula text,
   p_disponibilidad text
 ) returns boolean
 language plpgsql security definer set search_path = '' as $$
@@ -39,7 +39,7 @@ begin
       modalidad = p_modalidad, barrios = p_barrios,
       nombre_lugar = nullif(trim(p_nombre_lugar), ''),
       direccion_lugar = nullif(trim(p_direccion_lugar), ''),
-      medios_traslado = p_medios_traslado,
+      medio_traslado = p_medio_traslado,
       matricula = nullif(trim(p_matricula), ''),
       disponibilidad = p_disponibilidad
   where id = v_id;
